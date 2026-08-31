@@ -1151,6 +1151,7 @@ export type Database = {
         Args: { _tenant_id: string; _user_id?: string }
         Returns: boolean
       }
+      storage_path_tenant: { Args: { _name: string }; Returns: string }
     }
     Enums: {
       tenant_role:
