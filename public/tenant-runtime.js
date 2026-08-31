@@ -28,7 +28,7 @@
     nodes.forEach(function (textNode) {
       var parent = textNode.parentElement;
       if (!parent || parent.closest("script, style")) return;
-      if (/lojora/i.test(textNode.nodeValue || "") && /@/.test(textNode.nodeValue || "")) {
+      if (/karina/i.test(textNode.nodeValue || "") && /@/.test(textNode.nodeValue || "")) {
         var contactLine = parent.closest("p");
         if (contactLine) contactLine.remove();
         return;
@@ -622,13 +622,13 @@
     });
     // JSON-LD e metadados não podem apontar para o domínio de referência.
     each(document, 'script[type="application/ld+json"]', function (sc) {
-      if (/lojora/i.test(sc.textContent || "")) {
+      if (/karina/i.test(sc.textContent || "")) {
         sc.textContent = (sc.textContent || "")
-          .replace(/https?:\/\/(www\.)?lojora\.com\.br/gi, window.location.origin + "/loja/" + encodeURIComponent(L.slug));
+          .replace(/https?:\/\/(www\.)?karinapratas\.com\.br/gi, window.location.origin + "/loja/" + encodeURIComponent(L.slug));
       }
     });
     // Selos/badges que embutem o domínio de referência na query string
-    each(document, 'a[href*="lojora"]', function (a) {
+    each(document, 'a[href*="karina"]', function (a) {
       var h = a.getAttribute("href") || "";
       if (h.indexOf("transparencyreport.google.com") !== -1 || h.indexOf("safe-browsing") !== -1) {
         var li = a.closest("li, div, span");
@@ -637,8 +637,8 @@
         a.setAttribute("href", "/loja/" + encodeURIComponent(L.slug));
       }
     });
-    each(document, 'meta[content*="lojora"]', function (m) {
-      m.setAttribute("content", m.getAttribute("content").replace(/https?:\/\/(www\.)?lojora\.com\.br/gi, window.location.origin + "/loja/" + encodeURIComponent(L.slug)));
+    each(document, 'meta[content*="karina"]', function (m) {
+      m.setAttribute("content", m.getAttribute("content").replace(/https?:\/\/(www\.)?karinapratas\.com\.br/gi, window.location.origin + "/loja/" + encodeURIComponent(L.slug)));
     });
   }
 
