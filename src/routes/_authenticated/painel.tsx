@@ -204,11 +204,12 @@ function Painel() {
 
         <div className="space-y-8">
           <div className="flex flex-wrap items-center gap-4">
-            {lojas.length > 1 && (
+            {(lojas?.length ?? 0) > 1 && (
               <label className="flex items-center gap-3">
                 <span className={ui.label}>Loja</span>
                 <select className={ui.input} value={tenantId ?? ""} onChange={(e) => setTenantId(e.target.value)}>
-                  {lojas.map((l) => (
+                  {(lojas ?? []).map((l) => (
+
                     <option key={l.id} value={l.id}>
                       {l.nome}
                     </option>
