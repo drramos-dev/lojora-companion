@@ -1,14 +1,9 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
-import { Check, LockKeyhole, Store } from "lucide-react";
 
 import { supabase } from "@/integrations/supabase/client";
-import { PlatformShell } from "@/components/platform-shell";
-
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { ui } from "@/components/admin-shell";
 
 export const Route = createFileRoute("/auth")({
   head: () => ({
@@ -30,6 +25,7 @@ function AuthPage() {
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
   const [carregando, setCarregando] = useState(false);
+  const [erro, setErro] = useState<string | null>(null);
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => {
@@ -40,6 +36,7 @@ function AuthPage() {
   async function enviar(e: React.FormEvent) {
     e.preventDefault();
     setCarregando(true);
+    setErro(null);
     try {
       if (modo === "criar") {
         const { data, error } = await supabase.auth.signUp({
@@ -61,84 +58,89 @@ function AuthPage() {
         navigate({ to: "/painel" });
       }
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Não foi possível continuar");
+      const msg = err instanceof Error ? err.message : "Não foi possível continuar";
+      setErro(msg);
+      toast.error(msg);
     } finally {
       setCarregando(false);
     }
   }
 
   return (
-    <PlatformShell area="Área do lojista" action={<Button asChild variant="ghost" size="sm"><a href="/loja/lumen-semi-joias">Ver loja exemplo</a></Button>}>
-      <div className="grid min-h-[640px] overflow-hidden rounded-md border border-brand-line bg-background md:grid-cols-[.9fr_1.1fr]">
-        <aside className="hidden bg-brand-ink p-10 text-primary-foreground md:flex md:flex-col md:justify-between">
-          <div><span className="flex size-11 items-center justify-center rounded-md bg-brand-mint text-brand-ink"><Store /></span><h2 className="mt-8 font-display text-3xl font-bold">Sua loja começa no painel.</h2><p className="mt-4 leading-7 text-primary-foreground/70">Entre para editar sua marca, catálogo, estoque e banners em um só lugar.</p></div>
-          <div className="space-y-4 text-sm">{['Layout profissional pronto', 'Produtos e estoque editáveis', 'Loja otimizada para celular'].map((item) => <p key={item} className="flex items-center gap-3"><Check className="size-4 text-brand-mint" />{item}</p>)}</div>
-        </aside>
-        <div className="flex items-center justify-center p-6 sm:p-10">
-        <form
-          onSubmit={enviar}
-          className="w-full max-w-sm space-y-5"
-        >
-        <div className="flex size-10 items-center justify-center rounded-md bg-brand-mint-soft md:hidden"><LockKeyhole className="size-5" /></div>
-        <div>
-          <p className="text-xs font-bold uppercase text-muted-foreground">Área do lojista</p>
-          <h1 className="mt-2 font-display text-3xl font-bold">{modo === "entrar" ? "Entre na sua conta" : "Crie sua conta"}</h1>
-          <p className="mt-2 text-sm text-muted-foreground">{modo === "entrar" ? "Acesse o dashboard para gerenciar sua loja." : "Cadastre-se para publicar sua própria loja."}</p>
+    <div className="flex min-h-screen items-center justify-center bg-black px-6 text-white">
+      <div className="w-full max-w-md space-y-10">
+        <div className="text-center">
+          <h1 className="font-serif text-3xl tracking-[0.3em]">Painel</h1>
+          <p className="mt-4 text-[10px] uppercase tracking-[0.3em] text-white/40">Acesso restrito</p>
         </div>
-        <div className="grid grid-cols-2 rounded-md bg-muted p-1" aria-label="Escolha entre entrar e criar conta">
-          <Button type="button" variant={modo === "entrar" ? "default" : "ghost"} size="sm" onClick={() => setModo("entrar")}>Entrar</Button>
-          <Button type="button" variant={modo === "criar" ? "default" : "ghost"} size="sm" onClick={() => setModo("criar")}>Criar conta</Button>
-        </div>
-        <div className="space-y-2">
-          <Label htmlFor="email">E-mail</Label>
-          <Input id="email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
-        </div>
-        <div className="space-y-2">
-          <Label htmlFor="senha">Senha</Label>
-          <Input
-            id="senha"
-            type="password"
-            required
-            minLength={6}
-            value={senha}
-            onChange={(e) => setSenha(e.target.value)}
-          />
-        </div>
-        <Button type="submit" className="w-full" disabled={carregando}>
-          {carregando ? "Aguarde..." : modo === "entrar" ? "Entrar" : "Criar conta"}
-        </Button>
-        <Button
-          type="button"
-          variant="link"
-          className="w-full text-sm text-muted-foreground"
-          onClick={() => setModo(modo === "entrar" ? "criar" : "entrar")}
-        >
-          {modo === "entrar" ? "Não tenho conta" : "Já tenho conta"}
-        </Button>
-        {modo === "entrar" && (
-          <Button
-            type="button"
-            variant="link"
-            className="w-full text-xs text-muted-foreground"
-            onClick={async () => {
-              if (!email) {
-                toast.error("Digite seu e-mail primeiro");
-                return;
-              }
-              const { error } = await supabase.auth.resetPasswordForEmail(email, {
-                redirectTo: `${window.location.origin}/reset-password`,
-              });
-              if (error) toast.error(error.message);
-              else toast.success("Enviamos um link para redefinir sua senha.");
-            }}
-          >
-            Esqueci minha senha
-          </Button>
-        )}
+
+        <form onSubmit={enviar} className="space-y-6">
+          <div className="space-y-2">
+            <label htmlFor="email" className={ui.label}>
+              E-mail
+            </label>
+            <input
+              id="email"
+              type="email"
+              required
+              placeholder="voce@email.com"
+              className={ui.input}
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+            />
+          </div>
+          <div className="space-y-2">
+            <label htmlFor="senha" className={ui.label}>
+              Senha
+            </label>
+            <input
+              id="senha"
+              type="password"
+              required
+              minLength={6}
+              placeholder="••••••"
+              className={ui.input}
+              value={senha}
+              onChange={(e) => setSenha(e.target.value)}
+            />
+          </div>
+
+          {erro && <p className="text-[10px] uppercase tracking-[0.2em] text-red-400">{erro}</p>}
+
+          <button type="submit" className={`${ui.primary} w-full`} disabled={carregando}>
+            {carregando ? "Aguarde..." : modo === "entrar" ? "Entrar" : "Criar conta"}
+          </button>
         </form>
+
+        <div className="flex flex-col items-center gap-4">
+          <button
+            type="button"
+            className="text-[10px] uppercase tracking-[0.2em] text-white/40 transition-colors hover:text-white"
+            onClick={() => setModo(modo === "entrar" ? "criar" : "entrar")}
+          >
+            {modo === "entrar" ? "Não tenho conta" : "Já tenho conta"}
+          </button>
+          {modo === "entrar" && (
+            <button
+              type="button"
+              className="text-[10px] uppercase tracking-[0.2em] text-white/40 transition-colors hover:text-white"
+              onClick={async () => {
+                if (!email) {
+                  setErro("Digite seu e-mail primeiro");
+                  return;
+                }
+                const { error } = await supabase.auth.resetPasswordForEmail(email, {
+                  redirectTo: `${window.location.origin}/reset-password`,
+                });
+                if (error) setErro(error.message);
+                else toast.success("Enviamos um link para redefinir sua senha.");
+              }}
+            >
+              Esqueci minha senha
+            </button>
+          )}
         </div>
       </div>
-    </PlatformShell>
-
+    </div>
   );
 }
