@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <feed xml:lang="pt-BR" xmlns="http://www.w3.org/2005/Atom" xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:s="http://jadedpixel.com/-/spec/shopify">
-  <id>https://www.karinapratas.com.br/collections/all.atom</id>
-  <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/collections/all"/>
-  <link rel="self" type="application/atom+xml" href="https://www.karinapratas.com.br/collections/colares.atom"/>
-  <title>Karina Pratas </title>
+  <id>/collections/all.atom</id>
+  <link rel="alternate" type="text/html" href="/collections/all"/>
+  <link rel="self" type="application/atom+xml" href="/collections/colares.atom"/>
+  <title>Lojora </title>
   <updated>2026-08-12T10:27:07-03:00</updated>
   <author>
-    <name>Karina Pratas </name>
+    <name>Lojora </name>
   </author>
   <entry>
-    <id>https://www.karinapratas.com.br/products/9794727936281</id>
+    <id>/products/9794727936281</id>
     <published>2026-08-12T10:27:07-03:00</published>
     <updated>2026-08-12T10:27:07-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/choker-de-prata-laminada-3-cm-brilho-e-charme-45-cm"/>
+    <link rel="alternate" type="text/html" href="/products/choker-de-prata-laminada-3-cm-brilho-e-charme-45-cm"/>
     <title>Choker Laminada em Prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -23,7 +23,7 @@
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             169.90
@@ -31,7 +31,7 @@
     </td>
   </tr>
   <tr>
-    <td colspan="2"><!-- Descrição Karina Pratas – Choker Laminada 3 cm -->
+    <td colspan="2"><!-- Descrição Lojora – Choker Laminada 3 cm -->
 <div style="font-family:Montserrat,Arial,sans-serif;color:#000;line-height:1.6;font-size:13px;">
   <strong>Choker Laminada em Prata 925 – 3 cm</strong>
   <p style="margin:8px 0 14px 0;">
@@ -48,20 +48,20 @@
   <hr style="border:0;border-top:1px solid #E5E5E5;margin:12px 0;">
   <strong>Você recebe:</strong><br>
   • 1 Choker Laminada em Prata 925 com 3 cm de largura<br>
-  • 1 Certificado de autenticidade Karina Pratas<br><br>
+  • 1 Certificado de autenticidade Lojora<br><br>
   <hr style="border:0;border-top:1px solid #E5E5E5;margin:12px 0;">
   <div style="text-align:center;font-size:12px;color:#555;">
-    Karina Pratas | Prata 925 Autêntica | Joias Hipoalergênicas | Feitas para durar
+    Lojora | Prata 925 Autêntica | Joias Hipoalergênicas | Feitas para durar
   </div>
 </div>
-<!-- /Descrição Karina Pratas -->
+<!-- /Descrição Lojora -->
 </td>
   </tr>
 </table>
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9794727936281</id>
+      <id>/products/9794727936281</id>
       <title>Default Title</title>
       <s:price currency="BRL">169.90</s:price>
       <s:sku>C-066</s:sku>
@@ -69,13 +69,13 @@
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/10699641258265</id>
+    <id>/products/10699641258265</id>
     <published>2026-07-08T17:17:25-03:00</published>
     <updated>2026-07-08T17:17:25-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/colar-estetoscopio-coracao-em-prata-925-banhado-em-ouro-16k"/>
+    <link rel="alternate" type="text/html" href="/products/colar-estetoscopio-coracao-em-prata-925-banhado-em-ouro-16k"/>
     <title>Colar Estetoscópio Coração em prata 925 banhado em Ouro 16K</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -83,11 +83,11 @@
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             388.80 - 398.80
-            <a href="https://www.karinapratas.com.br/products/colar-estetoscopio-coracao-em-prata-925-banhado-em-ouro-16k">(2 variants)</a>
+            <a href="/products/colar-estetoscopio-coracao-em-prata-925-banhado-em-ouro-16k">(2 variants)</a>
       </p>
     </td>
   </tr>
@@ -112,26 +112,26 @@
 <ul style="padding-left: 32px; margin: 0;">
 <li style="margin: 0 0 8px 0;">1 Colar Estetoscópio Coração Banhado em Ouro 16K.</li>
 <li style="margin: 0 0 8px 0;">1 Corrente de 45 cm.</li>
-<li style="margin: 0 0 8px 0;">Certificado de autenticidade Karina Pratas.<br>
+<li style="margin: 0 0 8px 0;">Certificado de autenticidade Lojora.<br>
 </li>
 </ul>
 </div>
 <div style="border-top: 1px solid #e8e8ea; padding-top: 14px; font-size: 14px; color: #444;">
-<strong>Garantia:</strong> Joias Karina Pratas | Banhado em Ouro 16K | Garantia de 1 ano.</div>
+<strong>Garantia:</strong> Joias Lojora | Banhado em Ouro 16K | Garantia de 1 ano.</div>
 </div></td>
   </tr>
 </table>
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10699641258265</id>
+      <id>/products/10699641258265</id>
       <title>Dourado</title>
       <s:price currency="BRL">398.80</s:price>
       <s:sku/>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10699641258265</id>
+      <id>/products/10699641258265</id>
       <title>Prata</title>
       <s:price currency="BRL">388.80</s:price>
       <s:sku/>
@@ -139,13 +139,13 @@
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/10656030392601</id>
+    <id>/products/10656030392601</id>
     <published>2026-06-07T14:11:17-03:00</published>
     <updated>2026-06-07T14:11:17-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/colar-duas-iniciais"/>
+    <link rel="alternate" type="text/html" href="/products/colar-duas-iniciais"/>
     <title>Colar duas iniciais em prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -153,7 +153,7 @@
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             248.90
@@ -168,7 +168,7 @@
 <ul style="padding-left: 18px; margin: 0;">
 <li>1 Colar com duas iniciais cravejadas em Prata 925<br>
 </li>
-<li>Certificado de autenticidade Karina Pratas</li>
+<li>Certificado de autenticidade Lojora</li>
 </ul>
 </div>
 <p style="font-size: 14px; margin: 0 0 10px 0;"><strong>Garantia de Autenticidade:</strong> sua joia acompanha certificado que comprova a qualidade da Prata 925.</p>
@@ -179,7 +179,7 @@
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10656030392601</id>
+      <id>/products/10656030392601</id>
       <title>Default Title</title>
       <s:price currency="BRL">248.90</s:price>
       <s:sku/>
@@ -187,13 +187,13 @@
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/10645882798361</id>
+    <id>/products/10645882798361</id>
     <published>2026-06-02T13:17:18-03:00</published>
     <updated>2026-06-02T13:17:18-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/colar-patinha-de-pet-em-prata-925"/>
+    <link rel="alternate" type="text/html" href="/products/colar-patinha-de-pet-em-prata-925"/>
     <title>Colar Patinha de Pet em Prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -201,7 +201,7 @@
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             178.80
@@ -224,18 +224,18 @@
 <h3 style="font-size: 15px; font-weight: bold; margin: 0 0 10px 0;">Você recebe</h3>
 <ul style="padding-left: 18px; margin: 0;">
 <li style="margin: 0 0 8px 0;">1 Colar Patinha de Pet em Prata 925</li>
-<li style="margin: 0 0 8px 0;">Certificado de autenticidade Karina Pratas</li>
-<li style="margin: 0;">Caixa de joias exclusiva Karina Pratas</li>
+<li style="margin: 0 0 8px 0;">Certificado de autenticidade Lojora</li>
+<li style="margin: 0;">Caixa de joias exclusiva Lojora</li>
 </ul>
 </div>
 <div style="border-top: 1px solid #e8e8ea; padding-top: 14px; font-size: 14px; color: #444;">
-<strong>Garantia:</strong> Garantia de autenticidade da Prata 925 | Joias hipoalergênicas | Karina Pratas</div></td>
+<strong>Garantia:</strong> Garantia de autenticidade da Prata 925 | Joias hipoalergênicas | Lojora</div></td>
   </tr>
 </table>
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10645882798361</id>
+      <id>/products/10645882798361</id>
       <title>Default Title</title>
       <s:price currency="BRL">178.80</s:price>
       <s:sku/>
@@ -243,13 +243,13 @@
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/10645863170329</id>
+    <id>/products/10645863170329</id>
     <published>2026-06-02T13:10:35-03:00</published>
     <updated>2026-06-02T13:10:35-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/colar-espirito-santo-colorido-em-prata-925"/>
+    <link rel="alternate" type="text/html" href="/products/colar-espirito-santo-colorido-em-prata-925"/>
     <title>Colar Espírito Santo Colorido em Prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -257,7 +257,7 @@
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             178.80
@@ -280,18 +280,18 @@
 <h3 style="font-size: 15px; font-weight: bold; margin: 0 0 10px 0;">Você recebe</h3>
 <ul style="padding-left: 18px; margin: 0;">
 <li style="margin: 0 0 8px 0;">1 Colar Espírito Santo Colorido em Prata 925</li>
-<li style="margin: 0 0 8px 0;">Certificado de autenticidade Karina Pratas</li>
-<li style="margin: 0;">Caixa de joias exclusiva Karina Pratas</li>
+<li style="margin: 0 0 8px 0;">Certificado de autenticidade Lojora</li>
+<li style="margin: 0;">Caixa de joias exclusiva Lojora</li>
 </ul>
 </div>
 <div style="border-top: 1px solid #e8e8ea; padding-top: 14px; font-size: 14px; color: #444;">
-<strong>Garantia:</strong> Garantia de autenticidade da Prata 925 | Joias hipoalergênicas | Karina Pratas</div></td>
+<strong>Garantia:</strong> Garantia de autenticidade da Prata 925 | Joias hipoalergênicas | Lojora</div></td>
   </tr>
 </table>
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10645863170329</id>
+      <id>/products/10645863170329</id>
       <title>Default Title</title>
       <s:price currency="BRL">178.80</s:price>
       <s:sku>C-113</s:sku>
@@ -299,13 +299,13 @@
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/10645712830745</id>
+    <id>/products/10645712830745</id>
     <published>2026-06-02T10:35:55-03:00</published>
     <updated>2026-06-02T10:35:55-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/colar-lua-cravejada-em-prata-925"/>
+    <link rel="alternate" type="text/html" href="/products/colar-lua-cravejada-em-prata-925"/>
     <title>Colar Lua Cravejada em Prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -313,7 +313,7 @@
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             128.80
@@ -336,18 +336,18 @@
 <h3 style="font-size: 15px; font-weight: bold; margin: 0 0 10px 0;">Você recebe</h3>
 <ul style="padding-left: 18px; margin: 0;">
 <li style="margin: 0 0 8px 0;">1 Colar Lua Cravejada em Prata 925</li>
-<li style="margin: 0 0 8px 0;">Certificado de autenticidade Karina Pratas</li>
-<li style="margin: 0;">Caixa de joias exclusiva Karina Pratas</li>
+<li style="margin: 0 0 8px 0;">Certificado de autenticidade Lojora</li>
+<li style="margin: 0;">Caixa de joias exclusiva Lojora</li>
 </ul>
 </div>
 <div style="border-top: 1px solid #e8e8ea; padding-top: 14px; font-size: 14px; color: #444;">
-<strong>Garantia:</strong> Garantia de autenticidade da Prata 925 | Joias hipoalergênicas | Karina Pratas</div></td>
+<strong>Garantia:</strong> Garantia de autenticidade da Prata 925 | Joias hipoalergênicas | Lojora</div></td>
   </tr>
 </table>
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10645712830745</id>
+      <id>/products/10645712830745</id>
       <title>Default Title</title>
       <s:price currency="BRL">128.80</s:price>
       <s:sku>C-063</s:sku>
@@ -355,13 +355,13 @@
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/10628922540313</id>
+    <id>/products/10628922540313</id>
     <published>2026-05-19T15:26:13-03:00</published>
     <updated>2026-05-19T15:26:13-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/colar-fada-em-prata-925"/>
+    <link rel="alternate" type="text/html" href="/products/colar-fada-em-prata-925"/>
     <title>Colar Fada Encanto em Prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -369,7 +369,7 @@
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             188.80
@@ -395,18 +395,18 @@
 <ul style="padding-left: 18px; margin: 0;">
 <li>1 Colar Fada Encanto em Prata 925</li>
 <li>1 Corrente Veneziana em Prata 925</li>
-<li>Certificado de autenticidade Karina Pratas</li>
+<li>Certificado de autenticidade Lojora</li>
 <li>Embalagem pronta para presente</li>
 </ul>
 </div>
-<p style="margin-top: 18px; font-size: 13px; color: #555;">Prata de Lei | Joias Hipoalergênicas | Karina Pratas</p>
+<p style="margin-top: 18px; font-size: 13px; color: #555;">Prata de Lei | Joias Hipoalergênicas | Lojora</p>
 </div></td>
   </tr>
 </table>
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10628922540313</id>
+      <id>/products/10628922540313</id>
       <title>Default Title</title>
       <s:price currency="BRL">188.80</s:price>
       <s:sku>C-164</s:sku>
@@ -414,13 +414,13 @@
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/10622504337689</id>
+    <id>/products/10622504337689</id>
     <published>2026-05-14T16:54:20-03:00</published>
     <updated>2026-05-14T16:54:20-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/kit-colar-duas-iniciais-coracao-em-prata-926"/>
+    <link rel="alternate" type="text/html" href="/products/kit-colar-duas-iniciais-coracao-em-prata-926"/>
     <title>Kit Colar Duas Iniciais + Coração em Prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -428,7 +428,7 @@
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             379.90
@@ -443,7 +443,7 @@
 <ul style="padding-left: 18px; margin: 0;">
 <li>1 Colar com duas iniciais cravejadas em Prata 925</li>
 <li>1 Pingente de coração cravejado em Prata 925</li>
-<li>Certificado de autenticidade Karina Pratas</li>
+<li>Certificado de autenticidade Lojora</li>
 </ul>
 </div>
 <p style="font-size: 14px; margin: 0 0 10px 0;"><strong>Garantia de Autenticidade:</strong> sua joia acompanha certificado que comprova a qualidade da Prata 925.</p>
@@ -454,7 +454,7 @@
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10622504337689</id>
+      <id>/products/10622504337689</id>
       <title>Default Title</title>
       <s:price currency="BRL">379.90</s:price>
       <s:sku/>
@@ -462,13 +462,13 @@
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/10620154085657</id>
+    <id>/products/10620154085657</id>
     <published>2026-05-12T15:10:17-03:00</published>
     <updated>2026-05-12T15:10:17-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/kit-colares-love-lock-prata-925"/>
+    <link rel="alternate" type="text/html" href="/products/kit-colares-love-lock-prata-925"/>
     <title>Kit Colares Love Lock Prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -476,7 +476,7 @@
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             309.80
@@ -503,11 +503,11 @@
 <ul style="padding-left: 18px; margin: 0;">
 <li style="margin-bottom: 10px;">1 Colar Veneziana V12 45 cm com Pingente Coração Cravejado em Prata 925.</li>
 <li style="margin-bottom: 10px;">1 Colar Veneziana V12 45 cm com Pingente Cadeado e Chave Cravejados em Prata 925.</li>
-<li style="margin-bottom: 0;">Certificado de autenticidade Karina Pratas.</li>
+<li style="margin-bottom: 0;">Certificado de autenticidade Lojora.</li>
 </ul>
 </div>
 <div style=" padding-top: 18px;">
-<p style="margin: 0; font-size: 14px; color: #444444; font-weight: 600; text-align: center; letter-spacing: 0.2px;">Garantia vitalícia da Prata 925 • Joias hipoalergênicas • Karina Pratas</p>
+<p style="margin: 0; font-size: 14px; color: #444444; font-weight: 600; text-align: center; letter-spacing: 0.2px;">Garantia vitalícia da Prata 925 • Joias hipoalergênicas • Lojora</p>
 </div>
 </td>
   </tr>
@@ -515,7 +515,7 @@
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10620154085657</id>
+      <id>/products/10620154085657</id>
       <title>Default Title</title>
       <s:price currency="BRL">309.80</s:price>
       <s:sku/>
@@ -523,13 +523,13 @@
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/10602957504793</id>
+    <id>/products/10602957504793</id>
     <published>2026-04-28T16:19:47-03:00</published>
     <updated>2026-04-28T16:19:47-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/colar-seja-forte-e-corajosa-prata-925-copia"/>
+    <link rel="alternate" type="text/html" href="/products/colar-seja-forte-e-corajosa-prata-925-copia"/>
     <title>Colar Medalha O amor dela foi o começo de tudo Em Prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas</s:vendor>
+    <s:vendor>Lojora</s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -537,7 +537,7 @@
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas<br>
+        <strong>Fornecedor: </strong>Lojora<br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             179.90
@@ -580,17 +580,17 @@
 <ul style="margin: 0; padding-left: 18px; font-size: 14px;">
 <li>1 Colar em Prata 925 com corrente de 45 cm</li>
 <li>1 Medalha redonda gravada a laser</li>
-<li>Certificado de autenticidade Karina Pratas</li>
+<li>Certificado de autenticidade Lojora</li>
 </ul>
 </div>
-<div style="font-size: 12.5px; color: #444; margin-top: 14px;">Garantia de autenticidade da Prata 925 | Joias hipoalergênicas | Karina Pratas</div>
+<div style="font-size: 12.5px; color: #444; margin-top: 14px;">Garantia de autenticidade da Prata 925 | Joias hipoalergênicas | Lojora</div>
 </div></td>
   </tr>
 </table>
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10602957504793</id>
+      <id>/products/10602957504793</id>
       <title>Default Title</title>
       <s:price currency="BRL">179.90</s:price>
       <s:sku>C-000200</s:sku>
@@ -598,13 +598,13 @@
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/10323887128857</id>
+    <id>/products/10323887128857</id>
     <published>2026-04-11T14:57:25-03:00</published>
     <updated>2026-04-11T14:57:25-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/conjunto-colar-e-brinco-ponto-de-luz-coracao-azul-prata-925"/>
+    <link rel="alternate" type="text/html" href="/products/conjunto-colar-e-brinco-ponto-de-luz-coracao-azul-prata-925"/>
     <title>Conjunto Colar e Brinco Ponto de Luz Coração Azul Prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas</s:vendor>
+    <s:vendor>Lojora</s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -612,7 +612,7 @@
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas<br>
+        <strong>Fornecedor: </strong>Lojora<br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             189.90
@@ -652,17 +652,17 @@
 <ul style="margin: 0; padding-left: 18px; font-size: 14px;">
 <li>1 Colar Ponto de Luz Coração Cristal – 45 cm</li>
 <li>1 Par de Brincos Coração Cristal</li>
-<li>Certificado de autenticidade Karina Pratas</li>
+<li>Certificado de autenticidade Lojora</li>
 </ul>
 </div>
-<div style="font-size: 12.5px; color: #444; margin-top: 10px;">Garantia de autenticidade da Prata 925 | Joias hipoalergênicas | Karina Pratas</div>
+<div style="font-size: 12.5px; color: #444; margin-top: 10px;">Garantia de autenticidade da Prata 925 | Joias hipoalergênicas | Lojora</div>
 </div></td>
   </tr>
 </table>
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10323887128857</id>
+      <id>/products/10323887128857</id>
       <title>Default Title</title>
       <s:price currency="BRL">189.90</s:price>
       <s:sku>C-094</s:sku>
@@ -670,13 +670,13 @@
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/10323886407961</id>
+    <id>/products/10323886407961</id>
     <published>2026-04-11T14:55:10-03:00</published>
     <updated>2026-04-11T14:55:10-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/conjunto-colar-e-brinco-ponto-de-luz-coracao-verde-esmeralda-prata-925"/>
+    <link rel="alternate" type="text/html" href="/products/conjunto-colar-e-brinco-ponto-de-luz-coracao-verde-esmeralda-prata-925"/>
     <title>Conjunto Colar e Brinco Ponto de Luz Coração Verde Esmeralda Prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas</s:vendor>
+    <s:vendor>Lojora</s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -684,7 +684,7 @@
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas<br>
+        <strong>Fornecedor: </strong>Lojora<br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             189.90
@@ -741,17 +741,17 @@
 <ul style="margin: 0; padding-left: 18px; font-size: 14px;">
 <li>1 Colar Ponto de Luz Coração Cristal – 45 cm</li>
 <li>1 Par de Brincos Coração Cristal</li>
-<li>Certificado de autenticidade Karina Pratas</li>
+<li>Certificado de autenticidade Lojora</li>
 </ul>
 </div>
-<div style="font-size: 12.5px; color: #444; margin-top: 10px;">Garantia de autenticidade da Prata 925 | Joias hipoalergênicas | Karina Pratas</div>
+<div style="font-size: 12.5px; color: #444; margin-top: 10px;">Garantia de autenticidade da Prata 925 | Joias hipoalergênicas | Lojora</div>
 </div></td>
   </tr>
 </table>
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10323886407961</id>
+      <id>/products/10323886407961</id>
       <title>Default Title</title>
       <s:price currency="BRL">189.90</s:price>
       <s:sku>00000</s:sku>
@@ -759,13 +759,13 @@
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/10323885228313</id>
+    <id>/products/10323885228313</id>
     <published>2026-04-11T14:51:40-03:00</published>
     <updated>2026-04-11T14:51:40-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/conjunto-colar-e-brinco-ponto-de-luz-coracao-cristal-prata-925"/>
+    <link rel="alternate" type="text/html" href="/products/conjunto-colar-e-brinco-ponto-de-luz-coracao-cristal-prata-925"/>
     <title>Conjunto Colar e Brinco Ponto de Luz Coração Cristal Prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas</s:vendor>
+    <s:vendor>Lojora</s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -773,7 +773,7 @@
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas<br>
+        <strong>Fornecedor: </strong>Lojora<br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             189.90
@@ -797,17 +797,17 @@
 <ul style="margin: 0; padding-left: 18px; font-size: 14px;">
 <li>1 Colar Ponto de Luz Coração Cristal – 45 cm</li>
 <li>1 Par de Brincos Coração Cristal</li>
-<li>Certificado de autenticidade Karina Pratas</li>
+<li>Certificado de autenticidade Lojora</li>
 </ul>
 </div>
-<div style="font-size: 12.5px; color: #444; margin-top: 10px;">Garantia de autenticidade da Prata 925 | Joias hipoalergênicas | Karina Pratas</div>
+<div style="font-size: 12.5px; color: #444; margin-top: 10px;">Garantia de autenticidade da Prata 925 | Joias hipoalergênicas | Lojora</div>
 </td>
   </tr>
 </table>
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10323885228313</id>
+      <id>/products/10323885228313</id>
       <title>Default Title</title>
       <s:price currency="BRL">189.90</s:price>
       <s:sku>C-092</s:sku>
@@ -815,13 +815,13 @@
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/10323883327769</id>
+    <id>/products/10323883327769</id>
     <published>2026-04-11T14:47:46-03:00</published>
     <updated>2026-04-11T14:47:46-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/conjunto-colar-e-brinco-ponto-de-luz-coracao-vermelho-prata-925"/>
+    <link rel="alternate" type="text/html" href="/products/conjunto-colar-e-brinco-ponto-de-luz-coracao-vermelho-prata-925"/>
     <title>Conjunto Colar e Brinco Ponto de Luz Coração Vermelho Prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas</s:vendor>
+    <s:vendor>Lojora</s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -829,7 +829,7 @@
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas<br>
+        <strong>Fornecedor: </strong>Lojora<br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             189.90
@@ -852,17 +852,17 @@
 <ul style="margin: 0; padding-left: 18px; font-size: 14px;">
 <li>1 Colar Ponto de Luz Coração Cristal – 45 cm</li>
 <li>1 Par de Brincos Coração Cristal</li>
-<li>Certificado de autenticidade Karina Pratas</li>
+<li>Certificado de autenticidade Lojora</li>
 </ul>
 </div>
-<div style="font-size: 12.5px; color: #444; margin-top: 10px;">Garantia de autenticidade da Prata 925 | Joias hipoalergênicas | Karina Pratas</div>
+<div style="font-size: 12.5px; color: #444; margin-top: 10px;">Garantia de autenticidade da Prata 925 | Joias hipoalergênicas | Lojora</div>
 </td>
   </tr>
 </table>
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10323883327769</id>
+      <id>/products/10323883327769</id>
       <title>Default Title</title>
       <s:price currency="BRL">189.90</s:price>
       <s:sku>C-091</s:sku>
@@ -870,13 +870,13 @@
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/10319670477081</id>
+    <id>/products/10319670477081</id>
     <published>2026-04-08T11:40:32-03:00</published>
     <updated>2026-04-08T11:40:32-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/colar-menino-em-prata-925"/>
+    <link rel="alternate" type="text/html" href="/products/colar-menino-em-prata-925"/>
     <title>Colar Menino Em Prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -884,7 +884,7 @@
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             189.90
@@ -928,11 +928,11 @@ Colar Menino 45 cm em Prata 925 – Delicado, Afetivo e Atemporal
 <h3 style="font-size: 15px; font-weight: bold; margin: 0 0 10px 0;">Você recebe</h3>
 <ul style="margin: 0; padding-left: 18px; font-size: 14px;">
 <li>1 Colar Menino 45 cm em Prata 925</li>
-<li>Certificado de Autenticidade Karina Pratas</li>
+<li>Certificado de Autenticidade Lojora</li>
 </ul>
 </div>
 <div style="font-size: 12.5px; color: #444; margin-top: 10px;">
-Garantia de autenticidade da Prata 925 | Joias hipoalergênicas | Karina Pratas
+Garantia de autenticidade da Prata 925 | Joias hipoalergênicas | Lojora
 </div>
 </div>
 <!-- Opiniões dos Clientes (manter módulo da plataforma abaixo desta descrição) --></td>
@@ -941,7 +941,7 @@ Garantia de autenticidade da Prata 925 | Joias hipoalergênicas | Karina Pratas
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10319670477081</id>
+      <id>/products/10319670477081</id>
       <title>Default Title</title>
       <s:price currency="BRL">189.90</s:price>
       <s:sku/>
@@ -949,13 +949,13 @@ Garantia de autenticidade da Prata 925 | Joias hipoalergênicas | Karina Pratas
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/10315989680409</id>
+    <id>/products/10315989680409</id>
     <published>2026-04-03T10:28:19-03:00</published>
     <updated>2026-04-03T10:28:19-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/kit-conjunto-colar-seja-forte-e-corajosa"/>
+    <link rel="alternate" type="text/html" href="/products/kit-conjunto-colar-seja-forte-e-corajosa"/>
     <title>Kit Conjunto Colar e Brinco Seja Forte e Corajosa</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -963,7 +963,7 @@ Garantia de autenticidade da Prata 925 | Joias hipoalergênicas | Karina Pratas
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             299.00
@@ -988,10 +988,10 @@ Garantia de autenticidade da Prata 925 | Joias hipoalergênicas | Karina Pratas
 <h3 style="font-size: 15px; font-weight: bold; margin: 0 0 10px 0;">Você recebe</h3>
 <ul style="margin: 0; padding-left: 18px; font-size: 14px;">
 <li>1 Kit Conjunto Colar Seja Forte e Corajosa em Prata 925</li>
-<li>Certificado de Autenticidade Karina Pratas</li>
+<li>Certificado de Autenticidade Lojora</li>
 </ul>
 </div>
-<div style="font-size: 12.5px; color: #444; margin-top: 10px;">Garantia de autenticidade da Prata 925 | Joias hipoalergênicas | Karina Pratas</div>
+<div style="font-size: 12.5px; color: #444; margin-top: 10px;">Garantia de autenticidade da Prata 925 | Joias hipoalergênicas | Lojora</div>
 </div>
 <!-- Opiniões dos Clientes (manter módulo da plataforma abaixo desta descrição) --></td>
   </tr>
@@ -999,7 +999,7 @@ Garantia de autenticidade da Prata 925 | Joias hipoalergênicas | Karina Pratas
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10315989680409</id>
+      <id>/products/10315989680409</id>
       <title>Default Title</title>
       <s:price currency="BRL">299.00</s:price>
       <s:sku>C-103</s:sku>
@@ -1007,13 +1007,13 @@ Garantia de autenticidade da Prata 925 | Joias hipoalergênicas | Karina Pratas
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/10304855277849</id>
+    <id>/products/10304855277849</id>
     <published>2026-03-21T18:43:39-03:00</published>
     <updated>2026-03-21T18:43:39-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/colar-menina-em-prata-925-copia"/>
+    <link rel="alternate" type="text/html" href="/products/colar-menina-em-prata-925-copia"/>
     <title>Colar Menino em Prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas</s:vendor>
+    <s:vendor>Lojora</s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -1021,7 +1021,7 @@ Garantia de autenticidade da Prata 925 | Joias hipoalergênicas | Karina Pratas
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas<br>
+        <strong>Fornecedor: </strong>Lojora<br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             159.90
@@ -1064,12 +1064,12 @@ Garantia de autenticidade da Prata 925 | Joias hipoalergênicas | Karina Pratas
 <h3 style="font-size: 15px; font-weight: bold; margin: 0 0 10px 0;">Você recebe</h3>
 <ul style="padding-left: 18px; margin: 0;">
 <li style="margin: 0 0 8px 0;">1 Colar Menino em Prata 925 – 45 cm</li>
-<li style="margin: 0 0 8px 0;">Certificado de autenticidade Karina Pratas</li>
-<li style="margin: 0;">Caixa de joias exclusiva Karina Pratas</li>
+<li style="margin: 0 0 8px 0;">Certificado de autenticidade Lojora</li>
+<li style="margin: 0;">Caixa de joias exclusiva Lojora</li>
 </ul>
 </div>
 <div style="border-top: 1px solid #e8e8ea; padding-top: 14px; font-size: 14px; color: #444;">
-<strong>Garantia:</strong> Garantia de autenticidade da Prata 925 | Joias hipoalergênicas | Karina Pratas
+<strong>Garantia:</strong> Garantia de autenticidade da Prata 925 | Joias hipoalergênicas | Lojora
 </div>
 </div></td>
   </tr>
@@ -1077,7 +1077,7 @@ Garantia de autenticidade da Prata 925 | Joias hipoalergênicas | Karina Pratas
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10304855277849</id>
+      <id>/products/10304855277849</id>
       <title>Default Title</title>
       <s:price currency="BRL">159.90</s:price>
       <s:sku>C-138</s:sku>
@@ -1085,13 +1085,13 @@ Garantia de autenticidade da Prata 925 | Joias hipoalergênicas | Karina Pratas
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/10304822575385</id>
+    <id>/products/10304822575385</id>
     <published>2026-03-21T16:52:29-03:00</published>
     <updated>2026-03-21T16:52:29-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/colar-chave-e-cadeado-45-cm-em-prata-925"/>
+    <link rel="alternate" type="text/html" href="/products/colar-chave-e-cadeado-45-cm-em-prata-925"/>
     <title>Colar Chave e Cadeado 45 cm em Prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -1099,7 +1099,7 @@ Garantia de autenticidade da Prata 925 | Joias hipoalergênicas | Karina Pratas
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             169.90
@@ -1126,19 +1126,19 @@ Garantia de autenticidade da Prata 925 | Joias hipoalergênicas | Karina Pratas
 <ul style="padding-left: 18px; margin: 0;">
 <li style="margin: 0 0 8px 0;">1 Colar Chave e Cadeado em Prata 925</li>
 <li style="margin: 0 0 8px 0;">1 Corrente Veneziana V12 de 45 cm</li>
-<li style="margin: 0 0 8px 0;">Certificado de autenticidade Karina Pratas</li>
-<li style="margin: 0;">Caixa de joias exclusiva Karina Pratas</li>
+<li style="margin: 0 0 8px 0;">Certificado de autenticidade Lojora</li>
+<li style="margin: 0;">Caixa de joias exclusiva Lojora</li>
 </ul>
 </div>
 <div style="border-top: 1px solid #e8e8ea; padding-top: 14px; font-size: 14px; color: #444;">
-<strong>Garantia:</strong> Garantia de autenticidade da Prata 925 | Joias hipoalergênicas | Karina Pratas</div>
+<strong>Garantia:</strong> Garantia de autenticidade da Prata 925 | Joias hipoalergênicas | Lojora</div>
 </div></td>
   </tr>
 </table>
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10304822575385</id>
+      <id>/products/10304822575385</id>
       <title>Default Title</title>
       <s:price currency="BRL">169.90</s:price>
       <s:sku>C-104</s:sku>
@@ -1146,13 +1146,13 @@ Garantia de autenticidade da Prata 925 | Joias hipoalergênicas | Karina Pratas
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/10302562894105</id>
+    <id>/products/10302562894105</id>
     <published>2026-03-20T15:29:21-03:00</published>
     <updated>2026-03-20T15:29:21-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/conjunto-colar-coracao-cravejado-e-cristo-redentor-em-prata-925"/>
+    <link rel="alternate" type="text/html" href="/products/conjunto-colar-coracao-cravejado-e-cristo-redentor-em-prata-925"/>
     <title>Conjunto Colar Coração Cravejado e Cristo Redentor em Prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -1160,7 +1160,7 @@ Garantia de autenticidade da Prata 925 | Joias hipoalergênicas | Karina Pratas
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             309.90
@@ -1207,12 +1207,12 @@ Garantia de autenticidade da Prata 925 | Joias hipoalergênicas | Karina Pratas
 <ul style="padding-left: 18px; margin: 0;">
 <li style="margin: 0 0 8px 0;">1 Colar Coração Cravejado em Prata 925 com corrente de 45 cm</li>
 <li style="margin: 0 0 8px 0;">1 Colar Cristo Redentor em Prata 925 com corrente de 45 cm</li>
-<li style="margin: 0 0 8px 0;">Certificado de autenticidade Karina Pratas</li>
-<li style="margin: 0;">Caixa de joias exclusiva Karina Pratas</li>
+<li style="margin: 0 0 8px 0;">Certificado de autenticidade Lojora</li>
+<li style="margin: 0;">Caixa de joias exclusiva Lojora</li>
 </ul>
 </div>
 <div style="border-top: 1px solid #e8e8ea; padding-top: 14px; font-size: 14px; color: #444;">
-<strong>Garantia:</strong> Garantia vitalícia da Prata 925 | Joias hipoalergênicas | Karina Pratas
+<strong>Garantia:</strong> Garantia vitalícia da Prata 925 | Joias hipoalergênicas | Lojora
 </div>
 </div></td>
   </tr>
@@ -1220,7 +1220,7 @@ Garantia de autenticidade da Prata 925 | Joias hipoalergênicas | Karina Pratas
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10302562894105</id>
+      <id>/products/10302562894105</id>
       <title>Default Title</title>
       <s:price currency="BRL">309.90</s:price>
       <s:sku/>
@@ -1228,13 +1228,13 @@ Garantia de autenticidade da Prata 925 | Joias hipoalergênicas | Karina Pratas
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/10301483122969</id>
+    <id>/products/10301483122969</id>
     <published>2026-03-18T17:20:53-03:00</published>
     <updated>2026-03-18T17:20:53-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/colar-cristo-redentor-prata-926"/>
+    <link rel="alternate" type="text/html" href="/products/colar-cristo-redentor-prata-926"/>
     <title>Colar Cristo Redentor Prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -1242,7 +1242,7 @@ Garantia de autenticidade da Prata 925 | Joias hipoalergênicas | Karina Pratas
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             129.90
@@ -1287,12 +1287,12 @@ Garantia de autenticidade da Prata 925 | Joias hipoalergênicas | Karina Pratas
 <ul style="padding-left: 18px; margin: 0;">
 <li style="margin: 0 0 8px 0;">1 Colar Cristo Redentor em Prata 925</li>
 <li style="margin: 0 0 8px 0;">1 Corrente de 45 cm</li>
-<li style="margin: 0 0 8px 0;">Certificado de autenticidade Karina Pratas</li>
-<li style="margin: 0;">Caixa de joias exclusiva Karina Pratas</li>
+<li style="margin: 0 0 8px 0;">Certificado de autenticidade Lojora</li>
+<li style="margin: 0;">Caixa de joias exclusiva Lojora</li>
 </ul>
 </div>
 <div style="border-top: 1px solid #e8e8ea; padding-top: 14px; font-size: 14px; color: #444;">
-<strong>Garantia:</strong> Joias Karina Pratas | Prata 925 legítima | Garantia de autenticidade
+<strong>Garantia:</strong> Joias Lojora | Prata 925 legítima | Garantia de autenticidade
 </div>
   </div></td>
   </tr>
@@ -1300,7 +1300,7 @@ Garantia de autenticidade da Prata 925 | Joias hipoalergênicas | Karina Pratas
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10301483122969</id>
+      <id>/products/10301483122969</id>
       <title>Default Title</title>
       <s:price currency="BRL">129.90</s:price>
       <s:sku/>
@@ -1308,13 +1308,13 @@ Garantia de autenticidade da Prata 925 | Joias hipoalergênicas | Karina Pratas
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/10301480861977</id>
+    <id>/products/10301480861977</id>
     <published>2026-03-18T17:12:39-03:00</published>
     <updated>2026-03-18T17:12:39-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/colar-cristo-redentor-prata-925"/>
+    <link rel="alternate" type="text/html" href="/products/colar-cristo-redentor-prata-925"/>
     <title>Colar Cristo Redentor Prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -1322,7 +1322,7 @@ Garantia de autenticidade da Prata 925 | Joias hipoalergênicas | Karina Pratas
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             139.90
@@ -1367,12 +1367,12 @@ Garantia de autenticidade da Prata 925 | Joias hipoalergênicas | Karina Pratas
 <ul style="padding-left: 18px; margin: 0;">
 <li style="margin: 0 0 8px 0;">1 Colar Cristo Redentor em Prata 925</li>
 <li style="margin: 0 0 8px 0;">1 Corrente de 45 cm</li>
-<li style="margin: 0 0 8px 0;">Certificado de autenticidade Karina Pratas</li>
-<li style="margin: 0;">Caixa de joias exclusiva Karina Pratas</li>
+<li style="margin: 0 0 8px 0;">Certificado de autenticidade Lojora</li>
+<li style="margin: 0;">Caixa de joias exclusiva Lojora</li>
 </ul>
 </div>
 <div style="border-top: 1px solid #e8e8ea; padding-top: 14px; font-size: 14px; color: #444;">
-<strong>Garantia:</strong> Joias Karina Pratas | Prata 925 legítima | Garantia de autenticidade
+<strong>Garantia:</strong> Joias Lojora | Prata 925 legítima | Garantia de autenticidade
 </div>
 </div></td>
   </tr>
@@ -1380,7 +1380,7 @@ Garantia de autenticidade da Prata 925 | Joias hipoalergênicas | Karina Pratas
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10301480861977</id>
+      <id>/products/10301480861977</id>
       <title>Default Title</title>
       <s:price currency="BRL">139.90</s:price>
       <s:sku/>
@@ -1388,13 +1388,13 @@ Garantia de autenticidade da Prata 925 | Joias hipoalergênicas | Karina Pratas
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/10297000427801</id>
+    <id>/products/10297000427801</id>
     <published>2026-03-14T17:27:50-03:00</published>
     <updated>2026-03-14T17:27:50-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/choker-lacraia-prata-925"/>
+    <link rel="alternate" type="text/html" href="/products/choker-lacraia-prata-925"/>
     <title>Choker Lacraia Prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -1402,7 +1402,7 @@ Garantia de autenticidade da Prata 925 | Joias hipoalergênicas | Karina Pratas
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             299.90
@@ -1447,19 +1447,19 @@ Garantia de autenticidade da Prata 925 | Joias hipoalergênicas | Karina Pratas
 <ul style="padding-left: 18px; margin: 0;">
 <li style="margin: 0 0 8px 0;">1 Choker Lacraia em Prata 925</li>
 <li style="margin: 0 0 8px 0;">1 Corrente de 45 cm</li>
-<li style="margin: 0 0 8px 0;">Certificado de autenticidade Karina Pratas</li>
-<li style="margin: 0;">Caixa de joias exclusiva Karina Pratas</li>
+<li style="margin: 0 0 8px 0;">Certificado de autenticidade Lojora</li>
+<li style="margin: 0;">Caixa de joias exclusiva Lojora</li>
 </ul>
 </div>
 <div style="border-top: 1px solid #e8e8ea; padding-top: 14px; font-size: 14px; color: #444;">
-<strong>Garantia:</strong> Garantia vitalícia da Prata 925 | Joias hipoalergênicas | Karina Pratas</div>
+<strong>Garantia:</strong> Garantia vitalícia da Prata 925 | Joias hipoalergênicas | Lojora</div>
 </div></td>
   </tr>
 </table>
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10297000427801</id>
+      <id>/products/10297000427801</id>
       <title>Default Title</title>
       <s:price currency="BRL">299.90</s:price>
       <s:sku>C-067</s:sku>
@@ -1467,13 +1467,13 @@ Garantia de autenticidade da Prata 925 | Joias hipoalergênicas | Karina Pratas
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/10293876064537</id>
+    <id>/products/10293876064537</id>
     <published>2026-03-11T21:37:45-03:00</published>
     <updated>2026-03-11T21:37:45-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/colar-estrela-do-mar-prata-925"/>
+    <link rel="alternate" type="text/html" href="/products/colar-estrela-do-mar-prata-925"/>
     <title>Colar Estrela do Mar Prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -1481,7 +1481,7 @@ Garantia de autenticidade da Prata 925 | Joias hipoalergênicas | Karina Pratas
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             159.90
@@ -1528,14 +1528,14 @@ Garantia de autenticidade da Prata 925 | Joias hipoalergênicas | Karina Pratas
 </ul>
 </div>
 <div style="border-top: 1px solid #e8e8ea; padding-top: 14px; font-size: 14px; color: #444;">
-<strong>Garantia:</strong> Garantia de autenticidade da Prata 925 | Joias hipoalergênicas | Karina Pratas</div>
+<strong>Garantia:</strong> Garantia de autenticidade da Prata 925 | Joias hipoalergênicas | Lojora</div>
 </div></td>
   </tr>
 </table>
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10293876064537</id>
+      <id>/products/10293876064537</id>
       <title>Default Title</title>
       <s:price currency="BRL">159.90</s:price>
       <s:sku>C-106</s:sku>
@@ -1543,13 +1543,13 @@ Garantia de autenticidade da Prata 925 | Joias hipoalergênicas | Karina Pratas
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/10293872918809</id>
+    <id>/products/10293872918809</id>
     <published>2026-03-11T21:28:55-03:00</published>
     <updated>2026-03-11T21:28:55-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/colar-espinha-de-peixe-prata-925"/>
+    <link rel="alternate" type="text/html" href="/products/colar-espinha-de-peixe-prata-925"/>
     <title>Colar Espinha de Peixe Prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -1557,7 +1557,7 @@ Garantia de autenticidade da Prata 925 | Joias hipoalergênicas | Karina Pratas
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             199.90
@@ -1602,19 +1602,19 @@ Garantia de autenticidade da Prata 925 | Joias hipoalergênicas | Karina Pratas
 <ul style="padding-left: 18px; margin: 0;">
 <li style="margin: 0 0 8px 0;">1 Colar Espinha de Peixe em Prata 925</li>
 <li style="margin: 0 0 8px 0;">1 Corrente de 45 cm</li>
-<li style="margin: 0 0 8px 0;">Certificado de autenticidade Karina Pratas</li>
-<li style="margin: 0;">Caixa de joias exclusiva Karina Pratas</li>
+<li style="margin: 0 0 8px 0;">Certificado de autenticidade Lojora</li>
+<li style="margin: 0;">Caixa de joias exclusiva Lojora</li>
 </ul>
 </div>
 <div style="border-top: 1px solid #e8e8ea; padding-top: 14px; font-size: 14px; color: #444;">
-<strong>Garantia:</strong> Joias Karina Pratas | Prata 925 legítima | Garantia de autenticidade</div>
+<strong>Garantia:</strong> Joias Lojora | Prata 925 legítima | Garantia de autenticidade</div>
 </div></td>
   </tr>
 </table>
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10293872918809</id>
+      <id>/products/10293872918809</id>
       <title>Default Title</title>
       <s:price currency="BRL">199.90</s:price>
       <s:sku>C-108</s:sku>
@@ -1622,13 +1622,13 @@ Garantia de autenticidade da Prata 925 | Joias hipoalergênicas | Karina Pratas
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/10293826191641</id>
+    <id>/products/10293826191641</id>
     <published>2026-03-11T20:03:03-03:00</published>
     <updated>2026-03-11T20:03:03-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/colar-lua-e-estrela-prata-925"/>
+    <link rel="alternate" type="text/html" href="/products/colar-lua-e-estrela-prata-925"/>
     <title>Colar Lua e Estrela Prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -1636,7 +1636,7 @@ Garantia de autenticidade da Prata 925 | Joias hipoalergênicas | Karina Pratas
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             259.90
@@ -1691,11 +1691,11 @@ Garantia de autenticidade da Prata 925 | Joias hipoalergênicas | Karina Pratas
     <ul style="padding-left:18px; margin:0 0 12px 0;">
       <li style="margin:0 0 6px 0;">1 Colar Lua e Estrela em Prata 925</li>
       <li style="margin:0 0 6px 0;">1 Corrente de 45 cm</li>
-      <li style="margin:0 0 6px 0;">Certificado de autenticidade Karina Pratas</li>
-      <li style="margin:0;">Caixa de joias exclusiva Karina Pratas</li>
+      <li style="margin:0 0 6px 0;">Certificado de autenticidade Lojora</li>
+      <li style="margin:0;">Caixa de joias exclusiva Lojora</li>
     </ul>
     <p style="margin:0; font-size:14px;">
-      <strong>Joias Karina Pratas</strong> | Prata 925 legítima | Garantia de autenticidade
+      <strong>Joias Lojora</strong> | Prata 925 legítima | Garantia de autenticidade
     </p>
   </div>
 </div></td>
@@ -1704,7 +1704,7 @@ Garantia de autenticidade da Prata 925 | Joias hipoalergênicas | Karina Pratas
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10293826191641</id>
+      <id>/products/10293826191641</id>
       <title>Default Title</title>
       <s:price currency="BRL">259.90</s:price>
       <s:sku/>

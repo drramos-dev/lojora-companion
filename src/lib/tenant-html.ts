@@ -118,14 +118,14 @@ export function renderLojaHtml(template: string, loja: LojaPublica): string {
   );
 
   // 2. Marca textual
-  html = html.split("Karina Pratas").join(escapeHtml(loja.nome));
+  html = html.split("Lojora").join(escapeHtml(loja.nome));
 
   // 3. Título da página
   html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(loja.nome)}</title>`);
 
   // 4. Dados + runtime de personalização
   const inject = `<script>window.__LOJA__=${JSON.stringify(dados).replace(/</g, "\\u003c")};</script>
-<script src="/tenant-runtime.js?v=template-padrao-v4" defer></script>`;
+<script src="/tenant-runtime.js?v=sem-externos-v9" defer></script>`;
   html = html.includes("</body>")
     ? html.replace("</body>", `${inject}\n</body>`)
     : html + inject;

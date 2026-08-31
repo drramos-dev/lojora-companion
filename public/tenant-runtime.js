@@ -28,13 +28,13 @@
     nodes.forEach(function (textNode) {
       var parent = textNode.parentElement;
       if (!parent || parent.closest("script, style")) return;
-      if (/karinapratas/i.test(textNode.nodeValue || "") && /@/.test(textNode.nodeValue || "")) {
+      if (/karina/i.test(textNode.nodeValue || "") && /@/.test(textNode.nodeValue || "")) {
         var contactLine = parent.closest("p");
         if (contactLine) contactLine.remove();
         return;
       }
       textNode.nodeValue = textNode.nodeValue
-        .replace(/Karina Pratas/gi, L.nome)
+        .replace(/Lojora/gi, L.nome)
         .replace(/Karina/gi, L.nome);
     });
 
@@ -622,13 +622,13 @@
     });
     // JSON-LD e metadados não podem apontar para o domínio de referência.
     each(document, 'script[type="application/ld+json"]', function (sc) {
-      if (/karinapratas/i.test(sc.textContent || "")) {
+      if (/karina/i.test(sc.textContent || "")) {
         sc.textContent = (sc.textContent || "")
           .replace(/https?:\/\/(www\.)?karinapratas\.com\.br/gi, window.location.origin + "/loja/" + encodeURIComponent(L.slug));
       }
     });
     // Selos/badges que embutem o domínio de referência na query string
-    each(document, 'a[href*="karinapratas"]', function (a) {
+    each(document, 'a[href*="karina"]', function (a) {
       var h = a.getAttribute("href") || "";
       if (h.indexOf("transparencyreport.google.com") !== -1 || h.indexOf("safe-browsing") !== -1) {
         var li = a.closest("li, div, span");
@@ -637,7 +637,7 @@
         a.setAttribute("href", "/loja/" + encodeURIComponent(L.slug));
       }
     });
-    each(document, 'meta[content*="karinapratas"]', function (m) {
+    each(document, 'meta[content*="karina"]', function (m) {
       m.setAttribute("content", m.getAttribute("content").replace(/https?:\/\/(www\.)?karinapratas\.com\.br/gi, window.location.origin + "/loja/" + encodeURIComponent(L.slug)));
     });
   }
@@ -1212,7 +1212,45 @@
     aplicarRodape();
   }
 
+  /**
+   * O projeto não usa mais nenhuma imagem hospedada fora da Lojora.
+   * Toda imagem do template que não existir localmente vira um bloco neutro,
+   * preservando o layout até o lojista subir a própria foto.
+   */
+  function neutralizarImagensQuebradas() {
+    function tratar(img) {
+      if (img.getAttribute("data-lojora-placeholder") === "1") return;
+      img.setAttribute("data-lojora-placeholder", "1");
+      img.removeAttribute("srcset");
+      img.alt = "";
+      // Sem a imagem original disponível localmente, o bloco inteiro sai da
+      // vitrine — o lojista publica os próprios banners pelo painel.
+      var bloco =
+        img.closest("[data-lojora-secao], .banner-collage__item, .slideshow__slide, .banner, .image-with-text, .multicolumn-card, .card") ||
+        img.closest("[id^='shopify-section']");
+      if (bloco && !/header|announcement|footer/i.test(bloco.id || "")) bloco.remove();
+      else img.style.display = "none";
+    }
+    function ligar(img) {
+      if (img.complete && img.naturalWidth === 0 && img.currentSrc) tratar(img);
+      img.addEventListener("error", function () {
+        tratar(img);
+      });
+    }
+    each(document, "img", ligar);
+    new MutationObserver(function (muts) {
+      muts.forEach(function (m) {
+        Array.prototype.forEach.call(m.addedNodes, function (n) {
+          if (n.nodeType !== 1) return;
+          if (n.tagName === "IMG") ligar(n);
+          else each(n, "img", ligar);
+        });
+      });
+    }).observe(document.documentElement, { childList: true, subtree: true });
+  }
+
   function run() {
+    neutralizarImagensQuebradas();
     try {
       each(document, "#shopify-section-barra-topo-vision", function (timer) { timer.remove(); });
       corrigirLinksHome();

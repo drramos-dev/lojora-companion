@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <feed xml:lang="pt-BR" xmlns="http://www.w3.org/2005/Atom" xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:s="http://jadedpixel.com/-/spec/shopify">
-  <id>https://www.karinapratas.com.br/collections/all.atom</id>
-  <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/collections/all"/>
-  <link rel="self" type="application/atom+xml" href="https://www.karinapratas.com.br/collections/pulseiras.atom"/>
-  <title>Karina Pratas </title>
+  <id>/collections/all.atom</id>
+  <link rel="alternate" type="text/html" href="/collections/all"/>
+  <link rel="self" type="application/atom+xml" href="/collections/pulseiras.atom"/>
+  <title>Lojora </title>
   <updated>2026-06-12T12:06:22-03:00</updated>
   <author>
-    <name>Karina Pratas </name>
+    <name>Lojora </name>
   </author>
   <entry>
-    <id>https://www.karinapratas.com.br/products/10663435698457</id>
+    <id>/products/10663435698457</id>
     <published>2026-06-12T12:06:22-03:00</published>
     <updated>2026-06-12T12:06:22-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/bracelete-sao-bento-em-prata-925"/>
+    <link rel="alternate" type="text/html" href="/products/bracelete-sao-bento-em-prata-925"/>
     <title>Bracelete São Bento em Prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -23,7 +23,7 @@
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             158.80
@@ -38,18 +38,18 @@
 <h3 style="margin: 0 0 10px; font-size: 16px; font-weight: bold;">Você recebe</h3>
 <ul style="margin: 0; padding-left: 20px;">
 <li>1 Bracelete São Bento em Prata 925.</li>
-<li>Embalagem exclusiva Karina Pratas.</li>
+<li>Embalagem exclusiva Lojora.</li>
 <li>Certificado de autenticidade.</li>
 </ul>
 <hr style="margin: 16px 0; border: none; border-top: 1px solid #e6e6e6;">
-<p style="margin: 0; font-size: 13px; color: #333;"><strong>Karina Pratas</strong> | Prata 925 legítima | <strong>Garantia vitalícia de autenticidade</strong></p>
+<p style="margin: 0; font-size: 13px; color: #333;"><strong>Lojora</strong> | Prata 925 legítima | <strong>Garantia vitalícia de autenticidade</strong></p>
 </div></td>
   </tr>
 </table>
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10663435698457</id>
+      <id>/products/10663435698457</id>
       <title>Default Title</title>
       <s:price currency="BRL">158.80</s:price>
       <s:sku/>
@@ -57,13 +57,13 @@
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/10296944492825</id>
+    <id>/products/10296944492825</id>
     <published>2026-03-14T15:23:13-03:00</published>
     <updated>2026-03-14T15:23:13-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/bracelete-torcido-prata-925"/>
+    <link rel="alternate" type="text/html" href="/products/bracelete-torcido-prata-925"/>
     <title>Bracelete Torcido Prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -71,7 +71,7 @@
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             89.90
@@ -118,14 +118,14 @@
 </ul>
 </div>
 <div style="border-top: 1px solid #e8e8ea; padding-top: 14px; font-size: 14px; color: #444;">
-<strong>Garantia:</strong> Garantia de autenticidade da Prata 925 | Joias hipoalergênicas | Karina Pratas</div>
+<strong>Garantia:</strong> Garantia de autenticidade da Prata 925 | Joias hipoalergênicas | Lojora</div>
 </div></td>
   </tr>
 </table>
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10296944492825</id>
+      <id>/products/10296944492825</id>
       <title>Default Title</title>
       <s:price currency="BRL">89.90</s:price>
       <s:sku>BR-006</s:sku>
@@ -133,13 +133,13 @@
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/10264722637081</id>
+    <id>/products/10264722637081</id>
     <published>2026-02-06T16:40:39-03:00</published>
     <updated>2026-02-06T16:40:39-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/braceletes-capy"/>
+    <link rel="alternate" type="text/html" href="/products/braceletes-capy"/>
     <title>Braceletes Capy</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -147,7 +147,7 @@
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             189.90
@@ -183,38 +183,38 @@
 <ul style="margin: 0; padding-left: 20px; list-style-type: disc;">
 <li>1 Colar Veneziana em Prata 925 — 45 cm.   </li>
 <li>1 Pingente cravejado com a letra escolhida (6 × 6 mm).   </li>
-<li>Certificado de autenticidade Karina Pratas. </li>
+<li>Certificado de autenticidade Lojora. </li>
 </ul>
   
-<p style="margin: 0; font-size: 13px; color: #333;">    <strong>Joia personalizada Karina Pratas</strong> | Prata 925 legítima | <strong>Garantia vitalícia de autenticidade</strong>  </p>
+<p style="margin: 0; font-size: 13px; color: #333;">    <strong>Joia personalizada Lojora</strong> | Prata 925 legítima | <strong>Garantia vitalícia de autenticidade</strong>  </p>
 </div></td>
   </tr>
 </table>
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10264722637081</id>
+      <id>/products/10264722637081</id>
       <title>Pulseira Capy Treino</title>
       <s:price currency="BRL">189.90</s:price>
       <s:sku/>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10264722637081</id>
+      <id>/products/10264722637081</id>
       <title>Pulseira Capy Pizza</title>
       <s:price currency="BRL">189.90</s:price>
       <s:sku/>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10264722637081</id>
+      <id>/products/10264722637081</id>
       <title>Pulseira Capy Amor</title>
       <s:price currency="BRL">189.90</s:price>
       <s:sku/>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10264722637081</id>
+      <id>/products/10264722637081</id>
       <title>Pulseira Capy Café</title>
       <s:price currency="BRL">189.90</s:price>
       <s:sku/>
@@ -222,13 +222,13 @@
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/10248303313177</id>
+    <id>/products/10248303313177</id>
     <published>2026-01-23T10:25:12-03:00</published>
     <updated>2026-01-23T10:25:12-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/porta-cartao-karina-pratas"/>
-    <title>Porta Cartão Karina Pratas</title>
+    <link rel="alternate" type="text/html" href="/products/porta-cartao-karina-pratas"/>
+    <title>Porta Cartão Lojora</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -236,7 +236,7 @@
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             74.90
@@ -247,7 +247,7 @@
     <td colspan="2"><!-- KP | DESCRIÇÃO (SITE) | SEM INTRO | APENAS: NOME + DETALHES + VOCÊ RECEBE -->
 <div style="font-family:Montserrat,Arial,sans-serif;color:#111;line-height:1.5;">
   <h2 style="margin:0 0 14px 0;font-size:22px;font-weight:600;letter-spacing:.2px;">
-    Porta Cartão Karina Pratas – Preto e Vermelho
+    Porta Cartão Lojora – Preto e Vermelho
   </h2>
   <h3 style="margin:0 0 10px 0;font-size:16px;font-weight:600;">
     Detalhes que você precisa saber
@@ -271,7 +271,7 @@
   </h3>
   <ul style="margin:0;padding-left:18px;font-size:14px;">
     <li style="margin:8px 0;">
-<strong>1 Porta Cartão Karina Pratas</strong> (na cor selecionada).</li>
+<strong>1 Porta Cartão Lojora</strong> (na cor selecionada).</li>
   </ul>
   <p style="margin:14px 0 0 0;font-size:12.5px;color:#555;">
     Observação: pode haver variação de até 1–3 mm nas medidas e pequenas diferenças de tonalidade conforme a tela do dispositivo.
@@ -283,14 +283,14 @@
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10248303313177</id>
+      <id>/products/10248303313177</id>
       <title>PRETO</title>
       <s:price currency="BRL">74.90</s:price>
       <s:sku/>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10248303313177</id>
+      <id>/products/10248303313177</id>
       <title>VERMELHO</title>
       <s:price currency="BRL">74.90</s:price>
       <s:sku/>
@@ -298,13 +298,13 @@
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/10181070389529</id>
+    <id>/products/10181070389529</id>
     <published>2025-11-02T11:48:38-03:00</published>
     <updated>2025-11-02T11:48:38-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/oculos-de-sol-vintage-karina-pratas"/>
-    <title>Óculos de Sol Vintage Karina Pratas</title>
+    <link rel="alternate" type="text/html" href="/products/oculos-de-sol-vintage-karina-pratas"/>
+    <title>Óculos de Sol Vintage Lojora</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -312,7 +312,7 @@
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             79.90
@@ -365,13 +365,13 @@
     </h3>
     <ul style="margin:0; padding-left:18px; font-size:14px;">
       <li>1 Óculos de Sol Vintage com proteção UV400</li>
-      <li>1 Estojo protetor Karina Pratas</li>
+      <li>1 Estojo protetor Lojora</li>
       <li>1 Flanela premium para limpeza</li>
-      <li>Certificado de garantia e autenticidade Karina Pratas</li>
+      <li>Certificado de garantia e autenticidade Lojora</li>
     </ul>
   </div>
   <div style="font-size:12.5px; color:#444; margin-top:14px;">
-    Acessório exclusivo Karina Pratas | Proteção UV400 | Design unissex | Garantia de qualidade
+    Acessório exclusivo Lojora | Proteção UV400 | Design unissex | Garantia de qualidade
   </div>
 </div>
 </td>
@@ -380,7 +380,7 @@
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10181070389529</id>
+      <id>/products/10181070389529</id>
       <title>Default Title</title>
       <s:price currency="BRL">79.90</s:price>
       <s:sku>BBOV-KP</s:sku>
@@ -388,13 +388,13 @@
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/10154660036889</id>
+    <id>/products/10154660036889</id>
     <published>2025-10-04T11:08:16-03:00</published>
     <updated>2025-10-04T11:08:16-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/bracelete-quadrado-em-prata-925"/>
+    <link rel="alternate" type="text/html" href="/products/bracelete-quadrado-em-prata-925"/>
     <title>Bracelete Quadrado em Prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -402,7 +402,7 @@
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             119.90
@@ -410,7 +410,7 @@
     </td>
   </tr>
   <tr>
-    <td colspan="2"><!-- Descrição Karina Pratas – Bracelete Quadrado em Prata 925 -->
+    <td colspan="2"><!-- Descrição Lojora – Bracelete Quadrado em Prata 925 -->
 <div style="font-family:Montserrat,Arial,sans-serif;color:#000;line-height:1.6;font-size:13px;">
   <strong>Bracelete Quadrado – Prata 925</strong>
   <hr style="border:0;border-top:1px solid #E5E5E5;margin:12px 0;">
@@ -431,20 +431,20 @@
   <hr style="border:0;border-top:1px solid #E5E5E5;margin:12px 0;">
   <strong>Você recebe:</strong><br>
   • 1 Bracelete Quadrado em Prata 925.<br>
-  • Certificado de autenticidade Karina Pratas.<br><br>
+  • Certificado de autenticidade Lojora.<br><br>
   <hr style="border:0;border-top:1px solid #E5E5E5;margin:12px 0;">
   <div style="text-align:center;font-size:12px;color:#555;">
-    Garantia vitalícia da Prata 925 | Joias hipoalergênicas | Karina Pratas
+    Garantia vitalícia da Prata 925 | Joias hipoalergênicas | Lojora
   </div>
 </div>
-<!-- /Descrição Karina Pratas -->
+<!-- /Descrição Lojora -->
 </td>
   </tr>
 </table>
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10154660036889</id>
+      <id>/products/10154660036889</id>
       <title>Default Title</title>
       <s:price currency="BRL">119.90</s:price>
       <s:sku/>
@@ -452,13 +452,13 @@
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/10153067839769</id>
+    <id>/products/10153067839769</id>
     <published>2025-10-02T09:32:55-03:00</published>
     <updated>2025-10-02T09:32:55-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/presente-necessaire"/>
-    <title>Nécessaire Karina Pratas</title>
+    <link rel="alternate" type="text/html" href="/products/presente-necessaire"/>
+    <title>Nécessaire Lojora</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -466,7 +466,7 @@
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             89.90
@@ -474,33 +474,33 @@
     </td>
   </tr>
   <tr>
-    <td colspan="2"><!-- Descrição Karina Pratas – Nécessaire Brinde -->
+    <td colspan="2"><!-- Descrição Lojora – Nécessaire Brinde -->
 <div style="font-family:Montserrat,Arial,sans-serif;color:#000;line-height:1.6;font-size:13px;">
-  <strong>Nécessaire Karina Pratas – Cores Sortidas</strong>
+  <strong>Nécessaire Lojora – Cores Sortidas</strong>
   <hr style="border:0;border-top:1px solid #E5E5E5;margin:12px 0;">
   <strong>Detalhes que você precisa saber:</strong><br>
   • <strong>Material:</strong> Nylon de alta qualidade – leve, resistente e fácil de limpar.<br>
   • <strong>Design:</strong> Estrutura retangular com fechamento em zíper e acabamento premium.<br>
-  • <strong>Cores:</strong> Sortidas – tons selecionados dentro da paleta Karina Pratas, remetendo à sofisticação e delicadeza da marca.<br>
+  • <strong>Cores:</strong> Sortidas – tons selecionados dentro da paleta Lojora, remetendo à sofisticação e delicadeza da marca.<br>
   • <strong>Medidas:</strong> 20 cm (comprimento) × 10 cm (altura) × 7 cm (largura).<br>
   • <strong>Uso:</strong> Ideal para guardar joias, acessórios, maquiagens ou pequenos itens pessoais com praticidade e estilo.<br>
   • <strong>Acabamento:</strong> Costura reforçada e toque macio – combina elegância e funcionalidade.<br>
   <hr style="border:0;border-top:1px solid #E5E5E5;margin:12px 0;">
   <strong>Você recebe:</strong><br>
-  • 1 Nécessaire exclusiva Karina Pratas (cores sortidas).<br><br>
+  • 1 Nécessaire exclusiva Lojora (cores sortidas).<br><br>
   <hr style="border:0;border-top:1px solid #E5E5E5;margin:12px 0;">
   <div style="text-align:center;font-size:12px;color:#555;">
-    Brinde exclusivo Karina Pratas | Design funcional e sofisticado | Produzido em nylon premium
+    Brinde exclusivo Lojora | Design funcional e sofisticado | Produzido em nylon premium
   </div>
 </div>
-<!-- /Descrição Karina Pratas -->
+<!-- /Descrição Lojora -->
 </td>
   </tr>
 </table>
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10153067839769</id>
+      <id>/products/10153067839769</id>
       <title>Default Title</title>
       <s:price currency="BRL">89.90</s:price>
       <s:sku/>
@@ -508,13 +508,13 @@
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/10153052340505</id>
+    <id>/products/10153052340505</id>
     <published>2025-10-02T08:59:07-03:00</published>
     <updated>2025-10-02T08:59:07-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/presente-porta-joias-cor-sortida"/>
-    <title>Porta Joias Karina Pratas</title>
+    <link rel="alternate" type="text/html" href="/products/presente-porta-joias-cor-sortida"/>
+    <title>Porta Joias Lojora</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -522,7 +522,7 @@
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             129.90
@@ -530,9 +530,9 @@
     </td>
   </tr>
   <tr>
-    <td colspan="2"><!-- Descrição Karina Pratas – Porta-Joias Mini -->
+    <td colspan="2"><!-- Descrição Lojora – Porta-Joias Mini -->
 <div style="font-family:Montserrat,Arial,sans-serif;color:#000;line-height:1.6;font-size:13px;">
-  <strong>Porta-Joias Mini Karina Pratas – Compacto, Prático e Sofisticado</strong>
+  <strong>Porta-Joias Mini Lojora – Compacto, Prático e Sofisticado</strong>
   <hr style="border:0;border-top:1px solid #E5E5E5;margin:12px 0;">
   <strong>Detalhes que você precisa saber:</strong><br>
   • <strong>Tamanhos disponíveis:</strong><br>
@@ -542,23 +542,23 @@
   • <strong>Acabamento:</strong> Material resistente e toque suave, com forro interno macio que protege as joias contra riscos.<br>
   • <strong>Fechamento:</strong> Botão metálico seguro e discreto – praticidade com elegância.<br>
   • <strong>Utilidade:</strong> Perfeito para organizar e transportar suas joias em viagens, no dia a dia ou na bolsa.<br>
-  • <strong>Estilo:</strong> Minimalista e funcional – reflete a identidade sofisticada da marca Karina Pratas.<br>
+  • <strong>Estilo:</strong> Minimalista e funcional – reflete a identidade sofisticada da marca Lojora.<br>
   <hr style="border:0;border-top:1px solid #E5E5E5;margin:12px 0;">
   <strong>Você recebe:</strong><br>
-  • 1 Porta-Joias Mini Karina Pratas (modelo e tamanho conforme disponibilidade).<br><br>
+  • 1 Porta-Joias Mini Lojora (modelo e tamanho conforme disponibilidade).<br><br>
   <hr style="border:0;border-top:1px solid #E5E5E5;margin:12px 0;">
   <div style="text-align:center;font-size:12px;color:#555;">
-    Acessório exclusivo Karina Pratas | Organização com elegância | Ideal para viagens e uso diário
+    Acessório exclusivo Lojora | Organização com elegância | Ideal para viagens e uso diário
   </div>
 </div>
-<!-- /Descrição Karina Pratas -->
+<!-- /Descrição Lojora -->
 </td>
   </tr>
 </table>
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10153052340505</id>
+      <id>/products/10153052340505</id>
       <title>Default Title</title>
       <s:price currency="BRL">129.90</s:price>
       <s:sku/>
@@ -566,13 +566,13 @@
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/9993568157977</id>
+    <id>/products/9993568157977</id>
     <published>2025-07-31T18:00:15-03:00</published>
     <updated>2025-07-31T18:00:15-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/bracelete-liso-com-pingente-nossa-senhora-das-gracas-em-prata-925"/>
+    <link rel="alternate" type="text/html" href="/products/bracelete-liso-com-pingente-nossa-senhora-das-gracas-em-prata-925"/>
     <title>Bracelete Liso com Pingente Nossa Senhora das Graças em Prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -580,7 +580,7 @@
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             149.90
@@ -622,19 +622,19 @@
 <h3 style="font-size: 15px; font-weight: bold; margin: 0 0 10px 0;">Você recebe</h3>
 <ul style="padding-left: 18px; margin: 0;">
 <li style="margin: 0 0 8px 0;">1 Bracelete Liso com Pingente Nossa Senhora das Graças em Prata 925</li>
-<li style="margin: 0 0 8px 0;">Certificado de autenticidade Karina Pratas</li>
-<li style="margin: 0;">Caixa de joias exclusiva Karina Pratas</li>
+<li style="margin: 0 0 8px 0;">Certificado de autenticidade Lojora</li>
+<li style="margin: 0;">Caixa de joias exclusiva Lojora</li>
 </ul>
 </div>
 <div style="border-top: 1px solid #e8e8ea; padding-top: 14px; font-size: 14px; color: #444;">
-<strong>Garantia:</strong> Garantia vitalícia da Prata 925 | Joias hipoalergênicas | Karina Pratas</div>
+<strong>Garantia:</strong> Garantia vitalícia da Prata 925 | Joias hipoalergênicas | Lojora</div>
 </div></td>
   </tr>
 </table>
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9993568157977</id>
+      <id>/products/9993568157977</id>
       <title>Default Title</title>
       <s:price currency="BRL">149.90</s:price>
       <s:sku>BR-008</s:sku>
@@ -642,13 +642,13 @@
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/9993530048793</id>
+    <id>/products/9993530048793</id>
     <published>2025-07-31T16:01:30-03:00</published>
     <updated>2025-07-31T16:01:30-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/pulseira-borboleta-preta-em-prata-925"/>
+    <link rel="alternate" type="text/html" href="/products/pulseira-borboleta-preta-em-prata-925"/>
     <title>Pulseira Borboleta Preta em Prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -656,7 +656,7 @@
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             169.90
@@ -664,20 +664,20 @@
     </td>
   </tr>
   <tr>
-    <td colspan="2"><!-- Descrição Karina Pratas – Pulseira Borboleta Preta -->
+    <td colspan="2"><!-- Descrição Lojora – Pulseira Borboleta Preta -->
 <div style="font-family: Montserrat,Arial,sans-serif; color: #000; line-height: 1.6; font-size: 13px;">
 <strong>Pulseira Borboleta Preta – Prata 925</strong><hr style="border: 0; border-top: 1px solid #E5E5E5; margin: 12px 0;">
 <strong>Especificações da Pulseira:</strong><br>• Material: Prata 925 legítima<br>• Aplicação: Borboleta com zircônias pretas cravejadas<br>• Estilo: Romântico, moderno e simbólico<br>• Comprimento: 18 cm<br>• Acabamento: Polido e antialérgico – brilho elegante e duradouro<hr style="border: 0; border-top: 1px solid #E5E5E5; margin: 12px 0;">
-<strong>Você recebe:</strong><br>• 1 Pulseira Borboleta Preta em Prata 925<br>• Certificado de autenticidade Karina Pratas<br><br><hr style="border: 0; border-top: 1px solid #E5E5E5; margin: 12px 0;">
-<div style="text-align: center; font-size: 12px; color: #555;">Garantia de Autenticidade| Joias hipoalergênicas | Karina Pratas</div>
+<strong>Você recebe:</strong><br>• 1 Pulseira Borboleta Preta em Prata 925<br>• Certificado de autenticidade Lojora<br><br><hr style="border: 0; border-top: 1px solid #E5E5E5; margin: 12px 0;">
+<div style="text-align: center; font-size: 12px; color: #555;">Garantia de Autenticidade| Joias hipoalergênicas | Lojora</div>
 </div>
-<!-- /Descrição Karina Pratas --></td>
+<!-- /Descrição Lojora --></td>
   </tr>
 </table>
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9993530048793</id>
+      <id>/products/9993530048793</id>
       <title>Default Title</title>
       <s:price currency="BRL">169.90</s:price>
       <s:sku>PUL023</s:sku>
@@ -685,13 +685,13 @@
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/9993526018329</id>
+    <id>/products/9993526018329</id>
     <published>2025-07-31T15:51:51-03:00</published>
     <updated>2025-07-31T15:51:51-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/pulseira-tres-borboletas-pretas-em-prata-925"/>
+    <link rel="alternate" type="text/html" href="/products/pulseira-tres-borboletas-pretas-em-prata-925"/>
     <title>Pulseira Tornozeleira Três Borboletas Pretas em Prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -699,7 +699,7 @@
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             179.90
@@ -707,7 +707,7 @@
     </td>
   </tr>
   <tr>
-    <td colspan="2"><!-- Descrição Karina Pratas – Pulseira Três Borboletas Pretas -->
+    <td colspan="2"><!-- Descrição Lojora – Pulseira Três Borboletas Pretas -->
 <div style="font-family:Montserrat,Arial,sans-serif;color:#000;line-height:1.6;font-size:13px;">
   <strong>Pulseira Três Borboletas Pretas – Prata 925</strong>
   <hr style="border:0;border-top:1px solid #E5E5E5;margin:12px 0;">
@@ -721,20 +721,20 @@
   <hr style="border:0;border-top:1px solid #E5E5E5;margin:12px 0;">
   <strong>Você recebe:</strong><br>
   • 1 Pulseira Três Borboletas Pretas em Prata 925<br>
-  • Certificado de autenticidade Karina Pratas<br><br>
+  • Certificado de autenticidade Lojora<br><br>
   <hr style="border:0;border-top:1px solid #E5E5E5;margin:12px 0;">
   <div style="text-align:center;font-size:12px;color:#555;">
-    Garantia vitalícia da Prata 925 | Joias hipoalergênicas | Karina Pratas
+    Garantia vitalícia da Prata 925 | Joias hipoalergênicas | Lojora
   </div>
 </div>
-<!-- /Descrição Karina Pratas -->
+<!-- /Descrição Lojora -->
 </td>
   </tr>
 </table>
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9993526018329</id>
+      <id>/products/9993526018329</id>
       <title>Default Title</title>
       <s:price currency="BRL">179.90</s:price>
       <s:sku/>
@@ -742,13 +742,13 @@
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/9899879694617</id>
+    <id>/products/9899879694617</id>
     <published>2025-04-01T18:28:19-03:00</published>
     <updated>2025-04-01T18:28:19-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/bracelete-simbolo-infinito-prata-925"/>
+    <link rel="alternate" type="text/html" href="/products/bracelete-simbolo-infinito-prata-925"/>
     <title>Bracelete Infinito Prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -756,7 +756,7 @@
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             129.90
@@ -764,7 +764,7 @@
     </td>
   </tr>
   <tr>
-    <td colspan="2"><!-- Descrição Karina Pratas – Bracelete Infinito -->
+    <td colspan="2"><!-- Descrição Lojora – Bracelete Infinito -->
 <div style="font-family:Montserrat,Arial,sans-serif;color:#000;line-height:1.6;font-size:13px;">
   <strong>Bracelete Infinito – Prata 925</strong>
   <hr style="border:0;border-top:1px solid #E5E5E5;margin:12px 0;">
@@ -778,20 +778,20 @@
   <hr style="border:0;border-top:1px solid #E5E5E5;margin:12px 0;">
   <strong>Você recebe:</strong><br>
   • 1 Bracelete com símbolo do infinito em Prata 925<br>
-  • Certificado de autenticidade Karina Pratas<br><br>
+  • Certificado de autenticidade Lojora<br><br>
   <hr style="border:0;border-top:1px solid #E5E5E5;margin:12px 0;">
   <div style="text-align:center;font-size:12px;color:#555;">
-    Garantia vitalícia da Prata 925 | Joias hipoalergênicas | Karina Pratas
+    Garantia vitalícia da Prata 925 | Joias hipoalergênicas | Lojora
   </div>
 </div>
-<!-- /Descrição Karina Pratas -->
+<!-- /Descrição Lojora -->
 </td>
   </tr>
 </table>
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9899879694617</id>
+      <id>/products/9899879694617</id>
       <title>Default Title</title>
       <s:price currency="BRL">129.90</s:price>
       <s:sku>BR-005</s:sku>
@@ -799,13 +799,13 @@
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/9850042745113</id>
+    <id>/products/9850042745113</id>
     <published>2025-02-17T14:51:27-03:00</published>
     <updated>2025-02-17T14:51:27-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/mix-com-tres-braceletes-lisos-click-em-prata-925"/>
+    <link rel="alternate" type="text/html" href="/products/mix-com-tres-braceletes-lisos-click-em-prata-925"/>
     <title>Mix com Três Braceletes Lisos Click Em Prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -813,7 +813,7 @@
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             179.80
@@ -829,7 +829,7 @@
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9850042745113</id>
+      <id>/products/9850042745113</id>
       <title>Default Title</title>
       <s:price currency="BRL">179.80</s:price>
       <s:sku>MB3PT925</s:sku>
@@ -837,13 +837,13 @@
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/9796443210009</id>
+    <id>/products/9796443210009</id>
     <published>2024-12-20T14:41:23-03:00</published>
     <updated>2024-12-20T14:41:23-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/bracelete-fio-quadrado-6-mm-prata-925"/>
+    <link rel="alternate" type="text/html" href="/products/bracelete-fio-quadrado-6-mm-prata-925"/>
     <title>Bracelete Fio Quadrado Prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -851,7 +851,7 @@
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             99.90
@@ -859,7 +859,7 @@
     </td>
   </tr>
   <tr>
-    <td colspan="2"><!-- Descrição Karina Pratas – Bracelete Fio Quadrado -->
+    <td colspan="2"><!-- Descrição Lojora – Bracelete Fio Quadrado -->
 <div style="font-family:Montserrat,Arial,sans-serif;color:#000;line-height:1.6;font-size:13px;">
   <strong>Bracelete Fio Quadrado – Prata 925</strong>
   <hr style="border:0;border-top:1px solid #E5E5E5;margin:12px 0;">
@@ -873,20 +873,20 @@
   <hr style="border:0;border-top:1px solid #E5E5E5;margin:12px 0;">
   <strong>Você recebe:</strong><br>
   • 1 Bracelete de fio quadrado 6 mm em Prata 925<br>
-  • Certificado de autenticidade Karina Pratas<br><br>
+  • Certificado de autenticidade Lojora<br><br>
   <hr style="border:0;border-top:1px solid #E5E5E5;margin:12px 0;">
   <div style="text-align:center;font-size:12px;color:#555;">
-    Garantia vitalícia da Prata 925 | Joias hipoalergênicas | Karina Pratas
+    Garantia vitalícia da Prata 925 | Joias hipoalergênicas | Lojora
   </div>
 </div>
-<!-- /Descrição Karina Pratas -->
+<!-- /Descrição Lojora -->
 </td>
   </tr>
 </table>
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9796443210009</id>
+      <id>/products/9796443210009</id>
       <title>Default Title</title>
       <s:price currency="BRL">99.90</s:price>
       <s:sku>BR-004</s:sku>
@@ -894,13 +894,13 @@
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/9796429775129</id>
+    <id>/products/9796429775129</id>
     <published>2024-12-20T14:26:12-03:00</published>
     <updated>2024-12-20T14:26:12-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/bracelete-liso-4-mm-aro-arredondado-18-cm-prata-925"/>
+    <link rel="alternate" type="text/html" href="/products/bracelete-liso-4-mm-aro-arredondado-18-cm-prata-925"/>
     <title>Bracelete  Liso 4 mm Prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -908,7 +908,7 @@
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             79.90
@@ -916,7 +916,7 @@
     </td>
   </tr>
   <tr>
-    <td colspan="2"><!-- Descrição Karina Pratas – Bracelete Liso Aro Arredondado 4 mm -->
+    <td colspan="2"><!-- Descrição Lojora – Bracelete Liso Aro Arredondado 4 mm -->
 <div style="font-family:Montserrat,Arial,sans-serif;color:#000;line-height:1.6;font-size:13px;">
   <strong>Bracelete Liso Aro Arredondado 4 mm – Prata 925</strong>
   <hr style="border:0;border-top:1px solid #E5E5E5;margin:12px 0;">
@@ -931,20 +931,20 @@
   <hr style="border:0;border-top:1px solid #E5E5E5;margin:12px 0;">
   <strong>Você recebe:</strong><br>
   • 1 Bracelete Liso de 4 mm em Prata 925 (sem berloques)<br>
-  • Certificado de autenticidade Karina Pratas<br><br>
+  • Certificado de autenticidade Lojora<br><br>
   <hr style="border:0;border-top:1px solid #E5E5E5;margin:12px 0;">
   <div style="text-align:center;font-size:12px;color:#555;">
-    Garantia vitalícia da Prata 925 | Joias hipoalergênicas | Karina Pratas
+    Garantia vitalícia da Prata 925 | Joias hipoalergênicas | Lojora
   </div>
 </div>
-<!-- /Descrição Karina Pratas -->
+<!-- /Descrição Lojora -->
 </td>
   </tr>
 </table>
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9796429775129</id>
+      <id>/products/9796429775129</id>
       <title>Default Title</title>
       <s:price currency="BRL">79.90</s:price>
       <s:sku>BR-002</s:sku>
@@ -952,13 +952,13 @@
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/9796424532249</id>
+    <id>/products/9796424532249</id>
     <published>2024-12-20T14:20:24-03:00</published>
     <updated>2024-12-20T14:20:24-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/bracelete-prata-925-liso-6-mm-aro-arredondado-18-cm"/>
+    <link rel="alternate" type="text/html" href="/products/bracelete-prata-925-liso-6-mm-aro-arredondado-18-cm"/>
     <title>Bracelete Liso 6 mm  Prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -966,7 +966,7 @@
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             89.90
@@ -974,7 +974,7 @@
     </td>
   </tr>
   <tr>
-    <td colspan="2"><!-- Descrição Karina Pratas – Bracelete Fio Quadrado -->
+    <td colspan="2"><!-- Descrição Lojora – Bracelete Fio Quadrado -->
 <div style="font-family:Montserrat,Arial,sans-serif;color:#000;line-height:1.6;font-size:13px;">
   <strong>Bracelete Fio Quadrado – Prata 925</strong>
   <hr style="border:0;border-top:1px solid #E5E5E5;margin:12px 0;">
@@ -988,20 +988,20 @@
   <hr style="border:0;border-top:1px solid #E5E5E5;margin:12px 0;">
   <strong>Você recebe:</strong><br>
   • 1 Bracelete de fio quadrado 6 mm em Prata 925<br>
-  • Certificado de autenticidade Karina Pratas<br><br>
+  • Certificado de autenticidade Lojora<br><br>
   <hr style="border:0;border-top:1px solid #E5E5E5;margin:12px 0;">
   <div style="text-align:center;font-size:12px;color:#555;">
-    Garantia vitalícia da Prata 925 | Joias hipoalergênicas | Karina Pratas
+    Garantia vitalícia da Prata 925 | Joias hipoalergênicas | Lojora
   </div>
 </div>
-<!-- /Descrição Karina Pratas -->
+<!-- /Descrição Lojora -->
 </td>
   </tr>
 </table>
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9796424532249</id>
+      <id>/products/9796424532249</id>
       <title>Default Title</title>
       <s:price currency="BRL">89.90</s:price>
       <s:sku>BR-003</s:sku>
@@ -1009,13 +1009,13 @@
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/9796413358361</id>
+    <id>/products/9796413358361</id>
     <published>2024-12-20T14:06:04-03:00</published>
     <updated>2024-12-20T14:06:04-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/pulseira-versailles-verde-em-prata-925-18-cm"/>
+    <link rel="alternate" type="text/html" href="/products/pulseira-versailles-verde-em-prata-925-18-cm"/>
     <title>Pulseira Trevo Verde em Prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -1023,7 +1023,7 @@
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             169.90
@@ -1031,7 +1031,7 @@
     </td>
   </tr>
   <tr>
-    <td colspan="2"><!-- Descrição Karina Pratas – Pulseira Trevo Pedra Verdes -->
+    <td colspan="2"><!-- Descrição Lojora – Pulseira Trevo Pedra Verdes -->
 <div style="font-family:Montserrat,Arial,sans-serif;color:#000;line-height:1.6;font-size:13px;">
   <strong>Pulseira Trevo Pedra Verdes – Prata 925</strong>
   <hr style="border:0;border-top:1px solid #E5E5E5;margin:12px 0;">
@@ -1045,20 +1045,20 @@
   <hr style="border:0;border-top:1px solid #E5E5E5;margin:12px 0;">
   <strong>Você recebe:</strong><br>
   • 1 Pulseira Trevo com Detalhes Verdes em Prata 925<br>
-  • Certificado de autenticidade Karina Pratas<br><br>
+  • Certificado de autenticidade Lojora<br><br>
   <hr style="border:0;border-top:1px solid #E5E5E5;margin:12px 0;">
   <div style="text-align:center;font-size:12px;color:#555;">
-    Garantia vitalícia da Prata 925 | Joias hipoalergênicas | Karina Pratas
+    Garantia vitalícia da Prata 925 | Joias hipoalergênicas | Lojora
   </div>
 </div>
-<!-- /Descrição Karina Pratas -->
+<!-- /Descrição Lojora -->
 </td>
   </tr>
 </table>
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9796413358361</id>
+      <id>/products/9796413358361</id>
       <title>Default Title</title>
       <s:price currency="BRL">169.90</s:price>
       <s:sku>PVCVE18P</s:sku>
@@ -1066,13 +1066,13 @@
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/9795261169945</id>
+    <id>/products/9795261169945</id>
     <published>2024-12-19T19:40:03-03:00</published>
     <updated>2024-12-19T19:40:03-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/pulseira-para-berloques-de-coracao-cravejado-de-prata-925"/>
+    <link rel="alternate" type="text/html" href="/products/pulseira-para-berloques-de-coracao-cravejado-de-prata-925"/>
     <title>Pulseira Berloques Coração Cravejado De Prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -1080,7 +1080,7 @@
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             485.00
@@ -1088,7 +1088,7 @@
     </td>
   </tr>
   <tr>
-    <td colspan="2"><!-- Descrição Karina Pratas – Pulseira Para Berloques com Coração Cravejado -->
+    <td colspan="2"><!-- Descrição Lojora – Pulseira Para Berloques com Coração Cravejado -->
 <div style="font-family:Montserrat,Arial,sans-serif;color:#000;line-height:1.6;font-size:13px;">
   <strong>Pulseira Para Berloques com Coração Cravejado – Prata 925</strong><br><br>
   Sua história merece ser contada com brilho. A Pulseira de Coração Cravejado em Prata 925 combina elegância e significado, sendo perfeita para colecionar momentos e eternizar lembranças com seus berloques favoritos.
@@ -1101,69 +1101,69 @@
   <hr style="border:0;border-top:1px solid #E5E5E5;margin:14px 0;">
   <strong>O que acompanha:</strong><br>
   • 1 Pulseira de Coração Cravejado — Prata 925<br>
-  • 1 Certificado de autenticidade Karina Pratas<br><br>
+  • 1 Certificado de autenticidade Lojora<br><br>
   <hr style="border:0;border-top:1px solid #E5E5E5;margin:14px 0;">
   <div style="text-align:center;font-size:12px;color:#555;">
-    Garantia vitalícia da Prata 925 | Joias hipoalergênicas | Karina Pratas
+    Garantia vitalícia da Prata 925 | Joias hipoalergênicas | Lojora
   </div>
 </div>
-<!-- /Descrição Karina Pratas -->
+<!-- /Descrição Lojora -->
 </td>
   </tr>
 </table>
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9795261169945</id>
+      <id>/products/9795261169945</id>
       <title>15 Cm</title>
       <s:price currency="BRL">485.00</s:price>
       <s:sku/>
       <s:grams>150</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9795261169945</id>
+      <id>/products/9795261169945</id>
       <title>16 Cm</title>
       <s:price currency="BRL">485.00</s:price>
       <s:sku>XF7Q5D7LM-1</s:sku>
       <s:grams>150</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9795261169945</id>
+      <id>/products/9795261169945</id>
       <title>17 Cm</title>
       <s:price currency="BRL">485.00</s:price>
       <s:sku></s:sku>
       <s:grams>150</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9795261169945</id>
+      <id>/products/9795261169945</id>
       <title>18 Cm</title>
       <s:price currency="BRL">485.00</s:price>
       <s:sku>XF7Q5D7LM-2</s:sku>
       <s:grams>150</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9795261169945</id>
+      <id>/products/9795261169945</id>
       <title>19 Cm</title>
       <s:price currency="BRL">485.00</s:price>
       <s:sku>XF7Q5D7LM-3</s:sku>
       <s:grams>150</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9795261169945</id>
+      <id>/products/9795261169945</id>
       <title>20 Cm</title>
       <s:price currency="BRL">485.00</s:price>
       <s:sku></s:sku>
       <s:grams>150</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9795261169945</id>
+      <id>/products/9795261169945</id>
       <title>21 Cm</title>
       <s:price currency="BRL">485.00</s:price>
       <s:sku></s:sku>
       <s:grams>150</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9795261169945</id>
+      <id>/products/9795261169945</id>
       <title>22 Cm</title>
       <s:price currency="BRL">485.00</s:price>
       <s:sku></s:sku>
@@ -1171,13 +1171,13 @@
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/9795260023065</id>
+    <id>/products/9795260023065</id>
     <published>2024-12-19T19:38:43-03:00</published>
     <updated>2024-12-19T19:38:43-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/pulseira-bracelete-fio-v-ajustavel-em-prata"/>
+    <link rel="alternate" type="text/html" href="/products/pulseira-bracelete-fio-v-ajustavel-em-prata"/>
     <title>Bracelete Fio V Regulável  Prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -1185,7 +1185,7 @@
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             109.90
@@ -1193,20 +1193,20 @@
     </td>
   </tr>
   <tr>
-    <td colspan="2"><!-- Descrição Karina Pratas – Bracelete Fio Regulável -->
+    <td colspan="2"><!-- Descrição Lojora – Bracelete Fio Regulável -->
 <div style="font-family: Montserrat,Arial,sans-serif; color: #000; line-height: 1.6; font-size: 13px;">
 <strong>Bracelete Fio Regulável – Prata 925</strong><hr style="border: 0; border-top: 1px solid #E5E5E5; margin: 12px 0;">
 <strong>Especificações do Bracelete:</strong><br>• Material: Prata 925 (92,5% de prata pura)<br>• Formato: Fio fino com acabamento liso<br>• Tamanho: Regulável — ajuste fácil e seguro<br>• Estilo: Minimalista, moderno e sofisticado<br>• Acabamento: Polido com brilho intenso e duradouro<hr style="border: 0; border-top: 1px solid #E5E5E5; margin: 12px 0;">
-<strong>Você recebe:</strong><br>• 1 Bracelete Fio Regulável em Prata 925<br>• Certificado de autenticidade Karina Pratas<br><br><hr style="border: 0; border-top: 1px solid #E5E5E5; margin: 12px 0;">
-<div style="text-align: center; font-size: 12px; color: #555;">Garantia vitalícia da Prata 925 | Joias hipoalergênicas | Karina Pratas</div>
+<strong>Você recebe:</strong><br>• 1 Bracelete Fio Regulável em Prata 925<br>• Certificado de autenticidade Lojora<br><br><hr style="border: 0; border-top: 1px solid #E5E5E5; margin: 12px 0;">
+<div style="text-align: center; font-size: 12px; color: #555;">Garantia vitalícia da Prata 925 | Joias hipoalergênicas | Lojora</div>
 </div>
-<!-- /Descrição Karina Pratas --></td>
+<!-- /Descrição Lojora --></td>
   </tr>
 </table>
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9795260023065</id>
+      <id>/products/9795260023065</id>
       <title>Default Title</title>
       <s:price currency="BRL">109.90</s:price>
       <s:sku>LDZX33WYB</s:sku>
@@ -1214,13 +1214,13 @@
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/9794888859929</id>
+    <id>/products/9794888859929</id>
     <published>2024-12-19T14:38:59-03:00</published>
     <updated>2024-12-19T14:38:59-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/pulseira-cravejada-de-prata-925-luxo-e-elegancia"/>
+    <link rel="alternate" type="text/html" href="/products/pulseira-cravejada-de-prata-925-luxo-e-elegancia"/>
     <title>Pulseira Trevo Cravejada em Prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -1228,7 +1228,7 @@
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             189.90
@@ -1236,7 +1236,7 @@
     </td>
   </tr>
   <tr>
-    <td colspan="2"><!-- Descrição Karina Pratas – Pulseira Trevo Cravejado -->
+    <td colspan="2"><!-- Descrição Lojora – Pulseira Trevo Cravejado -->
 <div style="font-family:Montserrat,Arial,sans-serif;color:#000;line-height:1.6;font-size:13px;">
   <strong>Pulseira Trevo Cravejado – Prata 925</strong>
   <hr style="border:0;border-top:1px solid #E5E5E5;margin:12px 0;">
@@ -1250,20 +1250,20 @@
   <hr style="border:0;border-top:1px solid #E5E5E5;margin:12px 0;">
   <strong>Você recebe:</strong><br>
   • 1 Pulseira Trevo Cravejado em Prata 925<br>
-  • Certificado de autenticidade Karina Pratas<br><br>
+  • Certificado de autenticidade Lojora<br><br>
   <hr style="border:0;border-top:1px solid #E5E5E5;margin:12px 0;">
   <div style="text-align:center;font-size:12px;color:#555;">
-    Garantia vitalícia da Prata 925 | Joias hipoalergênicas | Karina Pratas
+    Garantia vitalícia da Prata 925 | Joias hipoalergênicas | Lojora
   </div>
 </div>
-<!-- /Descrição Karina Pratas -->
+<!-- /Descrição Lojora -->
 </td>
   </tr>
 </table>
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9794888859929</id>
+      <id>/products/9794888859929</id>
       <title>Default Title</title>
       <s:price currency="BRL">189.90</s:price>
       <s:sku>AYVKEQYUV</s:sku>
@@ -1271,13 +1271,13 @@
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/9794887024921</id>
+    <id>/products/9794887024921</id>
     <published>2024-12-19T14:37:45-03:00</published>
     <updated>2024-12-19T14:37:45-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/bracelete-regulavel-liso-em-prata"/>
+    <link rel="alternate" type="text/html" href="/products/bracelete-regulavel-liso-em-prata"/>
     <title>Bracelete Regulável Liso em Prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -1285,7 +1285,7 @@
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             99.90
@@ -1337,11 +1337,11 @@
     </h3>
     <ul style="margin:0; padding-left:18px; font-size:14px;">
       <li>1 Bracelete Regulável em Prata 925</li>
-      <li>Certificado de autenticidade Karina Pratas</li>
+      <li>Certificado de autenticidade Lojora</li>
     </ul>
   </div>
   <div style="font-size:12.5px; color:#444; margin-top:14px;">
-    Garantia de autenticidade da Prata 925 | Joias hipoalergênicas | Karina Pratas
+    Garantia de autenticidade da Prata 925 | Joias hipoalergênicas | Lojora
   </div>
 </div>
 </td>
@@ -1350,7 +1350,7 @@
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9794887024921</id>
+      <id>/products/9794887024921</id>
       <title>Default Title</title>
       <s:price currency="BRL">99.90</s:price>
       <s:sku>AFXM9P7AX</s:sku>
@@ -1358,13 +1358,13 @@
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/9794884796697</id>
+    <id>/products/9794884796697</id>
     <published>2024-12-19T14:36:10-03:00</published>
     <updated>2024-12-19T14:36:10-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/pulseira-versailles-desperte-sua-elegancia"/>
+    <link rel="alternate" type="text/html" href="/products/pulseira-versailles-desperte-sua-elegancia"/>
     <title>Pulseira Trevo Pedra Preta Prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -1372,7 +1372,7 @@
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             169.90
@@ -1380,7 +1380,7 @@
     </td>
   </tr>
   <tr>
-    <td colspan="2"><!-- Descrição Karina Pratas – Pulseira Trevo com Pedra Preta -->
+    <td colspan="2"><!-- Descrição Lojora – Pulseira Trevo com Pedra Preta -->
 <div style="font-family:Montserrat,Arial,sans-serif;color:#000;line-height:1.6;font-size:13px;">
   <strong>Pulseira Trevo com Pedra Preta – Prata 925</strong>
   <hr style="border:0;border-top:1px solid #E5E5E5;margin:12px 0;">
@@ -1394,16 +1394,16 @@
   <hr style="border:0;border-top:1px solid #E5E5E5;margin:12px 0;">
   <strong>Você recebe:</strong><br>
   • 1 Pulseira Trevo 18 cm com Pedra Preta em Prata 925<br>
-  • Certificado de autenticidade Karina Pratas
+  • Certificado de autenticidade Lojora
 </div>
-<!-- /Descrição Karina Pratas -->
+<!-- /Descrição Lojora -->
 </td>
   </tr>
 </table>
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9794884796697</id>
+      <id>/products/9794884796697</id>
       <title>Default Title</title>
       <s:price currency="BRL">169.90</s:price>
       <s:sku>PVCP18P</s:sku>
@@ -1411,13 +1411,13 @@
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/9794729279769</id>
+    <id>/products/9794729279769</id>
     <published>2024-12-19T12:56:44-03:00</published>
     <updated>2024-12-19T12:56:44-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/bracelete-de-prata-redondo-elegancia-classica"/>
+    <link rel="alternate" type="text/html" href="/products/bracelete-de-prata-redondo-elegancia-classica"/>
     <title>Bracelete Redondo Liso 2 mm Prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -1425,7 +1425,7 @@
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             69.90
@@ -1433,7 +1433,7 @@
     </td>
   </tr>
   <tr>
-    <td colspan="2"><!-- Descrição Karina Pratas – Bracelete Redondo Liso -->
+    <td colspan="2"><!-- Descrição Lojora – Bracelete Redondo Liso -->
 <div style="font-family:Montserrat,Arial,sans-serif;color:#000;line-height:1.6;font-size:13px;">
   <strong>Bracelete Redondo Liso – Prata 925</strong>
   <hr style="border:0;border-top:1px solid #E5E5E5;margin:12px 0;">
@@ -1447,20 +1447,20 @@
   <hr style="border:0;border-top:1px solid #E5E5E5;margin:12px 0;">
   <strong>Você recebe:</strong><br>
   • 1 Bracelete Redondo Liso em Prata 925<br>
-  • Certificado de autenticidade Karina Pratas<br><br>
+  • Certificado de autenticidade Lojora<br><br>
   <hr style="border:0;border-top:1px solid #E5E5E5;margin:12px 0;">
   <div style="text-align:center;font-size:12px;color:#555;">
-    Garantia vitalícia da Prata 925 | Joias hipoalergênicas | Karina Pratas
+    Garantia vitalícia da Prata 925 | Joias hipoalergênicas | Lojora
   </div>
 </div>
-<!-- /Descrição Karina Pratas -->
+<!-- /Descrição Lojora -->
 </td>
   </tr>
 </table>
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9794729279769</id>
+      <id>/products/9794729279769</id>
       <title>Default Title</title>
       <s:price currency="BRL">69.90</s:price>
       <s:sku>BR-001</s:sku>
@@ -1468,13 +1468,13 @@
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/9794726789401</id>
+    <id>/products/9794726789401</id>
     <published>2024-12-19T12:55:46-03:00</published>
     <updated>2024-12-19T12:55:46-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/pulseira-pipoca-de-prata-charmosa-e-unica-em-prata-18-cm-em-prata-925"/>
+    <link rel="alternate" type="text/html" href="/products/pulseira-pipoca-de-prata-charmosa-e-unica-em-prata-18-cm-em-prata-925"/>
     <title>Pulseira Pipoca em Prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -1482,7 +1482,7 @@
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             99.90
@@ -1490,7 +1490,7 @@
     </td>
   </tr>
   <tr>
-    <td colspan="2"><!-- Descrição Karina Pratas – Pulseira Pipoca -->
+    <td colspan="2"><!-- Descrição Lojora – Pulseira Pipoca -->
 <div style="font-family:Montserrat,Arial,sans-serif;color:#000;line-height:1.6;font-size:13px;">
   <strong>Pulseira Pipoca – Prata 925</strong>
   <hr style="border:0;border-top:1px solid #E5E5E5;margin:12px 0;">
@@ -1503,20 +1503,20 @@
   <hr style="border:0;border-top:1px solid #E5E5E5;margin:12px 0;">
   <strong>Você recebe:</strong><br>
   • 1 Pulseira estilo Pipoca em Prata 925<br>
-  • Certificado de autenticidade Karina Pratas<br><br>
+  • Certificado de autenticidade Lojora<br><br>
   <hr style="border:0;border-top:1px solid #E5E5E5;margin:12px 0;">
   <div style="text-align:center;font-size:12px;color:#555;">
-    Garantia vitalícia da Prata 925 | Joias hipoalergênicas | Karina Pratas
+    Garantia vitalícia da Prata 925 | Joias hipoalergênicas | Lojora
   </div>
 </div>
-<!-- /Descrição Karina Pratas -->
+<!-- /Descrição Lojora -->
 </td>
   </tr>
 </table>
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9794726789401</id>
+      <id>/products/9794726789401</id>
       <title>Default Title</title>
       <s:price currency="BRL">99.90</s:price>
       <s:sku>P-002</s:sku>
@@ -1524,13 +1524,13 @@
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/9794724430105</id>
+    <id>/products/9794724430105</id>
     <published>2024-12-19T12:54:38-03:00</published>
     <updated>2024-12-19T12:54:38-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/pulseira-elos-de-coracao-de-prata-925"/>
+    <link rel="alternate" type="text/html" href="/products/pulseira-elos-de-coracao-de-prata-925"/>
     <title>Pulseira Elos de Coração De Prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -1538,7 +1538,7 @@
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             99.90
@@ -1592,12 +1592,12 @@
     </h3>
     <ul style="margin:0; padding:0 0 0 18px; font-size:14px;">
       <li style="margin:6px 0;">1 Pulseira Elos Corações em Prata 925</li>
-      <li style="margin:6px 0;">Certificado de autenticidade Karina Pratas</li>
+      <li style="margin:6px 0;">Certificado de autenticidade Lojora</li>
       <li style="margin:6px 0;">Embalagem premium pronta para presentear</li>
     </ul>
   </div>
   <div style="font-size:12.5px; color:#444; margin-top:10px;">
-    Garantia vitalícia da Prata 925 | Joias hipoalergênicas | Karina Pratas
+    Garantia vitalícia da Prata 925 | Joias hipoalergênicas | Lojora
   </div>
 </div></td>
   </tr>
@@ -1605,7 +1605,7 @@
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9794724430105</id>
+      <id>/products/9794724430105</id>
       <title>Default Title</title>
       <s:price currency="BRL">99.90</s:price>
       <s:sku>P-001</s:sku>
