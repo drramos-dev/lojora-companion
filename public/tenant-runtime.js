@@ -92,11 +92,11 @@
       "@media screen and (max-width:400px){" +
       "#shopify-section-announcement-bar .announcement-bar__message," +
       "#shopify-section-announcement-bar .announcement-bar__message p{font-size:10px!important}}" +
-      "#shopify-section-header .header__logo-image{" +
-      "display:block!important;width:170px!important;height:auto!important;" +
-      "max-width:170px!important;max-height:96px!important;object-fit:contain!important}" +
+  "#shopify-section-header .header__logo-image{" +
+      "display:block!important;width:auto!important;height:auto!important;" +
+      "max-width:125px!important;object-fit:contain!important}" +
       "@media screen and (min-width:741px){#shopify-section-header .header__logo-image{" +
-      "width:240px!important;max-width:240px!important;max-height:120px!important}}";
+      "max-width:180px!important}}";
     document.head.appendChild(layout);
 
     if (L.cor) {
