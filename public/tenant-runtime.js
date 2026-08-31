@@ -27,7 +27,7 @@
     while ((node = walker.nextNode())) nodes.push(node);
     nodes.forEach(function (textNode) {
       var parent = textNode.parentElement;
-      if (!parent || parent.closest("script, style")) return;
+      if (!parent || parent.closest("script, style") || /@/.test(textNode.nodeValue || "")) return;
       textNode.nodeValue = textNode.nodeValue
         .replace(/Karina Pratas/gi, L.nome)
         .replace(/Karina/gi, L.nome);
