@@ -24,7 +24,7 @@ export const getStorefront = createServerFn({ method: "GET" })
     const sb = publicClient();
     const { data: tenant } = await sb
       .from("tenants")
-      .select("id, slug, name, description, logo_url, status")
+      .select("id, slug, name, description, logo_url, favicon_url, status")
       .eq("slug", data.slug)
       .eq("status", "active")
       .maybeSingle();
