@@ -1086,16 +1086,34 @@
       (L.banners || []).length;
     if (temConteudo) return;
 
+    var neutro = document.createElement("section");
+    neutro.setAttribute("data-lojora-vazio", "");
+    neutro.style.cssText = "padding:80px 20px;text-align:center";
+    neutro.innerHTML =
+      '<h1 style="font-size:24px;margin:0 0 12px"></h1><p style="opacity:.7;margin:0">Nenhum produto cadastrado</p>';
+    neutro.querySelector("h1").textContent = L.nome || "";
+
     var main = document.querySelector("main") || document.querySelector("#MainContent");
     if (main) {
-      main.innerHTML =
-        '<section style="padding:80px 20px;text-align:center"><h1 style="font-size:24px;margin:0 0 12px">' +
-        (L.nome || "") +
-        '</h1><p style="opacity:.7;margin:0">Nenhum produto cadastrado</p></section>';
+      main.innerHTML = "";
+      main.appendChild(neutro);
     }
-    each(document, "footer .footer__item--links, footer .footer__item--image, .shopify-section--footer .footer__item--links", function (el) {
-      el.remove();
+    // Qualquer seção herdada fora do <main> também some.
+    each(document, '[id^="shopify-section"]', function (sec) {
+      if (/header|announcement/i.test(sec.id)) return;
+      if (main && main.contains(sec)) return;
+      sec.remove();
     });
+    // Rodapé: sem dados de contato/rodapé configurados, nada herdado permanece.
+    each(document, "footer", function (footer) {
+      each(footer, ".footer__item, .footer__item-list, .footer__blocks", function (el) {
+        el.remove();
+      });
+      each(footer, ".footer__aside-item, .footer__payment-methods, .footer__copyright", function (el) {
+        el.remove();
+      });
+    });
+
   }
 
   function aplicarRodape() {
