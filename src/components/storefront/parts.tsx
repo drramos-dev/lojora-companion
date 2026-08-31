@@ -11,7 +11,15 @@ export type ProductCardData = {
   image_url?: string | null | undefined;
 };
 
-export function ProductThumb({ url, title, className = "" }: { url?: string | null; title: string; className?: string }) {
+export function ProductThumb({
+  url,
+  title,
+  className = "",
+}: {
+  url?: string | null | undefined;
+  title: string;
+  className?: string | undefined;
+}) {
   if (url) {
     return <img src={url} alt={title} loading="lazy" className={`h-full w-full object-cover ${className}`} />;
   }
