@@ -1176,7 +1176,12 @@
     faixa.innerHTML =
       '<h1 style="margin:0;font-size:26px;letter-spacing:.06em;text-transform:uppercase"></h1>' +
       '<p data-lojora-cat-vazio style="margin:16px 0 0;opacity:.7"></p>';
-    faixa.querySelector("h1").textContent = CATEGORIA.nome;
+    // Usa o rótulo acentuado do menu quando a categoria vem do template.
+    var linkMenu = document.querySelector(
+      'a[href*="categoria=' + CSS.escape(CATEGORIA.slug) + '"]',
+    );
+    var rotulo = linkMenu && linkMenu.textContent.trim();
+    faixa.querySelector("h1").textContent = rotulo || CATEGORIA.nome;
     faixa.querySelector("p").textContent = L.produtos.length ? "" : "Nenhum produto nesta categoria";
     if (hero && hero.parentNode) hero.parentNode.insertBefore(faixa, hero.nextSibling);
     else {
