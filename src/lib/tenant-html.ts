@@ -123,7 +123,8 @@ export function renderLojaHtml(template: string, loja: LojaPublica): string {
     .replace(
       /(?:\/)?cdn\/shop\/(?:files|t\/106\/assets)\/(?:Logotipo[^"'\s)]*|logo-karina[^"'\s)]*|logo-menu[^"'\s)]*)/gi,
       logoServidor,
-    );
+    )
+    .replace(/\\\/cdn\\\/shop\\\/(?:files|t\\\/106\\\/assets)\\\/Logotipo[^"'\s)]*/gi, logoServidor.replace(/\//g, "\\/"));
 
   // 1. Marca o HTML como render de tenant (o guard do template estático usa isto).
   html = html.replace(/<html(\s[^>]*)?>/i, (m) =>
@@ -143,7 +144,7 @@ export function renderLojaHtml(template: string, loja: LojaPublica): string {
 
   // 3. Dados + runtime de personalização
   const inject = `<script>window.__LOJA__=${JSON.stringify(dados).replace(/</g, "\\u003c")};</script>
-<script src="/tenant-runtime.js?v=logo-transparente-v14" defer></script>`;
+<script src="/tenant-runtime.js?v=logo-servidor-v15" defer></script>`;
   html = html.includes("</body>")
     ? html.replace("</body>", `${inject}\n</body>`)
     : html + inject;
