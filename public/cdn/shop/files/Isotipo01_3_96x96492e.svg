@@ -1,0 +1,23 @@
+<svg viewBox="0 0 1428.87 1428.87" height="1428.87" width="1428.87" xmlns="http://www.w3.org/2000/svg" data-name="Camada 2" id="Camada_2">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #06060b;
+      }
+
+      .cls-1, .cls-2 {
+        stroke-width: 0px;
+      }
+
+      .cls-2 {
+        fill: none;
+      }
+    </style>
+  </defs>
+  <g id="Logotipo">
+    <g id="Isotipo01">
+      <rect height="1428.87" width="1428.87" class="cls-2"></rect>
+      <polygon points="697.28 618.95 941.05 321.89 955.02 303.92 931.33 303.92 527.13 797.9 527.26 303.92 404.15 303.92 404.01 1106.98 403.69 1106.98 403.69 1124.95 525.56 1124.95 525.56 1106.98 527.13 1106.98 527.13 826.4 618.63 715.52 880.16 1124.95 1025.18 1124.95 697.28 618.95" class="cls-1"></polygon>
+    </g>
+  </g>
+</svg>
