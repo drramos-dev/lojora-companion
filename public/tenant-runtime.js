@@ -617,6 +617,12 @@
         return;
       }
       var caminho = url.pathname.replace(/\/+$/, "");
+      // Qualquer link externo para a loja de referência vira link interno da loja atual
+      if (url.hostname.indexOf("karinapratas") !== -1) {
+        var hashRef = href.indexOf("#") !== -1 ? href.slice(href.indexOf("#")) : "";
+        a.setAttribute("href", home + hashRef);
+        return;
+      }
       var ehHome =
         caminho === "" ||
         /(^|\/)index\.html$/.test(url.pathname) ||
