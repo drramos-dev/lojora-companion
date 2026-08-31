@@ -723,11 +723,21 @@
     var alvos = raiz.matches && raiz.matches("img, source") ? [raiz] : [];
     alvos = alvos.concat(Array.prototype.slice.call(raiz.querySelectorAll("img, source")));
     alvos.forEach(function (el) {
-      var src = el.getAttribute("src") || el.getAttribute("srcset") || "";
-      if (!src) return;
-      if (/^https?:\/\//i.test(src) && src.indexOf(window.location.origin) !== 0) {
-        (el.closest("picture") || el).remove();
-      }
+      var refs = [el.currentSrc || "", el.getAttribute("src") || "", el.getAttribute("srcset") || ""];
+      var externo = refs.some(function (ref) {
+        return String(ref)
+          .split(",")
+          .some(function (parte) {
+            var u = parte.trim().split(/\s+/)[0];
+            if (!u || /^data:/i.test(u)) return false;
+            try {
+              return new URL(u, window.location.href).origin !== window.location.origin;
+            } catch (e) {
+              return false;
+            }
+          });
+      });
+      if (externo) (el.closest("picture") || el).remove();
     });
   }
 
