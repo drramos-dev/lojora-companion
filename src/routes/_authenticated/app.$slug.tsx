@@ -55,7 +55,7 @@ function TenantAdmin() {
           <h1 className="text-2xl font-semibold">{tenant.data.name}</h1>
         </div>
         <div className="flex gap-2">
-          <Link to="/loja/$slug" params={{ slug }} className="rounded-md border border-border px-3 py-2 text-sm">
+          <Link to="/$slug" params={{ slug }} className="rounded-md border border-border px-3 py-2 text-sm">
             Ver loja
           </Link>
           <Link to="/painel" className="rounded-md border border-border px-3 py-2 text-sm">

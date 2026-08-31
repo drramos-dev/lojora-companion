@@ -103,7 +103,7 @@ function PainelPage() {
               </p>
             </div>
             <div className="flex gap-2">
-              <Link to="/loja/$slug" params={{ slug: m.tenants.slug }} className="rounded-md border border-border px-3 py-2 text-sm">
+              <Link to="/$slug" params={{ slug: m.tenants.slug }} className="rounded-md border border-border px-3 py-2 text-sm">
                 Ver loja
               </Link>
               <Link to="/app/$slug" params={{ slug: m.tenants.slug }} className="rounded-md bg-primary px-3 py-2 text-sm text-primary-foreground">

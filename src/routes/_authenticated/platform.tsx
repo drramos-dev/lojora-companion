@@ -109,7 +109,7 @@ function PlatformPage() {
                 <td className="px-4 py-3">{t.plans?.name ?? "—"}</td>
                 <td className="px-4 py-3">{t.status}</td>
                 <td className="px-4 py-3 text-right">
-                  <Link to="/loja/$slug" params={{ slug: t.slug }} className="mr-3 text-xs underline">
+                  <Link to="/$slug" params={{ slug: t.slug }} className="mr-3 text-xs underline">
                     ver
                   </Link>
                   <button

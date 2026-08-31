@@ -10,11 +10,15 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as SlugRouteImport } from './routes/$slug'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as SlugIndexRouteImport } from './routes/$slug.index'
 import { Route as AuthenticatedPainelRouteImport } from './routes/_authenticated/painel'
 import { Route as AuthenticatedPlatformRouteImport } from './routes/_authenticated/platform'
 import { Route as LojaSlugRouteImport } from './routes/loja.$slug'
+import { Route as SlugCategoriaCategoryRouteImport } from './routes/$slug.categoria.$category'
+import { Route as SlugProdutoProductRouteImport } from './routes/$slug.produto.$product'
 import { Route as AuthenticatedAppSlugRouteImport } from './routes/_authenticated/app.$slug'
 import { Route as LojaSlugIndexRouteImport } from './routes/loja.$slug.index'
 import { Route as LojaSlugCarrinhoRouteImport } from './routes/loja.$slug.carrinho'
@@ -27,6 +31,11 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SlugRoute = SlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
   id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
@@ -35,6 +44,11 @@ const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
   getParentRoute: () => rootRouteImport,
+} as any)
+const SlugIndexRoute = SlugIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => SlugRoute,
 } as any)
 const AuthenticatedPainelRoute = AuthenticatedPainelRouteImport.update({
   id: '/painel',
@@ -50,6 +64,16 @@ const LojaSlugRoute = LojaSlugRouteImport.update({
   id: '/loja/$slug',
   path: '/loja/$slug',
   getParentRoute: () => rootRouteImport,
+} as any)
+const SlugCategoriaCategoryRoute = SlugCategoriaCategoryRouteImport.update({
+  id: '/categoria/$category',
+  path: '/categoria/$category',
+  getParentRoute: () => SlugRoute,
+} as any)
+const SlugProdutoProductRoute = SlugProdutoProductRouteImport.update({
+  id: '/produto/$product',
+  path: '/produto/$product',
+  getParentRoute: () => SlugRoute,
 } as any)
 const AuthenticatedAppSlugRoute = AuthenticatedAppSlugRouteImport.update({
   id: '/app/$slug',
@@ -85,10 +109,14 @@ const LojaSlugProdutoProductRoute = LojaSlugProdutoProductRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/$slug': typeof SlugRouteWithChildren
   '/auth': typeof AuthRoute
   '/painel': typeof AuthenticatedPainelRoute
   '/platform': typeof AuthenticatedPlatformRoute
   '/loja/$slug': typeof LojaSlugRouteWithChildren
+  '/$slug/': typeof SlugIndexRoute
+  '/$slug/categoria/$category': typeof SlugCategoriaCategoryRoute
+  '/$slug/produto/$product': typeof SlugProdutoProductRoute
   '/app/$slug': typeof AuthenticatedAppSlugRoute
   '/loja/$slug/carrinho': typeof LojaSlugCarrinhoRoute
   '/loja/$slug/': typeof LojaSlugIndexRoute
@@ -101,6 +129,9 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/painel': typeof AuthenticatedPainelRoute
   '/platform': typeof AuthenticatedPlatformRoute
+  '/$slug': typeof SlugIndexRoute
+  '/$slug/categoria/$category': typeof SlugCategoriaCategoryRoute
+  '/$slug/produto/$product': typeof SlugProdutoProductRoute
   '/app/$slug': typeof AuthenticatedAppSlugRoute
   '/loja/$slug/carrinho': typeof LojaSlugCarrinhoRoute
   '/loja/$slug': typeof LojaSlugIndexRoute
@@ -112,10 +143,14 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/$slug': typeof SlugRouteWithChildren
   '/auth': typeof AuthRoute
   '/_authenticated/painel': typeof AuthenticatedPainelRoute
   '/_authenticated/platform': typeof AuthenticatedPlatformRoute
   '/loja/$slug': typeof LojaSlugRouteWithChildren
+  '/$slug/': typeof SlugIndexRoute
+  '/$slug/categoria/$category': typeof SlugCategoriaCategoryRoute
+  '/$slug/produto/$product': typeof SlugProdutoProductRoute
   '/_authenticated/app/$slug': typeof AuthenticatedAppSlugRoute
   '/loja/$slug/carrinho': typeof LojaSlugCarrinhoRoute
   '/loja/$slug/': typeof LojaSlugIndexRoute
@@ -127,10 +162,14 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/$slug'
     | '/auth'
     | '/painel'
     | '/platform'
     | '/loja/$slug'
+    | '/$slug/'
+    | '/$slug/categoria/$category'
+    | '/$slug/produto/$product'
     | '/app/$slug'
     | '/loja/$slug/carrinho'
     | '/loja/$slug/'
@@ -143,6 +182,9 @@ export interface FileRouteTypes {
     | '/auth'
     | '/painel'
     | '/platform'
+    | '/$slug'
+    | '/$slug/categoria/$category'
+    | '/$slug/produto/$product'
     | '/app/$slug'
     | '/loja/$slug/carrinho'
     | '/loja/$slug'
@@ -153,10 +195,14 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/_authenticated'
+    | '/$slug'
     | '/auth'
     | '/_authenticated/painel'
     | '/_authenticated/platform'
     | '/loja/$slug'
+    | '/$slug/'
+    | '/$slug/categoria/$category'
+    | '/$slug/produto/$product'
     | '/_authenticated/app/$slug'
     | '/loja/$slug/carrinho'
     | '/loja/$slug/'
@@ -168,6 +214,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  SlugRoute: typeof SlugRouteWithChildren
   AuthRoute: typeof AuthRoute
   LojaSlugRoute: typeof LojaSlugRouteWithChildren
   ApiPublicMediaSplatRoute: typeof ApiPublicMediaSplatRoute
@@ -180,6 +227,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$slug': {
+      id: '/$slug'
+      path: '/$slug'
+      fullPath: '/$slug'
+      preLoaderRoute: typeof SlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated': {
@@ -195,6 +249,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/auth'
       preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/$slug/': {
+      id: '/$slug/'
+      path: '/'
+      fullPath: '/$slug/'
+      preLoaderRoute: typeof SlugIndexRouteImport
+      parentRoute: typeof SlugRoute
     }
     '/_authenticated/painel': {
       id: '/_authenticated/painel'
@@ -216,6 +277,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/loja/$slug'
       preLoaderRoute: typeof LojaSlugRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/$slug/categoria/$category': {
+      id: '/$slug/categoria/$category'
+      path: '/categoria/$category'
+      fullPath: '/$slug/categoria/$category'
+      preLoaderRoute: typeof SlugCategoriaCategoryRouteImport
+      parentRoute: typeof SlugRoute
+    }
+    '/$slug/produto/$product': {
+      id: '/$slug/produto/$product'
+      path: '/produto/$product'
+      fullPath: '/$slug/produto/$product'
+      preLoaderRoute: typeof SlugProdutoProductRouteImport
+      parentRoute: typeof SlugRoute
     }
     '/_authenticated/app/$slug': {
       id: '/_authenticated/app/$slug'
@@ -277,6 +352,20 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
 const AuthenticatedRouteRouteWithChildren =
   AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
+interface SlugRouteChildren {
+  SlugIndexRoute: typeof SlugIndexRoute
+  SlugCategoriaCategoryRoute: typeof SlugCategoriaCategoryRoute
+  SlugProdutoProductRoute: typeof SlugProdutoProductRoute
+}
+
+const SlugRouteChildren: SlugRouteChildren = {
+  SlugIndexRoute: SlugIndexRoute,
+  SlugCategoriaCategoryRoute: SlugCategoriaCategoryRoute,
+  SlugProdutoProductRoute: SlugProdutoProductRoute,
+}
+
+const SlugRouteWithChildren = SlugRoute._addFileChildren(SlugRouteChildren)
+
 interface LojaSlugRouteChildren {
   LojaSlugCarrinhoRoute: typeof LojaSlugCarrinhoRoute
   LojaSlugIndexRoute: typeof LojaSlugIndexRoute
@@ -298,6 +387,7 @@ const LojaSlugRouteWithChildren = LojaSlugRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  SlugRoute: SlugRouteWithChildren,
   AuthRoute: AuthRoute,
   LojaSlugRoute: LojaSlugRouteWithChildren,
   ApiPublicMediaSplatRoute: ApiPublicMediaSplatRoute,
