@@ -627,6 +627,16 @@
           .replace(/https?:\/\/(www\.)?karinapratas\.com\.br/gi, window.location.origin + "/loja/" + encodeURIComponent(L.slug));
       }
     });
+    // Selos/badges que embutem o domínio de referência na query string
+    each(document, 'a[href*="karinapratas"]', function (a) {
+      var h = a.getAttribute("href") || "";
+      if (h.indexOf("transparencyreport.google.com") !== -1 || h.indexOf("safe-browsing") !== -1) {
+        var li = a.closest("li, div, span");
+        if (li) li.remove(); else a.remove();
+      } else {
+        a.setAttribute("href", "/loja/" + encodeURIComponent(L.slug));
+      }
+    });
     each(document, 'meta[content*="karinapratas"]', function (m) {
       m.setAttribute("content", m.getAttribute("content").replace(/https?:\/\/(www\.)?karinapratas\.com\.br/gi, window.location.origin + "/loja/" + encodeURIComponent(L.slug)));
     });
