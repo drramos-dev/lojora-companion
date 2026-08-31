@@ -668,6 +668,59 @@ export type Database = {
           },
         ]
       }
+      pedidos: {
+        Row: {
+          cliente_nome: string | null
+          cliente_telefone: string | null
+          created_at: string
+          forma_pagamento: string
+          id: string
+          itens: Json
+          loja_id: string
+          numero: string
+          observacao: string | null
+          status: string
+          total_centavos: number
+          updated_at: string
+        }
+        Insert: {
+          cliente_nome?: string | null
+          cliente_telefone?: string | null
+          created_at?: string
+          forma_pagamento?: string
+          id?: string
+          itens?: Json
+          loja_id: string
+          numero: string
+          observacao?: string | null
+          status?: string
+          total_centavos?: number
+          updated_at?: string
+        }
+        Update: {
+          cliente_nome?: string | null
+          cliente_telefone?: string | null
+          created_at?: string
+          forma_pagamento?: string
+          id?: string
+          itens?: Json
+          loja_id?: string
+          numero?: string
+          observacao?: string | null
+          status?: string
+          total_centavos?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pedidos_loja_id_fkey"
+            columns: ["loja_id"]
+            isOneToOne: false
+            referencedRelation: "lojas"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       plans: {
         Row: {
           code: string
