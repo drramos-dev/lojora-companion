@@ -120,7 +120,9 @@ function AuthPage() {
             Esqueci minha senha
           </button>
         )}
-      </form>
-    </main>
+        </form>
+      </div>
+    </LojaShell>
+
   );
 }
