@@ -27,7 +27,12 @@
     while ((node = walker.nextNode())) nodes.push(node);
     nodes.forEach(function (textNode) {
       var parent = textNode.parentElement;
-      if (!parent || parent.closest("script, style") || /@/.test(textNode.nodeValue || "")) return;
+      if (!parent || parent.closest("script, style")) return;
+      if (/karinapratas/i.test(textNode.nodeValue || "") && /@/.test(textNode.nodeValue || "")) {
+        var contactLine = parent.closest("p");
+        if (contactLine) contactLine.remove();
+        return;
+      }
       textNode.nodeValue = textNode.nodeValue
         .replace(/Karina Pratas/gi, L.nome)
         .replace(/Karina/gi, L.nome);
