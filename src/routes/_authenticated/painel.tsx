@@ -167,11 +167,85 @@ function Painel() {
         {data?.loja ? <Button asChild><a href={`/loja/${data.loja.slug}`} target="_blank" rel="noreferrer">Ver minha loja <ExternalLink /></a></Button> : <Button asChild variant="outline"><Link to="/">Ver site</Link></Button>}
       </header>
 
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="grid gap-3 sm:grid-cols-4">
         <div className="rounded-md border border-brand-line bg-background p-5"><p className="text-xs uppercase text-muted-foreground">Status</p><p className="mt-2 font-display text-xl font-bold">{form.publicada ? "Publicada" : "Rascunho"}</p></div>
         <div className="rounded-md border border-brand-line bg-background p-5"><p className="text-xs uppercase text-muted-foreground">Produtos</p><p className="mt-2 font-display text-xl font-bold">{produtos.length}</p></div>
         <div className="rounded-md border border-brand-line bg-background p-5"><p className="text-xs uppercase text-muted-foreground">Banners</p><p className="mt-2 font-display text-xl font-bold">{banners.length}</p></div>
+        <div className="rounded-md border border-brand-line bg-background p-5"><p className="text-xs uppercase text-muted-foreground">Pedidos</p><p className="mt-2 font-display text-xl font-bold">{pedidos?.length ?? 0}</p></div>
       </div>
+
+      <Card id="pedidos">
+        <CardHeader>
+          <CardTitle>Pedidos recebidos</CardTitle>
+        </CardHeader>
+        <CardContent>
+          {!pedidos?.length ? (
+            <p className="text-sm text-muted-foreground">Nenhum pedido ainda. Assim que um cliente finalizar o carrinho, ele aparece aqui.</p>
+          ) : (
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[640px] text-sm">
+                <thead>
+                  <tr className="border-b border-brand-line text-left text-xs uppercase text-muted-foreground">
+                    <th className="py-2 pr-3">Pedido</th>
+                    <th className="py-2 pr-3">Cliente</th>
+                    <th className="py-2 pr-3">Itens</th>
+                    <th className="py-2 pr-3">Pagamento</th>
+                    <th className="py-2 pr-3">Total</th>
+                    <th className="py-2">Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {pedidos.map((p) => (
+                    <tr key={p.id} className="border-b border-brand-line/60 align-top">
+                      <td className="py-3 pr-3">
+                        <span className="font-medium">{p.numero}</span>
+                        <span className="block text-xs text-muted-foreground">
+                          {new Date(p.created_at).toLocaleString("pt-BR")}
+                        </span>
+                      </td>
+                      <td className="py-3 pr-3">
+                        {p.cliente_nome || "—"}
+                        <span className="block text-xs text-muted-foreground">{p.cliente_telefone || ""}</span>
+                      </td>
+                      <td className="py-3 pr-3 text-xs text-muted-foreground">
+                        {((p.itens ?? []) as unknown as PedidoItem[]).map((i) => (
+                          <span key={i.produto_id} className="block">
+                            {i.quantidade}x {i.titulo}
+                          </span>
+                        ))}
+                      </td>
+                      <td className="py-3 pr-3 capitalize">{rotuloPagamento(p.forma_pagamento)}</td>
+                      <td className="py-3 pr-3 font-medium">{reais(p.total_centavos)}</td>
+                      <td className="py-3">
+                        <select
+                          value={p.status}
+                          className="rounded-md border border-brand-line bg-background px-2 py-1 text-xs"
+                          onChange={async (e) => {
+                            try {
+                              await setStatusPedido({ data: { id: p.id, status: e.target.value as never } });
+                              qc.invalidateQueries({ queryKey: ["meus-pedidos"] });
+                              toast.success("Status atualizado");
+                            } catch {
+                              toast.error("Não foi possível atualizar");
+                            }
+                          }}
+                        >
+                          <option value="pendente">Pendente</option>
+                          <option value="pago">Pago</option>
+                          <option value="enviado">Enviado</option>
+                          <option value="concluido">Concluído</option>
+                          <option value="cancelado">Cancelado</option>
+                        </select>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </CardContent>
+      </Card>
+
 
 
       <Card id="identidade">
