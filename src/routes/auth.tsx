@@ -96,6 +96,25 @@ function AuthPage() {
         >
           {modo === "entrar" ? "Não tenho conta" : "Já tenho conta"}
         </button>
+        {modo === "entrar" && (
+          <button
+            type="button"
+            className="w-full text-xs text-muted-foreground underline"
+            onClick={async () => {
+              if (!email) {
+                toast.error("Digite seu e-mail primeiro");
+                return;
+              }
+              const { error } = await supabase.auth.resetPasswordForEmail(email, {
+                redirectTo: `${window.location.origin}/reset-password`,
+              });
+              if (error) toast.error(error.message);
+              else toast.success("Enviamos um link para redefinir sua senha.");
+            }}
+          >
+            Esqueci minha senha
+          </button>
+        )}
       </form>
     </main>
   );
