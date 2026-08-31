@@ -8,7 +8,7 @@ export type ProductCardData = {
   title: string;
   price_cents: number;
   compare_at_cents?: number | null;
-  image_url?: string | null;
+  image_url?: string | null | undefined;
 };
 
 export function ProductThumb({ url, title, className = "" }: { url?: string | null; title: string; className?: string }) {

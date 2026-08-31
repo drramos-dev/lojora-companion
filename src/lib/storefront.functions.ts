@@ -31,7 +31,7 @@ export const getStorefront = createServerFn({ method: "GET" })
     if (!tenant) return null;
 
     const [settings, sections, categories, collections, products] = await Promise.all([
-      sb.from("tenant_settings").select("theme, contact, social, menus, footer, seo").eq("tenant_id", tenant.id).maybeSingle(),
+      sb.from("tenant_settings").select("theme, contact, social, menus, footer").eq("tenant_id", tenant.id).maybeSingle(),
       sb.from("tenant_sections").select("id, kind, position, data").eq("tenant_id", tenant.id).order("position"),
       sb.from("categories").select("id, slug, name, image_url").eq("tenant_id", tenant.id).order("position"),
       sb.from("collections").select("id, slug, name").eq("tenant_id", tenant.id).order("position"),
