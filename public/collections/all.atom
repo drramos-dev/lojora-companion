@@ -1,0 +1,1475 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xml:lang="pt-BR" xmlns="http://www.w3.org/2005/Atom" xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:s="http://jadedpixel.com/-/spec/shopify">
+  <id>https://www.karinapratas.com.br/collections/all.atom</id>
+  <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/collections/all"/>
+  <link rel="self" type="application/atom+xml" href="https://www.karinapratas.com.br/collections/all.atom"/>
+  <title>Karina Pratas </title>
+  <updated>2026-08-25T13:24:22-03:00</updated>
+  <author>
+    <name>Karina Pratas </name>
+  </author>
+  <entry>
+    <id>https://www.karinapratas.com.br/products/10774886973721</id>
+    <published>2026-08-25T13:24:22-03:00</published>
+    <updated>2026-08-25T13:24:22-03:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/anel-solitario-elo-cristal-em-prata-925"/>
+    <title>Anel Solitário Elo Cristal em Prata 925</title>
+    <s:type></s:type>
+    <s:vendor>Karina Pratas </s:vendor>
+    <summary type="html">
+      <![CDATA[<table border="0">
+  <tr>
+    <td width="200"><img width="200" src="https://cdn.shopify.com/s/files/1/0917/8755/9193/files/CopiadeMODELOSITE_11_07e43c33-940e-495d-9b67-476fb4b491eb.png?v=1787674960"></td>
+    <td valign="bottom">
+      <p>
+
+        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Tipo: </strong><br>
+        <strong>Preço: </strong>
+            148.80
+      </p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2"><div class="descricao-produto">
+  <p>
+    Delicado, moderno e cheio de brilho, o <strong>Anel Solitário Enlace Cristal em Prata 925</strong>
+    traz um design diferenciado que valoriza a pedra central e transforma a joia em protagonista.
+  </p>
+  <p>
+    Seu desenho entrelaçado combina o brilho do <strong>cristal central</strong> com delicados
+    <strong>cristais cravejados nas laterais</strong>, criando uma composição elegante e sofisticada.
+    Uma joia perfeita para quem ama peças marcantes, mas sem perder a delicadeza.
+  </p>
+  <h3>Detalhes da joia</h3>
+  <ul>
+    <li>
+<strong>Material:</strong> Prata 925</li>
+    <li>
+<strong>Pedra central:</strong> Cristal</li>
+    <li>
+<strong>Pedras laterais:</strong> Cristais cravejados</li>
+    <li>
+<strong>Modelo:</strong> Solitário</li>
+    <li>
+<strong>Acabamento:</strong> Polido e brilhante</li>
+    <li>
+<strong>Design:</strong> Entrelaçado e moderno</li>
+  </ul>
+  <h3>Por que você vai amar</h3>
+  <p>
+    O contraste entre a pedra central e os detalhes cravejados proporciona um brilho sofisticado
+    que chama atenção na medida certa. É uma peça versátil para usar sozinha ou combinar com outros
+    anéis, criando diferentes composições.
+  </p>
+  <p>
+    Ideal para presentear em momentos especiais ou para transformar uma produção simples em algo
+    muito mais elegante.
+  </p>
+  <h3>Prata 925</h3>
+  <p>
+    Produzido em <strong>Prata 925 legítima</strong>, material nobre composto por 92,5% de prata pura,
+    garantindo beleza, qualidade e durabilidade para a sua joia.
+  </p>
+  <p>
+    Todas as joias Karina Pratas acompanham <strong>Certificado de Autenticidade</strong>.
+  </p>
+</div></td>
+  </tr>
+</table>
+]]>
+    </summary>
+    <s:variant>
+      <id>https://www.karinapratas.com.br/products/10774886973721</id>
+      <title>12</title>
+      <s:price currency="BRL">148.80</s:price>
+      <s:sku/>
+      <s:grams>60</s:grams>
+    </s:variant>
+    <s:variant>
+      <id>https://www.karinapratas.com.br/products/10774886973721</id>
+      <title>14</title>
+      <s:price currency="BRL">148.80</s:price>
+      <s:sku/>
+      <s:grams>60</s:grams>
+    </s:variant>
+    <s:variant>
+      <id>https://www.karinapratas.com.br/products/10774886973721</id>
+      <title>16</title>
+      <s:price currency="BRL">148.80</s:price>
+      <s:sku/>
+      <s:grams>60</s:grams>
+    </s:variant>
+    <s:variant>
+      <id>https://www.karinapratas.com.br/products/10774886973721</id>
+      <title>18</title>
+      <s:price currency="BRL">148.80</s:price>
+      <s:sku/>
+      <s:grams>60</s:grams>
+    </s:variant>
+    <s:variant>
+      <id>https://www.karinapratas.com.br/products/10774886973721</id>
+      <title>20</title>
+      <s:price currency="BRL">148.80</s:price>
+      <s:sku/>
+      <s:grams>60</s:grams>
+    </s:variant>
+    <s:variant>
+      <id>https://www.karinapratas.com.br/products/10774886973721</id>
+      <title>22</title>
+      <s:price currency="BRL">148.80</s:price>
+      <s:sku/>
+      <s:grams>60</s:grams>
+    </s:variant>
+    <s:variant>
+      <id>https://www.karinapratas.com.br/products/10774886973721</id>
+      <title>24</title>
+      <s:price currency="BRL">148.80</s:price>
+      <s:sku/>
+      <s:grams>60</s:grams>
+    </s:variant>
+  </entry>
+  <entry>
+    <id>https://www.karinapratas.com.br/products/10768128934169</id>
+    <published>2026-08-18T17:03:56-03:00</published>
+    <updated>2026-08-18T17:03:56-03:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/tste"/>
+    <title>teste</title>
+    <s:type></s:type>
+    <s:vendor>Karina Pratas </s:vendor>
+    <summary type="html">
+      <![CDATA[<table border="0">
+  <tr>
+    <td width="200"><img width="200" src="#"></td>
+    <td valign="bottom">
+      <p>
+
+        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Tipo: </strong><br>
+        <strong>Preço: </strong>
+            1.00
+      </p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2"></td>
+  </tr>
+</table>
+]]>
+    </summary>
+    <s:variant>
+      <id>https://www.karinapratas.com.br/products/10768128934169</id>
+      <title>Default Title</title>
+      <s:price currency="BRL">1.00</s:price>
+      <s:sku/>
+      <s:grams>0</s:grams>
+    </s:variant>
+  </entry>
+  <entry>
+    <id>https://www.karinapratas.com.br/products/10768008675609</id>
+    <published>2026-08-18T15:47:57-03:00</published>
+    <updated>2026-08-18T15:47:57-03:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/berloque-nossa-senhora-aparecida-azul-em-prata-925-01"/>
+    <title>Berloque Nossa Senhora Aparecida Azul em Prata 925</title>
+    <s:type></s:type>
+    <s:vendor>Karina Pratas</s:vendor>
+    <summary type="html">
+      <![CDATA[<table border="0">
+  <tr>
+    <td width="200"><img width="200" src="https://cdn.shopify.com/s/files/1/0917/8755/9193/files/CopiadeMODELOSITE_6.png?v=1787077769"></td>
+    <td valign="bottom">
+      <p>
+
+        <strong>Fornecedor: </strong>Karina Pratas<br>
+        <strong>Tipo: </strong><br>
+        <strong>Preço: </strong>
+            119.90
+      </p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2"><div style="background: #ffffff; border: 1px solid #e8e8ea; border-radius: 14px; padding: 16px; margin: 0 0 14px 0;">
+<h3 style="font-size: 15px; font-weight: bold; margin: 0 0 10px 0;">Detalhes que você precisa saber</h3>
+<ul style="padding-left: 18px; margin: 0;">
+<li style="margin: 0 0 8px 0;">Joia inspirada em Nossa Senhora Aparecida, símbolo de fé e proteção.</li>
+<li style="margin: 0 0 8px 0;">Design delicado com manto cravejado por zircônias azuis de brilho intenso.</li>
+<li style="margin: 0 0 8px 0;">Representa devoção, esperança, amor e amparo nos momentos mais importantes da vida.</li>
+<li style="margin: 0 0 8px 0;">Perfeito para compor pulseiras religiosas cheias de significado.</li>
+<li style="margin: 0 0 8px 0;">Produzido em Prata 925 legítima com excelente durabilidade e acabamento refinado.</li>
+<li style="margin: 0;">Uma peça especial para carregar sua fé e proteção todos os dias.</li>
+</ul>
+</div>
+<div style="background: #f7f7f8; border: 1px solid #e8e8ea; border-radius: 14px; padding: 16px; margin: 0 0 14px 0;">
+<h3 style="font-size: 15px; font-weight: bold; margin: 0 0 10px 0;">Você recebe</h3>
+<ul style="padding-left: 18px; margin: 0;">
+<li style="margin: 0 0 8px 0;">1 Berloque Nossa Senhora Aparecida Azul em Prata 925</li>
+<li style="margin: 0 0 8px 0;">Certificado de autenticidade Karina Pratas</li>
+<li style="margin: 0;">Caixa de joias exclusiva Karina Pratas</li>
+</ul>
+</div>
+<div style="border-top: 1px solid #e8e8ea; padding-top: 14px; font-size: 14px; color: #444;">
+<strong>Garantia:</strong> Garantia de autenticidade da Prata 925 | Joias hipoalergênicas | Karina Pratas</div></td>
+  </tr>
+</table>
+]]>
+    </summary>
+    <s:variant>
+      <id>https://www.karinapratas.com.br/products/10768008675609</id>
+      <title>Default Title</title>
+      <s:price currency="BRL">119.90</s:price>
+      <s:sku>BL-168</s:sku>
+      <s:grams>40</s:grams>
+    </s:variant>
+  </entry>
+  <entry>
+    <id>https://www.karinapratas.com.br/products/10767943139609</id>
+    <published>2026-08-18T14:59:32-03:00</published>
+    <updated>2026-08-18T14:59:32-03:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/adicionar-embalagem-para-presente"/>
+    <title>Embalagem para Presente</title>
+    <s:type></s:type>
+    <s:vendor>Karina Pratas </s:vendor>
+    <summary type="html">
+      <![CDATA[<table border="0">
+  <tr>
+    <td width="200"><img width="200" src="https://cdn.shopify.com/s/files/1/0917/8755/9193/files/caixa-de-presente-karina-pratas-9414553.png?v=1763589583"></td>
+    <td valign="bottom">
+      <p>
+
+        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Tipo: </strong><br>
+        <strong>Preço: </strong>
+            15.90
+      </p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2"></td>
+  </tr>
+</table>
+]]>
+    </summary>
+    <s:variant>
+      <id>https://www.karinapratas.com.br/products/10767943139609</id>
+      <title>Default Title</title>
+      <s:price currency="BRL">15.90</s:price>
+      <s:sku/>
+      <s:grams>0</s:grams>
+    </s:variant>
+  </entry>
+  <entry>
+    <id>https://www.karinapratas.com.br/products/10757627642137</id>
+    <published>2026-08-12T17:45:58-03:00</published>
+    <updated>2026-08-12T17:45:58-03:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/brinco-ponto-de-luz-8-mm-em-prata-925"/>
+    <title>Brinco Ponto de Luz 8 mm em Prata 925</title>
+    <s:type></s:type>
+    <s:vendor>Karina Pratas </s:vendor>
+    <summary type="html">
+      <![CDATA[<table border="0">
+  <tr>
+    <td width="200"><img width="200" src="https://cdn.shopify.com/s/files/1/0917/8755/9193/files/SITE_20.png?v=1786567500"></td>
+    <td valign="bottom">
+      <p>
+
+        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Tipo: </strong><br>
+        <strong>Preço: </strong>
+            78.80
+      </p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2"><p><strong>Brinco Ponto de Luz 8 mm em Prata 925</strong></p>
+<p>Um clássico que transforma qualquer produção. O <strong>Brinco Ponto de Luz 8 mm</strong> combina brilho, elegância e presença em uma joia atemporal, perfeita para quem gosta de um ponto de luz mais marcante.</p>
+<p>Produzido em <strong>Prata 925 legítima</strong>, seu tamanho de 8 mm valoriza o rosto e proporciona um brilho sofisticado, ideal para acompanhar você do dia a dia às ocasiões especiais.<strong></strong></p>
+<p><strong>Detalhes que você precisa saber</strong></p>
+<ul>
+<li>O tamanho de 8 mm proporciona maior destaque e presença na orelha</li>
+<li>Design clássico que combina facilmente com diferentes estilos e ocasiões</li>
+<li>Perfeito para usar sozinho ou criar composições com outras joias</li>
+<li>Uma joia versátil para acompanhar produções casuais ou mais sofisticadas</li>
+<li>Uma escolha elegante e atemporal para presentear alguém especial</li>
+</ul>
+<p><strong>Você recebe</strong></p>
+<ul>
+<li>1 Par de Brincos Ponto de Luz 8 mm em Prata 925</li>
+<li>Certificado de Autenticidade e Garantia Karina Pratas<br>
+</li>
+</ul>
+<p><strong>Prata 925 legítima | Joia hipoalergênica | Garantia de autenticidade vitalícia</strong></p></td>
+  </tr>
+</table>
+]]>
+    </summary>
+    <s:variant>
+      <id>https://www.karinapratas.com.br/products/10757627642137</id>
+      <title>Default Title</title>
+      <s:price currency="BRL">78.80</s:price>
+      <s:sku/>
+      <s:grams>60</s:grams>
+    </s:variant>
+  </entry>
+  <entry>
+    <id>https://www.karinapratas.com.br/products/10757418418457</id>
+    <published>2026-08-12T16:34:10-03:00</published>
+    <updated>2026-08-12T16:34:10-03:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/berloque-bandeira-do-japao-em-prata-925"/>
+    <title>Berloque Bandeira do Japão em Prata 925</title>
+    <s:type></s:type>
+    <s:vendor>Karina Pratas </s:vendor>
+    <summary type="html">
+      <![CDATA[<table border="0">
+  <tr>
+    <td width="200"><img width="200" src="https://cdn.shopify.com/s/files/1/0917/8755/9193/files/SITE_19.png?v=1786563153"></td>
+    <td valign="bottom">
+      <p>
+
+        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Tipo: </strong><br>
+        <strong>Preço: </strong>
+            128.80
+      </p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2"><p><strong>Berloque Bandeira do Japão em Prata 925</strong></p>
+<p>Uma joia para carregar lembranças, raízes e destinos especiais sempre com você. O <strong>Berloque Bandeira do Japão</strong> foi criado para representar sua conexão com um país marcado por tradição, cultura e histórias inesquecíveis.</p>
+<p>Produzido em <strong>Prata 925 legítima</strong>, é perfeito para quem tem raízes japonesas, viveu momentos especiais no Japão ou deseja eternizar uma viagem inesquecível em sua pulseira.</p>
+<p><strong>Detalhes que você precisa saber</strong></p>
+<ul>
+<li>Representa o Japão e toda a conexão especial com o país</li>
+<li>Perfeito para celebrar suas origens, viagens e momentos marcantes</li>
+<li>Uma forma especial de transformar um destino inesquecível em uma lembrança para sempre</li>
+<li>Ideal para criar uma pulseira com os países e lugares que fazem parte da sua história</li>
+<li>Uma opção cheia de significado para presentear quem ama o Japão e viajar</li>
+</ul>
+<p><strong>Você recebe</strong></p>
+<ul>
+<li>1 Berloque Bandeira do Japão em Prata 925</li>
+<li>Certificado de Autenticidade e Garantia Karina Pratas</li>
+<li>Embalagem especial Karina Pratas</li>
+</ul>
+<p><strong>Prata 925 legítima | Joia hipoalergênica | Garantia de autenticidade vitalícia</strong></p></td>
+  </tr>
+</table>
+]]>
+    </summary>
+    <s:variant>
+      <id>https://www.karinapratas.com.br/products/10757418418457</id>
+      <title>Default Title</title>
+      <s:price currency="BRL">128.80</s:price>
+      <s:sku/>
+      <s:grams>0</s:grams>
+    </s:variant>
+  </entry>
+  <entry>
+    <id>https://www.karinapratas.com.br/products/10757375918361</id>
+    <published>2026-08-12T16:08:33-03:00</published>
+    <updated>2026-08-12T16:08:33-03:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/berloque-bandeira-do-chile-em-prata-925"/>
+    <title>Berloque Bandeira do Chile em Prata 925</title>
+    <s:type></s:type>
+    <s:vendor>Karina Pratas </s:vendor>
+    <summary type="html">
+      <![CDATA[<table border="0">
+  <tr>
+    <td width="200"><img width="200" src="https://cdn.shopify.com/s/files/1/0917/8755/9193/files/SITE_18.png?v=1786561660"></td>
+    <td valign="bottom">
+      <p>
+
+        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Tipo: </strong><br>
+        <strong>Preço: </strong>
+            128.80
+      </p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2"><p><strong>Berloque Bandeira do Chile em Prata 925</strong></p>
+<p>Uma joia para carregar lembranças, raízes e destinos especiais sempre com você. O <strong>Berloque Bandeira do Chile</strong> foi criado para representar a conexão com um país repleto de história, cultura e paisagens inesquecíveis.</p>
+<p>Produzido em <strong>Prata 925 legítima</strong>, é perfeito para quem tem raízes chilenas, viveu momentos especiais no Chile ou deseja eternizar uma viagem inesquecível em sua pulseira.</p>
+<p><strong>Detalhes que você precisa saber</strong></p>
+<ul>
+<li>Representa o Chile e toda a conexão especial com o país</li>
+<li>Perfeito para celebrar suas origens, viagens e momentos marcantes</li>
+<li>Uma forma especial de transformar um destino inesquecível em uma lembrança para sempre</li>
+<li>Ideal para criar uma pulseira com os países e lugares que fazem parte da sua história</li>
+<li>Uma opção cheia de significado para presentear quem ama o Chile e viajar</li>
+</ul>
+<p><strong>Você recebe</strong></p>
+<ul>
+<li>1 Berloque Bandeira do Chile em Prata 925</li>
+<li>Certificado de Autenticidade e Garantia Karina Pratas</li>
+<li>Embalagem especial Karina Pratas</li>
+</ul>
+<p><strong>Prata 925 legítima | Joia hipoalergênica | Garantia de autenticidade vitalícia</strong></p>
+<p>```</p></td>
+  </tr>
+</table>
+]]>
+    </summary>
+    <s:variant>
+      <id>https://www.karinapratas.com.br/products/10757375918361</id>
+      <title>Default Title</title>
+      <s:price currency="BRL">128.80</s:price>
+      <s:sku/>
+      <s:grams>60</s:grams>
+    </s:variant>
+  </entry>
+  <entry>
+    <id>https://www.karinapratas.com.br/products/10757366776089</id>
+    <published>2026-08-12T16:01:43-03:00</published>
+    <updated>2026-08-12T16:01:43-03:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/berloque-bandeira-da-grecia-em-prata-925"/>
+    <title>Berloque Bandeira da Grécia em Prata 925</title>
+    <s:type></s:type>
+    <s:vendor>Karina Pratas </s:vendor>
+    <summary type="html">
+      <![CDATA[<table border="0">
+  <tr>
+    <td width="200"><img width="200" src="https://cdn.shopify.com/s/files/1/0917/8755/9193/files/SITE_17.png?v=1786561247"></td>
+    <td valign="bottom">
+      <p>
+
+        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Tipo: </strong><br>
+        <strong>Preço: </strong>
+            128.80
+      </p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2"><p><strong>Berloque Bandeira da Grécia em Prata 925</strong></p>
+<p>Uma joia para carregar lembranças, raízes e destinos especiais sempre com você. O <strong>Berloque Bandeira da Grécia</strong> foi criado para representar a conexão com um país marcado por história, cultura e paisagens inesquecíveis.</p>
+<p>Produzido em <strong>Prata 925 legítima</strong>, é perfeito para quem tem ligação com a Grécia, viveu momentos especiais no país ou deseja eternizar uma viagem inesquecível em sua pulseira.</p>
+<p><strong>Detalhes que você precisa saber</strong></p>
+<ul>
+<li>Representa a Grécia e toda a conexão especial com o país</li>
+<li>Perfeito para celebrar viagens, origens, histórias de família e momentos marcantes</li>
+<li>Uma forma especial de transformar um destino inesquecível em uma lembrança para sempre</li>
+<li>Ideal para criar uma pulseira temática com os países e lugares que fazem parte da sua história</li>
+<li>Uma opção cheia de significado para presentear quem ama a Grécia e viajar</li>
+</ul>
+<p><strong>Você recebe</strong></p>
+<ul>
+<li>1 Berloque Bandeira da Grécia em Prata 925</li>
+<li>Certificado de Autenticidade e Garantia Karina Pratas</li>
+<li>Embalagem especial Karina Pratas</li>
+</ul>
+<p><strong>Prata 925 legítima | Joia hipoalergênica | Garantia de autenticidade vitalícia</strong></p></td>
+  </tr>
+</table>
+]]>
+    </summary>
+    <s:variant>
+      <id>https://www.karinapratas.com.br/products/10757366776089</id>
+      <title>Default Title</title>
+      <s:price currency="BRL">128.80</s:price>
+      <s:sku/>
+      <s:grams>60</s:grams>
+    </s:variant>
+  </entry>
+  <entry>
+    <id>https://www.karinapratas.com.br/products/10757351473433</id>
+    <published>2026-08-12T15:50:33-03:00</published>
+    <updated>2026-08-12T15:50:33-03:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/berloque-bandeira-de-portugal-em-prata-925"/>
+    <title>Berloque Bandeira de Portugal em Prata 925</title>
+    <s:type></s:type>
+    <s:vendor>Karina Pratas </s:vendor>
+    <summary type="html">
+      <![CDATA[<table border="0">
+  <tr>
+    <td width="200"><img width="200" src="https://cdn.shopify.com/s/files/1/0917/8755/9193/files/SITE_16.png?v=1786560584"></td>
+    <td valign="bottom">
+      <p>
+
+        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Tipo: </strong><br>
+        <strong>Preço: </strong>
+            128.80
+      </p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2">
+<p><strong>Berloque Bandeira de Portugal em Prata 925</strong></p>
+<p>Uma joia para carregar suas origens, lembranças e conexões especiais sempre com você. O <strong>Berloque Bandeira de Portugal</strong> foi criado para representar o carinho por um país cheio de história, cultura e significado.</p>
+<p>Produzido em <strong>Prata 925 legítima</strong>, é perfeito para quem tem raízes portuguesas, viveu momentos especiais em Portugal ou deseja eternizar uma viagem inesquecível em sua pulseira.</p>
+<p><strong>Especificações Técnicas</strong></p>
+<ul>
+  <li>
+<strong>Material:</strong> Prata 925 legítima</li>
+  <li>
+<strong>Tema:</strong> Portugal</li>
+  <li>
+<strong>Design:</strong> Inspirado na bandeira de Portugal</li>
+  <li>
+<strong>Acabamento:</strong> Polido e brilhante</li>
+  <li>
+<strong>Compatibilidade:</strong> Compatível com pulseiras e colares no padrão europeu</li>
+</ul>
+<p><strong>Detalhes que você precisa saber</strong></p>
+<ul>
+  <li>Representa Portugal e toda a conexão especial com o país</li>
+  <li>Perfeito para celebrar suas origens, raízes e histórias de família</li>
+  <li>Uma forma especial de eternizar viagens, intercâmbios e momentos inesquecíveis</li>
+  <li>Ideal para criar uma pulseira com os países e destinos que fazem parte da sua história</li>
+  <li>Uma opção cheia de significado para presentear quem ama Portugal e viajar</li>
+</ul>
+<p><strong>Você recebe</strong></p>
+<ul>
+  <li>1 Berloque Bandeira de Portugal em Prata 925</li>
+  <li>Certificado de Autenticidade e Garantia Karina Pratas</li>
+  <li>Embalagem especial Karina Pratas</li>
+</ul>
+<p><strong>Prata 925 legítima | Joia hipoalergênica | Garantia de autenticidade vitalícia</strong></p>
+```
+</td>
+  </tr>
+</table>
+]]>
+    </summary>
+    <s:variant>
+      <id>https://www.karinapratas.com.br/products/10757351473433</id>
+      <title>Default Title</title>
+      <s:price currency="BRL">128.80</s:price>
+      <s:sku/>
+      <s:grams>60</s:grams>
+    </s:variant>
+  </entry>
+  <entry>
+    <id>https://www.karinapratas.com.br/products/10757328142617</id>
+    <published>2026-08-12T15:17:17-03:00</published>
+    <updated>2026-08-12T15:17:17-03:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/berloque-bandeira-da-inglaterra-em-prata-925"/>
+    <title>Berloque Bandeira da Inglaterra em Prata 925</title>
+    <s:type></s:type>
+    <s:vendor>Karina Pratas </s:vendor>
+    <summary type="html">
+      <![CDATA[<table border="0">
+  <tr>
+    <td width="200"><img width="200" src="https://cdn.shopify.com/s/files/1/0917/8755/9193/files/SITE_15.png?v=1786558570"></td>
+    <td valign="bottom">
+      <p>
+
+        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Tipo: </strong><br>
+        <strong>Preço: </strong>
+            128.80
+      </p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2"><p><strong>Berloque Bandeira da Inglaterra em Prata 925</strong></p>
+<p>Uma joia para carregar lembranças, histórias e lugares especiais sempre com você. O <strong>Berloque Bandeira da Inglaterra</strong> foi criado para representar a conexão com o país e eternizar momentos inesquecíveis.</p>
+<p>Produzido em <strong>Prata 925 legítima</strong>, é perfeito para quem ama viajar, viveu uma experiência especial na Inglaterra ou deseja completar sua pulseira com os destinos que fazem parte da sua história.</p>
+<p><strong>Especificações Técnicas</strong><strong></strong></p>
+<p><strong>Você recebe</strong></p>
+<ul>
+<li>1 Berloque Bandeira da Inglaterra em Prata 925</li>
+<li>Certificado de Autenticidade e Garantia Karina Pratas</li>
+<li>Embalagem especial Karina Pratas</li>
+</ul>
+<p><strong>Prata 925 legítima | Joia hipoalergênica | Garantia de autenticidade vitalícia</strong></p>
+<p><br></p></td>
+  </tr>
+</table>
+]]>
+    </summary>
+    <s:variant>
+      <id>https://www.karinapratas.com.br/products/10757328142617</id>
+      <title>Default Title</title>
+      <s:price currency="BRL">128.80</s:price>
+      <s:sku/>
+      <s:grams>60</s:grams>
+    </s:variant>
+  </entry>
+  <entry>
+    <id>https://www.karinapratas.com.br/products/10757311168793</id>
+    <published>2026-08-12T14:35:54-03:00</published>
+    <updated>2026-08-12T14:35:54-03:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/berloque-corrida-21k-em-prata-925"/>
+    <title>Berloque Corrida 21K em Prata 925</title>
+    <s:type></s:type>
+    <s:vendor>Karina Pratas </s:vendor>
+    <summary type="html">
+      <![CDATA[<table border="0">
+  <tr>
+    <td width="200"><img width="200" src="https://cdn.shopify.com/s/files/1/0917/8755/9193/files/SITE_10.png?v=1786556086"></td>
+    <td valign="bottom">
+      <p>
+
+        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Tipo: </strong><br>
+        <strong>Preço: </strong>
+            109.90
+      </p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2"><p><strong>Berloque Corrida 21K em Prata 925</strong></p>
+<p>21 quilômetros que representam dedicação, constância e superação. O <strong>Berloque Corrida 21K</strong> foi criado para eternizar a conquista da meia maratona e tudo o que foi necessário para chegar até a linha de chegada.</p>
+<p>Produzido em <strong>Prata 925 legítima</strong>, é uma joia cheia de significado para corredores que desejam transformar uma grande conquista em uma lembrança para carregar sempre consigo.</p>
+<p><strong>Detalhes que você precisa saber</strong></p>
+<ul>
+<li>Representa a conquista de completar os 21 quilômetros de uma meia maratona</li>
+<li>Simboliza determinação, disciplina, evolução e superação</li>
+<li>Perfeito para eternizar uma meia maratona, um recorde pessoal ou uma meta especial</li>
+<li>Uma joia para transformar quilômetros, treinos e conquistas em uma lembrança para sempre</li>
+<li>Ideal para presentear alguém apaixonado por corrida</li>
+</ul>
+<p><strong>Você recebe</strong></p>
+<ul>
+<li>1 Berloque Corrida 21K em Prata 925</li>
+<li>Certificado de Autenticidade e Garantia Karina Pratas</li>
+<li>Embalagem especial Karina Pratas</li>
+</ul>
+<p><strong>Prata 925 legítima | Joia hipoalergênica | Garantia de autenticidade vitalícia</strong></p></td>
+  </tr>
+</table>
+]]>
+    </summary>
+    <s:variant>
+      <id>https://www.karinapratas.com.br/products/10757311168793</id>
+      <title>Default Title</title>
+      <s:price currency="BRL">109.90</s:price>
+      <s:sku/>
+      <s:grams>60</s:grams>
+    </s:variant>
+  </entry>
+  <entry>
+    <id>https://www.karinapratas.com.br/products/10757230723353</id>
+    <published>2026-08-12T12:21:12-03:00</published>
+    <updated>2026-08-12T12:21:12-03:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/berloque-corrida-10k-em-prata-925"/>
+    <title>Berloque Corrida 10K em Prata 925</title>
+    <s:type></s:type>
+    <s:vendor>Karina Pratas </s:vendor>
+    <summary type="html">
+      <![CDATA[<table border="0">
+  <tr>
+    <td width="200"><img width="200" src="https://cdn.shopify.com/s/files/1/0917/8755/9193/files/SITE_13.png?v=1786548360"></td>
+    <td valign="bottom">
+      <p>
+
+        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Tipo: </strong><br>
+        <strong>Preço: </strong>
+            109.90
+      </p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2">
+<p><strong>Berloque Corrida 10K em Prata 925</strong></p>
+<p>10 quilômetros de foco, disciplina e superação. O <strong>Berloque Corrida 10K</strong> foi criado para eternizar uma conquista que representa muito mais do que uma distância: representa cada treino, cada desafio vencido e a emoção de cruzar a linha de chegada.</p>
+<p>Produzido em <strong>Prata 925 legítima</strong>, é uma joia cheia de significado para corredores e apaixonados por corrida que desejam carregar consigo a lembrança de uma meta alcançada.</p>
+<p><strong>Especificações Técnicas</strong></p>
+<ul>
+  <li>
+<strong>Material:</strong> Prata 925 legítima</li>
+  <li>
+<strong>Tema:</strong> Corrida 10K</li>
+  <li>
+<strong>Design:</strong> Inspirado na conquista dos 10 quilômetros</li>
+  <li>
+<strong>Acabamento:</strong> Polido e brilhante</li>
+  <li>
+<strong>Compatibilidade:</strong> Compatível com pulseiras e colares no padrão europeu</li>
+</ul>
+<p><strong>Detalhes que você precisa saber</strong></p>
+<ul>
+  <li>Representa a conquista de completar uma corrida de 10 quilômetros</li>
+  <li>Simboliza foco, determinação, disciplina e superação</li>
+  <li>Perfeito para eternizar uma prova, um recorde pessoal ou uma meta especial</li>
+  <li>Uma joia para transformar quilômetros percorridos em uma lembrança para sempre</li>
+  <li>Ideal para presentear alguém apaixonado por corrida</li>
+</ul>
+<p><strong>Você recebe</strong></p>
+<ul>
+  <li>1 Berloque Corrida 10K em Prata 925</li>
+  <li>Certificado de Autenticidade e Garantia Karina Pratas</li>
+  <li>Embalagem especial Karina Pratas</li>
+</ul>
+<p><strong>Prata 925 legítima | Joia hipoalergênica | Garantia de autenticidade vitalícia</strong></p>
+</td>
+  </tr>
+</table>
+]]>
+    </summary>
+    <s:variant>
+      <id>https://www.karinapratas.com.br/products/10757230723353</id>
+      <title>Default Title</title>
+      <s:price currency="BRL">109.90</s:price>
+      <s:sku/>
+      <s:grams>60</s:grams>
+    </s:variant>
+  </entry>
+  <entry>
+    <id>https://www.karinapratas.com.br/products/10757220729113</id>
+    <published>2026-08-12T11:58:18-03:00</published>
+    <updated>2026-08-12T11:58:18-03:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/berloque-corrida-5k"/>
+    <title>Berloque Corrida 5K</title>
+    <s:type></s:type>
+    <s:vendor>Karina Pratas </s:vendor>
+    <summary type="html">
+      <![CDATA[<table border="0">
+  <tr>
+    <td width="200"><img width="200" src="https://cdn.shopify.com/s/files/1/0917/8755/9193/files/SITE_8.png?v=1786546633"></td>
+    <td valign="bottom">
+      <p>
+
+        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Tipo: </strong><br>
+        <strong>Preço: </strong>
+            109.90
+      </p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2"><p><strong>Berloque Corrida 5K em Prata 925</strong></p>
+<p>Para quem sabe que cada passo é uma conquista. O <strong>Berloque Corrida 5K</strong> foi criado para eternizar a emoção dos primeiros 5 quilômetros e representar toda a dedicação, disciplina e superação por trás de cada corrida.</p>
+<p>Produzido em <strong>Prata 925 legítima</strong>, é uma joia cheia de significado para corredores, apaixonados por corrida ou para quem deseja guardar para sempre a lembrança de uma meta alcançada.</p>
+<p><strong>Detalhes que você precisa saber</strong></p>
+<ul>
+<li>Representa a conquista de completar uma corrida de 5 quilômetros</li>
+<li>Simboliza determinação, disciplina, evolução e superação</li>
+<li>Perfeito para eternizar uma primeira prova, um recorde pessoal ou uma meta especial</li>
+<li>Uma joia para carregar consigo a lembrança de cada quilômetro conquistado</li>
+<li>Ideal para presentear alguém apaixonado por corrida</li>
+</ul>
+<p><strong>Você recebe</strong></p>
+<ul>
+<li>1 Berloque Corrida 5K em Prata 925</li>
+<li>Certificado de Autenticidade e Garantia Karina Pratas<br>
+</li>
+</ul>
+<p><strong>Prata 925 legítima | Joia hipoalergênica | Garantia de autenticidade vitalícia</strong></p>
+<p><br></p></td>
+  </tr>
+</table>
+]]>
+    </summary>
+    <s:variant>
+      <id>https://www.karinapratas.com.br/products/10757220729113</id>
+      <title>Default Title</title>
+      <s:price currency="BRL">109.90</s:price>
+      <s:sku/>
+      <s:grams>60</s:grams>
+    </s:variant>
+  </entry>
+  <entry>
+    <id>https://www.karinapratas.com.br/products/9794727936281</id>
+    <published>2026-08-12T10:27:07-03:00</published>
+    <updated>2026-08-12T10:27:07-03:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/choker-de-prata-laminada-3-cm-brilho-e-charme-45-cm"/>
+    <title>Choker Laminada em Prata 925</title>
+    <s:type></s:type>
+    <s:vendor>Karina Pratas </s:vendor>
+    <summary type="html">
+      <![CDATA[<table border="0">
+  <tr>
+    <td width="200"><img width="200" src="https://cdn.shopify.com/s/files/1/0917/8755/9193/files/choker-laminada-em-prata-925-3097011.png?v=1763590194"></td>
+    <td valign="bottom">
+      <p>
+
+        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Tipo: </strong><br>
+        <strong>Preço: </strong>
+            169.90
+      </p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2"><!-- Descrição Karina Pratas – Choker Laminada 3 cm -->
+<div style="font-family:Montserrat,Arial,sans-serif;color:#000;line-height:1.6;font-size:13px;">
+  <strong>Choker Laminada em Prata 925 – 3 cm</strong>
+  <p style="margin:8px 0 14px 0;">
+    Sofisticada, moderna e impactante. A Choker Laminada em Prata 925 é a joia ideal para quem busca presença e elegância em um único acessório. Seu brilho espelhado transforma qualquer look em uma produção marcante.
+  </p>
+  <hr style="border:0;border-top:1px solid #E5E5E5;margin:12px 0;">
+  <strong>Detalhes que você precisa saber:</strong><br>
+  • <strong>Material:</strong> Prata 925 de alta qualidade — durável, resistente e hipoalergênica<br>
+  • <strong>Largura:</strong> 3 cm — presença marcante com acabamento espelhado<br>
+  • <strong>Design:</strong> Laminado liso com estrutura firme e maleável ao pescoço<br>
+  • <strong>Acabamento:</strong> Brilho intenso com polimento artesanal estilo espelho<br>
+  • <strong>Fecho:</strong> Seguro e fácil de manusear<br>
+  • <strong>Uso:</strong> Ideal para eventos, jantares ou produções sofisticadas com toque fashion<br>
+  <hr style="border:0;border-top:1px solid #E5E5E5;margin:12px 0;">
+  <strong>Você recebe:</strong><br>
+  • 1 Choker Laminada em Prata 925 com 3 cm de largura<br>
+  • 1 Certificado de autenticidade Karina Pratas<br><br>
+  <hr style="border:0;border-top:1px solid #E5E5E5;margin:12px 0;">
+  <div style="text-align:center;font-size:12px;color:#555;">
+    Karina Pratas | Prata 925 Autêntica | Joias Hipoalergênicas | Feitas para durar
+  </div>
+</div>
+<!-- /Descrição Karina Pratas -->
+</td>
+  </tr>
+</table>
+]]>
+    </summary>
+    <s:variant>
+      <id>https://www.karinapratas.com.br/products/9794727936281</id>
+      <title>Default Title</title>
+      <s:price currency="BRL">169.90</s:price>
+      <s:sku>C-066</s:sku>
+      <s:grams>150</s:grams>
+    </s:variant>
+  </entry>
+  <entry>
+    <id>https://www.karinapratas.com.br/products/10756151181593</id>
+    <published>2026-08-11T17:15:41-03:00</published>
+    <updated>2026-08-11T17:15:41-03:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/brinco-ponto-de-luz-virginia-em-prata-925"/>
+    <title>Brinco Ponto de Luz Virgínia em Prata 925</title>
+    <s:type></s:type>
+    <s:vendor>Karina Pratas </s:vendor>
+    <summary type="html">
+      <![CDATA[<table border="0">
+  <tr>
+    <td width="200"><img width="200" src="https://cdn.shopify.com/s/files/1/0917/8755/9193/files/SITE_3_184d5ec1-3e87-4a5d-95ac-96c7b6558ba7.png?v=1786479303"></td>
+    <td valign="bottom">
+      <p>
+
+        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Tipo: </strong><br>
+        <strong>Preço: </strong>
+            98.90
+      </p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2"><h2>Brinco Ponto de Luz Virgínia em Prata 925 – Elegância que Ilumina</h2>
+<p>Delicado, elegante e feito para iluminar qualquer produção. O <strong>Brinco Ponto de Luz Virgínia</strong> é aquele clássico indispensável no porta-joias, perfeito para trazer um toque de brilho ao dia a dia.</p>
+<p>Produzido em <strong>Prata 925 legítima</strong>, seu design atemporal combina facilmente com outras joias e transita entre diferentes ocasiões, do look mais básico às produções mais sofisticadas.</p>
+<h3><br></h3>
+<h3>Detalhes que você precisa saber</h3>
+<ul>
+<li>Um clássico que nunca sai de moda e combina com diferentes estilos.</li>
+<li>Seu ponto de luz traz brilho e delicadeza na medida certa para valorizar o rosto.</li>
+<li>Perfeito para usar sozinho ou criar composições com outros brincos.</li>
+<li>Uma joia versátil para acompanhar você do dia a dia às ocasiões especiais.</li>
+<li>Uma escolha delicada e elegante para presentear alguém especial.</li>
+</ul>
+<h3>Você recebe</h3>
+<ul>
+<li>1 Par de Brincos Ponto de Luz Virgínia em Prata 925</li>
+<li>Certificado de Autenticidade e Garantia Karina Pratas</li>
+<li>Embalagem especial Karina Pratas, pronta para presentear</li>
+</ul>
+<p><strong>Prata 925 legítima | Joia hipoalergênica | Garantia de autenticidade vitalícia</strong></p></td>
+  </tr>
+</table>
+]]>
+    </summary>
+    <s:variant>
+      <id>https://www.karinapratas.com.br/products/10756151181593</id>
+      <title>Default Title</title>
+      <s:price currency="BRL">98.90</s:price>
+      <s:sku/>
+      <s:grams>0</s:grams>
+    </s:variant>
+  </entry>
+  <entry>
+    <id>https://www.karinapratas.com.br/products/10756148592921</id>
+    <published>2026-08-11T17:13:22-03:00</published>
+    <updated>2026-08-11T17:13:22-03:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/berloque-enfermagem-em-prata-926"/>
+    <title>Berloque Enfermagem em Prata 925</title>
+    <s:type></s:type>
+    <s:vendor>Karina Pratas </s:vendor>
+    <summary type="html">
+      <![CDATA[<table border="0">
+  <tr>
+    <td width="200"><img width="200" src="https://cdn.shopify.com/s/files/1/0917/8755/9193/files/SITE_2_01b2bf99-480e-452b-acbc-4bf699ffec20.png?v=1786479169"></td>
+    <td valign="bottom">
+      <p>
+
+        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Tipo: </strong><br>
+        <strong>Preço: </strong>
+            128.80
+      </p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2"><h2>Berloque Enfermagem em Prata 925 – Símbolos da Profissão</h2>
+<p>Uma joia criada para representar quem escolheu <strong>cuidar, acolher e fazer a diferença na vida das pessoas</strong>. O <strong>Berloque Enfermagem</strong> celebra uma profissão marcada pela dedicação, pelo cuidado e pelo amor ao próximo.</p>
+<p>Cheio de significado, é perfeito para enfermeiras, estudantes de enfermagem ou para presentear alguém especial por uma conquista, formatura ou realização profissional.</p>
+<h3>Detalhes que você precisa saber</h3>
+<ul>
+<li>Uma joia que representa cuidado, dedicação e amor pela enfermagem.</li>
+<li>Criado para eternizar a escolha de uma profissão que transforma e cuida de vidas todos os dias.</li>
+<li>Perfeito para marcar momentos especiais, como o início da faculdade, a formatura ou uma conquista profissional.</li>
+<li>Uma forma delicada de carregar consigo o orgulho pela profissão e tudo o que ela representa.</li>
+<li>Ideal para completar sua pulseira de berloques ou presentear uma futura ou atual profissional da enfermagem.</li>
+</ul>
+<h3>Você recebe</h3>
+<ul>
+<li>1 Berloque Enfermagem em Prata 925</li>
+<li>Certificado de Autenticidade e Garantia Karina Pratas</li>
+<li>Embalagem especial Karina Pratas, pronta para presentear</li>
+</ul>
+<p><strong>Prata 925 legítima | Joia hipoalergênica | Garantia de autenticidade vitalícia</strong></p></td>
+  </tr>
+</table>
+]]>
+    </summary>
+    <s:variant>
+      <id>https://www.karinapratas.com.br/products/10756148592921</id>
+      <title>Default Title</title>
+      <s:price currency="BRL">128.80</s:price>
+      <s:sku>BL-169</s:sku>
+      <s:grams>0</s:grams>
+    </s:variant>
+  </entry>
+  <entry>
+    <id>https://www.karinapratas.com.br/products/10756143317273</id>
+    <published>2026-08-11T17:07:59-03:00</published>
+    <updated>2026-08-11T17:07:59-03:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/berloque-odontologia-em-prata-925"/>
+    <title>Berloque Odontologia em Prata 925</title>
+    <s:type></s:type>
+    <s:vendor>Karina Pratas </s:vendor>
+    <summary type="html">
+      <![CDATA[<table border="0">
+  <tr>
+    <td width="200"><img width="200" src="https://cdn.shopify.com/s/files/1/0917/8755/9193/files/SITE_5.png?v=1786478435"></td>
+    <td valign="bottom">
+      <p>
+
+        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Tipo: </strong><br>
+        <strong>Preço: </strong>
+            128.80
+      </p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2"><h2>Berloque Odontologia em Prata 925 – Dente, Escova e Creme Dental</h2>
+<p>Uma joia feita para representar quem transforma sorrisos todos os dias. O <strong>Berloque Odontologia</strong> reúne símbolos marcantes da profissão em um design delicado e cheio de significado.</p>
+<p>Com dente sorridente, escova e creme dental, é uma peça perfeita para dentistas, estudantes de odontologia ou para presentear alguém especial que carrega amor e dedicação pela profissão.</p>
+<h3>Detalhes que você precisa saber</h3>
+<ul>
+<li>O dente sorridente representa o cuidado, a saúde e a missão de transformar vidas através do sorriso.</li>
+<li>A escova e o creme dental completam o design com elementos que remetem diretamente ao universo da odontologia.</li>
+<li>Os detalhes esmaltados trazem mais personalidade e destaque para a joia.</li>
+<li>Uma peça cheia de significado para eternizar sua profissão, sua conquista ou uma etapa importante da sua história.</li>
+<li>Ideal para completar sua pulseira de berloques ou surpreender alguém apaixonado por odontologia.</li>
+</ul>
+<h3>Você recebe</h3>
+<ul>
+<li>1 Berloque Odontologia em Prata 925</li>
+<li>Certificado de Autenticidade e Garantia Karina Pratas</li>
+<li>Embalagem especial Karina Pratas, pronta para presentear</li>
+</ul>
+<p><strong>Prata 925 legítima | Joia hipoalergênica | Garantia de autenticidade vitalícia</strong></p></td>
+  </tr>
+</table>
+]]>
+    </summary>
+    <s:variant>
+      <id>https://www.karinapratas.com.br/products/10756143317273</id>
+      <title>Default Title</title>
+      <s:price currency="BRL">128.80</s:price>
+      <s:sku>BL-170</s:sku>
+      <s:grams>0</s:grams>
+    </s:variant>
+  </entry>
+  <entry>
+    <id>https://www.karinapratas.com.br/products/10756127392025</id>
+    <published>2026-08-11T16:25:37-03:00</published>
+    <updated>2026-08-11T16:25:37-03:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/berloque-agro-da-sorte-em-prata-925"/>
+    <title>Berloque Agro da Sorte em Prata 925</title>
+    <s:type></s:type>
+    <s:vendor>Karina Pratas </s:vendor>
+    <summary type="html">
+      <![CDATA[<table border="0">
+  <tr>
+    <td width="200"><img width="200" src="https://cdn.shopify.com/s/files/1/0917/8755/9193/files/SITE_a112bc31-b0cf-4e4f-9282-12745ba76694.png?v=1786478417"></td>
+    <td valign="bottom">
+      <p>
+
+        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Tipo: </strong><br>
+        <strong>Preço: </strong>
+            138.89
+      </p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2"><h2>Berloque Agro da Sorte em Prata 925 – Ferradura, Trevo e Coração</h2>
+<p>Um símbolo de <strong>sorte, proteção e amor pelo agro</strong>. O Berloque Agro da Sorte reúne a força da ferradura, a sorte do trevo de quatro folhas e o significado do coração em uma joia criada para quem carrega suas raízes e a paixão pelo campo sempre por perto.</p>
+<h3>Detalhes que você precisa saber</h3>
+<ul>
+<li>
+<strong>Ferradura:</strong> um dos símbolos mais tradicionais de sorte, proteção e prosperidade.</li>
+<li>
+<strong>Trevo de quatro folhas:</strong> representa sorte e boas oportunidades.</li>
+<li>
+<strong>Coração:</strong> simboliza o amor pelo campo, pelos animais e pelas próprias raízes.</li>
+<li>Uma joia cheia de significado para quem vive, trabalha ou simplesmente é apaixonada pelo universo agro.</li>
+<li>Perfeito para criar uma pulseira que conte a sua história ou para presentear alguém especial.</li>
+</ul>
+<h3>Você recebe</h3>
+<ul>
+<li>1 Berloque Agro da Sorte em Prata 925</li>
+<li>Certificado de Autenticidade e Garantia Karina Pratas</li>
+<li>Embalagem especial Karina Pratas, pronta para presentear</li>
+</ul>
+<p><strong>Prata 925 legítima | Joia hipoalergênica | Garantia de autenticidade vitalícia</strong></p>
+<p>Mais do que um berloque, um amuleto para carregar a sua sorte, suas raízes e o amor pelo agro todos os dias.</p></td>
+  </tr>
+</table>
+]]>
+    </summary>
+    <s:variant>
+      <id>https://www.karinapratas.com.br/products/10756127392025</id>
+      <title>Default Title</title>
+      <s:price currency="BRL">138.89</s:price>
+      <s:sku/>
+      <s:grams>60</s:grams>
+    </s:variant>
+  </entry>
+  <entry>
+    <id>https://www.karinapratas.com.br/products/10676168065305</id>
+    <published>2026-07-30T16:02:02-03:00</published>
+    <updated>2026-07-30T16:02:02-03:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/anel-coracao-vermelho-com-zirconias-em-prata-925"/>
+    <title>Anel Solitário Coração Vermelho com Zircônias em Prata 925</title>
+    <s:type></s:type>
+    <s:vendor>Karina Pratas </s:vendor>
+    <summary type="html">
+      <![CDATA[<table border="0">
+  <tr>
+    <td width="200"><img width="200" src="https://cdn.shopify.com/s/files/1/0917/8755/9193/files/MODELOSITE-2026-06-22T174945.721.png?v=1782215792"></td>
+    <td valign="bottom">
+      <p>
+
+        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Tipo: </strong><br>
+        <strong>Preço: </strong>
+            148.80
+      </p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2"><!-- KP | Descrição HTML -->
+<p><link href="https://fonts.googleapis.com" rel="preconnect"> <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"> <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&amp;display=swap"></p>
+<div style="font-family: Montserrat, Arial, sans-serif; color: #111; line-height: 1.55; max-width: 820px;">
+<h2 style="font-size: 22px; font-weight: bold; margin: 0 0 14px;">Anel Coração Vermelho <meta charset="utf-8">com Zircônias em Prata 925 </h2>
+<div style="background: #ffffff; border: 1px solid #e8e8ea; border-radius: 14px; padding: 16px; margin-bottom: 14px;">
+<h3 style="font-size: 15px; font-weight: bold; margin: 0 0 10px;">Detalhes que você precisa saber</h3>
+<ul style="padding-left: 18px; margin: 0;">
+<li>A pedra em formato de coração simboliza amor, paixão e sentimentos verdadeiros.</li>
+<li>As zircônias laterais proporcionam brilho delicado e sofisticado.</li>
+<li>Seu design minimalista permite combinar com outros anéis e alianças.</li>
+<li>Produzido em Prata 925 legítima, oferecendo durabilidade e beleza.</li>
+<li>Ideal para presentear em datas especiais ou eternizar momentos inesquecíveis.</li>
+<li>Uma joia delicada que transmite romantismo e elegância em todos os detalhes.</li>
+</ul>
+</div>
+<div style="background: #f7f7f8; border: 1px solid #e8e8ea; border-radius: 14px; padding: 16px; margin-bottom: 14px;">
+<h3 style="font-size: 15px; font-weight: bold; margin: 0 0 10px;">Você recebe</h3>
+<ul style="padding-left: 18px; margin: 0;">
+<li>1 Anel Coração Vermelho em Prata 925.</li>
+<li>Certificado de autenticidade Karina Pratas.</li>
+<li>Caixa de joias exclusiva Karina Pratas.</li>
+</ul>
+</div>
+<div style="border-top: 1px solid #e8e8ea; padding-top: 14px; font-size: 14px; color: #444;">
+<strong>Garantia:</strong> Joias Karina Pratas | Prata 925 legítima | Garantia de autenticidade.</div>
+</div></td>
+  </tr>
+</table>
+]]>
+    </summary>
+    <s:tag>medidas1</s:tag>
+    <s:variant>
+      <id>https://www.karinapratas.com.br/products/10676168065305</id>
+      <title>12</title>
+      <s:price currency="BRL">148.80</s:price>
+      <s:sku>A-011-12</s:sku>
+      <s:grams>60</s:grams>
+    </s:variant>
+    <s:variant>
+      <id>https://www.karinapratas.com.br/products/10676168065305</id>
+      <title>14</title>
+      <s:price currency="BRL">148.80</s:price>
+      <s:sku>A-011-14</s:sku>
+      <s:grams>60</s:grams>
+    </s:variant>
+    <s:variant>
+      <id>https://www.karinapratas.com.br/products/10676168065305</id>
+      <title>16</title>
+      <s:price currency="BRL">148.80</s:price>
+      <s:sku>A-011-16</s:sku>
+      <s:grams>60</s:grams>
+    </s:variant>
+    <s:variant>
+      <id>https://www.karinapratas.com.br/products/10676168065305</id>
+      <title>18</title>
+      <s:price currency="BRL">148.80</s:price>
+      <s:sku>A-011-18</s:sku>
+      <s:grams>60</s:grams>
+    </s:variant>
+    <s:variant>
+      <id>https://www.karinapratas.com.br/products/10676168065305</id>
+      <title>20</title>
+      <s:price currency="BRL">148.80</s:price>
+      <s:sku>A-011-20</s:sku>
+      <s:grams>60</s:grams>
+    </s:variant>
+    <s:variant>
+      <id>https://www.karinapratas.com.br/products/10676168065305</id>
+      <title>22</title>
+      <s:price currency="BRL">148.80</s:price>
+      <s:sku>A-011-22</s:sku>
+      <s:grams>60</s:grams>
+    </s:variant>
+    <s:variant>
+      <id>https://www.karinapratas.com.br/products/10676168065305</id>
+      <title>24</title>
+      <s:price currency="BRL">148.80</s:price>
+      <s:sku>A-011-24</s:sku>
+      <s:grams>60</s:grams>
+    </s:variant>
+  </entry>
+  <entry>
+    <id>https://www.karinapratas.com.br/products/10742164783385</id>
+    <published>2026-07-30T12:43:16-03:00</published>
+    <updated>2026-07-30T12:43:16-03:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/berloque-globo-giratorio-em-prata"/>
+    <title>Berloque Globo Giratório em Prata</title>
+    <s:type></s:type>
+    <s:vendor>Karina Pratas </s:vendor>
+    <summary type="html">
+      <![CDATA[<table border="0">
+  <tr>
+    <td width="200"><img width="200" src="https://cdn.shopify.com/s/files/1/0917/8755/9193/files/CopiadeMODELOSITE_4.png?v=1785426102"></td>
+    <td valign="bottom">
+      <p>
+
+        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Tipo: </strong><br>
+        <strong>Preço: </strong>
+            138.80
+      </p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2"><h2>Berloque Globo Giratório em Prata 925</h2>
+<p>O <strong>Berloque Globo Giratório em Prata 925</strong> é perfeito para representar o amor por viagens, novas experiências e todos os sonhos que ainda estão esperando para serem vividos.</p>
+<p>Com um design moderno e cheio de personalidade, o modelo apresenta um globo com movimento giratório, criando um detalhe especial e encantador para completar sua pulseira de berloques.</p>
+<h3><br></h3>
+<h3>Você recebe:</h3>
+<ul>
+<li>1 Berloque Globo Giratório em Prata 925.</li>
+<li>Certificado de autenticidade da Prata 925.</li>
+<li>Embalagem especial Karina Pratas, pronta para presentear.</li>
+</ul>
+<p>Uma joia especial para carregar no pulso o desejo de explorar o mundo, viver novas histórias e transformar cada destino em uma lembrança inesquecível.</p></td>
+  </tr>
+</table>
+]]>
+    </summary>
+    <s:variant>
+      <id>https://www.karinapratas.com.br/products/10742164783385</id>
+      <title>Default Title</title>
+      <s:price currency="BRL">138.80</s:price>
+      <s:sku/>
+      <s:grams>60</s:grams>
+    </s:variant>
+  </entry>
+  <entry>
+    <id>https://www.karinapratas.com.br/products/10739011158297</id>
+    <published>2026-07-28T12:00:49-03:00</published>
+    <updated>2026-07-28T12:00:49-03:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/berloque-nutricao-em-prata"/>
+    <title>Berloque Nutrição em Prata</title>
+    <s:type></s:type>
+    <s:vendor>Karina Pratas </s:vendor>
+    <summary type="html">
+      <![CDATA[<table border="0">
+  <tr>
+    <td width="200"><img width="200" src="https://cdn.shopify.com/s/files/1/0917/8755/9193/files/MODELOSITE_12.png?v=1785250789"></td>
+    <td valign="bottom">
+      <p>
+
+        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Tipo: </strong><br>
+        <strong>Preço: </strong>
+            138.80
+      </p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2"><h2>Berloque Nutrição em Prata 925</h2>
+<p>O <strong>Berloque Nutrição em Prata 925</strong> é uma homenagem à dedicação, ao cuidado com a saúde e ao compromisso de quem escolheu transformar vidas por meio da alimentação e do bem-estar.</p>
+<p>Com um design elegante e repleto de significado, a peça traz o símbolo da Nutrição acompanhado da plaquinha com a inscrição <strong>“NUTRIÇÃO”</strong>, tornando-se uma joia especial para eternizar uma profissão que faz a diferença diariamente.</p>
+<h3><br></h3>
+<h3>Você recebe:</h3>
+<ul>
+<li>1 Berloque Nutrição em Prata 925.</li>
+<li>Certificado de autenticidade da Prata 925.</li>
+<li>Embalagem especial Karina Pratas, pronta para presentear.</li>
+</ul>
+<p>Uma joia que representa conhecimento, dedicação e o compromisso de promover saúde e qualidade de vida, perfeita para levar a paixão pela Nutrição sempre com você.</p></td>
+  </tr>
+</table>
+]]>
+    </summary>
+    <s:variant>
+      <id>https://www.karinapratas.com.br/products/10739011158297</id>
+      <title>Default Title</title>
+      <s:price currency="BRL">138.80</s:price>
+      <s:sku>BL-166</s:sku>
+      <s:grams>60</s:grams>
+    </s:variant>
+  </entry>
+  <entry>
+    <id>https://www.karinapratas.com.br/products/10738969968921</id>
+    <published>2026-07-28T10:47:43-03:00</published>
+    <updated>2026-07-28T10:47:43-03:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/berloque-enfermagem-em-prata-925"/>
+    <title>Berloque Enfermagem em Prata 925</title>
+    <s:type></s:type>
+    <s:vendor>Karina Pratas </s:vendor>
+    <summary type="html">
+      <![CDATA[<table border="0">
+  <tr>
+    <td width="200"><img width="200" src="https://cdn.shopify.com/s/files/1/0917/8755/9193/files/MODELOSITE_11.png?v=1785246312"></td>
+    <td valign="bottom">
+      <p>
+
+        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Tipo: </strong><br>
+        <strong>Preço: </strong>
+            138.80
+      </p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2"><h2>Berloque Enfermagem em Prata 925</h2>
+<p>O <strong>Berloque Enfermagem em Prata 925</strong> foi criado para representar a dedicação, o cuidado e a importância de quem escolheu transformar o amor ao próximo em profissão.</p>
+<p>Com um design delicado e cheio de significado, o modelo apresenta o símbolo da enfermagem acompanhado da plaquinha com a inscrição <strong>“ENFERMAGEM”</strong>, criando uma joia especial para homenagear estudantes e profissionais da área.</p>
+<h3>Você recebe:</h3>
+<ul>
+<li>1 Berloque Enfermagem em Prata 925.</li>
+<li>Certificado de autenticidade da Prata 925.</li>
+<li>Embalagem especial Karina Pratas, pronta para presentear.</li>
+</ul>
+<p>Uma joia cheia de significado para carregar sempre por perto o orgulho, a dedicação e o amor pela enfermagem.</p></td>
+  </tr>
+</table>
+]]>
+    </summary>
+    <s:variant>
+      <id>https://www.karinapratas.com.br/products/10738969968921</id>
+      <title>Default Title</title>
+      <s:price currency="BRL">138.80</s:price>
+      <s:sku>BL-165</s:sku>
+      <s:grams>60</s:grams>
+    </s:variant>
+  </entry>
+  <entry>
+    <id>https://www.karinapratas.com.br/products/10302039851289</id>
+    <published>2026-07-27T11:06:05-03:00</published>
+    <updated>2026-07-27T11:06:05-03:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/berloque-sete-chakras-com-pedra-zirconia-prata-925"/>
+    <title>Berloque Sete Chakras Com Pedra Zircônia Prata 925</title>
+    <s:type></s:type>
+    <s:vendor>Karina Pratas </s:vendor>
+    <summary type="html">
+      <![CDATA[<table border="0">
+  <tr>
+    <td width="200"><img width="200" src="https://cdn.shopify.com/s/files/1/0917/8755/9193/files/MODELOSITE-2026-03-19T164353.645.png?v=1773949445"></td>
+    <td valign="bottom">
+      <p>
+
+        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Tipo: </strong><br>
+        <strong>Preço: </strong>
+            118.80
+      </p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2"><!-- KP | Descrição HTML – pronta para site (sem introdução curta) -->
+<p><link href="https://fonts.googleapis.com" rel="preconnect"> <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"> <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&amp;display=swap"></p>
+<div style="font-family: Montserrat, Arial, sans-serif; color: #111; line-height: 1.55; max-width: 820px;">
+<h2 style="font-size: 22px; font-weight: bold; margin: 0 0 14px 0;">Berloque Sete Chakras com Pedra Zircônia em Prata 925</h2>
+<div style="background: #f7f7f8; border: 1px solid #e8e8ea; border-radius: 14px; padding: 16px; margin: 0 0 14px 0;">
+<h3 style="font-size: 15px; font-weight: bold; margin: 0 0 10px 0;">Especificações Técnicas</h3>
+<ul style="padding-left: 18px; margin: 0;">
+<li style="margin: 0 0 8px 0;">
+<strong>Material:</strong> Prata 925 legítima — resistente, hipoalergênica e com brilho duradouro.</li>
+<li style="margin: 0 0 8px 0;">
+<strong>Modelo:</strong> Berloque Sete Chakras com Pedra Zircônia.</li>
+<li style="margin: 0 0 8px 0;">
+<strong>Largura:</strong> 1,10 mm.</li>
+<li style="margin: 0 0 8px 0;">
+<strong>Comprimento:</strong> 2,20 mm.</li>
+<li style="margin: 0 0 8px 0;">
+<strong>Peso:</strong> Aproximadamente 1,07 g.</li>
+<li style="margin: 0 0 8px 0;">
+<strong>Pedra:</strong> Zircônia com brilho delicado e sofisticado.</li>
+<li style="margin: 0;">
+<strong>Acabamento:</strong> Polido espelhado com excelente nível de detalhamento.</li>
+</ul>
+</div>
+<div style="background: #ffffff; border: 1px solid #e8e8ea; border-radius: 14px; padding: 16px; margin: 0 0 14px 0;">
+<h3 style="font-size: 15px; font-weight: bold; margin: 0 0 10px 0;">Detalhes que você precisa saber</h3>
+<ul style="padding-left: 18px; margin: 0;">
+<li style="margin: 0 0 8px 0;">Berloque inspirado nos sete chakras, símbolo de equilíbrio, energia e conexão espiritual.</li>
+<li style="margin: 0 0 8px 0;">As pedras de zircônia trazem brilho especial e tornam a peça ainda mais delicada e marcante.</li>
+<li style="margin: 0 0 8px 0;">Ideal para compor pulseiras com significado, personalidade e propósito.</li>
+<li style="margin: 0 0 8px 0;">Peça leve e confortável para uso diário.</li>
+<li style="margin: 0 0 8px 0;">Produzido em Prata 925 legítima, com excelente durabilidade e acabamento premium.</li>
+<li style="margin: 0;">Perfeito para presentear alguém especial com uma joia cheia de simbolismo.</li>
+</ul>
+</div>
+<div style="background: #f7f7f8; border: 1px solid #e8e8ea; border-radius: 14px; padding: 16px; margin: 0 0 14px 0;">
+<h3 style="font-size: 15px; font-weight: bold; margin: 0 0 10px 0;">Você recebe</h3>
+<ul style="padding-left: 18px; margin: 0;">
+<li style="margin: 0 0 8px 0;">1 Berloque Sete Chakras com Pedra Zircônia em Prata 925</li>
+<li style="margin: 0 0 8px 0;">Certificado de autenticidade Karina Pratas</li>
+<li style="margin: 0;">Caixa de joias exclusiva Karina Pratas</li>
+</ul>
+</div>
+<div style="border-top: 1px solid #e8e8ea; padding-top: 14px; font-size: 14px; color: #444;">
+<strong>Garantia:</strong> Garantia vitalícia da Prata 925 | Joias hipoalergênicas | Karina Pratas
+</div>
+</div></td>
+  </tr>
+</table>
+]]>
+    </summary>
+    <s:variant>
+      <id>https://www.karinapratas.com.br/products/10302039851289</id>
+      <title>Default Title</title>
+      <s:price currency="BRL">118.80</s:price>
+      <s:sku>BL-074</s:sku>
+      <s:grams>60</s:grams>
+    </s:variant>
+  </entry>
+  <entry>
+    <id>https://www.karinapratas.com.br/products/10605513310489</id>
+    <published>2026-07-27T11:00:32-03:00</published>
+    <updated>2026-07-27T11:00:32-03:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/berloque-bola-de-volei-prata-925"/>
+    <title>Berloque Bola de Vôlei Prata 925</title>
+    <s:type></s:type>
+    <s:vendor>Karina Pratas </s:vendor>
+    <summary type="html">
+      <![CDATA[<table border="0">
+  <tr>
+    <td width="200"><img width="200" src="https://cdn.shopify.com/s/files/1/0917/8755/9193/files/MODELOSITE-2026-04-30T171653.940.png?v=1777580236"></td>
+    <td valign="bottom">
+      <p>
+
+        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Tipo: </strong><br>
+        <strong>Preço: </strong>
+            158.80
+      </p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2"><!-- KP | Descrição HTML – Berloque Bola de Vôlei Prata 925 -->
+<p><link href="https://fonts.googleapis.com" rel="preconnect"> <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"> <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&amp;display=swap"></p>
+<div style="font-family: Montserrat, Arial, sans-serif; color: #111; line-height: 1.55; max-width: 820px;">
+<h2 style="font-size: 22px; font-weight: bold; margin: 0 0 14px 0;">Berloque Bola de Vôlei em Prata 925 – Energia, Paixão e Espírito de Equipe</h2>
+<div style="border: 1px solid #e8e8ea; border-radius: 14px; padding: 16px; margin: 0 0 14px 0;">
+<h3 style="font-size: 15px; font-weight: bold; margin: 0 0 10px 0;">Detalhes que você precisa saber</h3>
+<ul style="margin: 0; padding-left: 18px; font-size: 14px;">
+<li>Representa paixão pelo vôlei, dedicação e trabalho em equipe.</li>
+<li>Ideal para atletas, amantes do esporte ou para eternizar momentos especiais na quadra.</li>
+<li>Perfeito para compor pulseiras com personalidade esportiva e significado.</li>
+<li>Uma joia que simboliza energia, foco e superação.</li>
+</ul>
+</div>
+<div style="background: #ffffff; border: 1px solid #e8e8ea; border-radius: 14px; padding: 16px; margin: 0 0 10px 0;">
+<h3 style="font-size: 15px; font-weight: bold; margin: 0 0 10px 0;">Você recebe</h3>
+<ul style="margin: 0; padding-left: 18px; font-size: 14px;">
+<li>1 Berloque Bola de Vôlei em Prata 925</li>
+<li>Certificado de Autenticidade Karina Pratas</li>
+</ul>
+</div>
+<div style="font-size: 12.5px; color: #444; margin-top: 10px;">Garantia de autenticidade da Prata 925 | Joias hipoalergênicas | Karina Pratas</div>
+</div>
+<!-- Opiniões dos Clientes (manter módulo da plataforma abaixo desta descrição) --></td>
+  </tr>
+</table>
+]]>
+    </summary>
+    <s:variant>
+      <id>https://www.karinapratas.com.br/products/10605513310489</id>
+      <title>Default Title</title>
+      <s:price currency="BRL">158.80</s:price>
+      <s:sku>BL-086</s:sku>
+      <s:grams>60</s:grams>
+    </s:variant>
+  </entry>
+  <entry>
+    <id>https://www.karinapratas.com.br/products/9796477190425</id>
+    <published>2026-07-24T13:39:44-03:00</published>
+    <updated>2026-07-24T13:39:44-03:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/berloque-chapeu-country-prata-925"/>
+    <title>Berloque Chapéu Country de Prata 925</title>
+    <s:type></s:type>
+    <s:vendor>Karina Pratas </s:vendor>
+    <summary type="html">
+      <![CDATA[<table border="0">
+  <tr>
+    <td width="200"><img width="200" src="https://cdn.shopify.com/s/files/1/0917/8755/9193/files/MODELO_SITE_-_2026-04-11T112946.259.png?v=1775917827"></td>
+    <td valign="bottom">
+      <p>
+
+        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Tipo: </strong><br>
+        <strong>Preço: </strong>
+            149.90
+      </p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2"><!-- Descrição Karina Pratas – Berloque Chapéu Country -->
+<div style="font-family:Montserrat,Arial,sans-serif;color:#000;line-height:1.6;font-size:13px;">
+  <strong>Berloque Chapéu Country – Prata 925</strong>
+  <hr style="border:0;border-top:1px solid #E5E5E5;margin:12px 0;">
+  <strong>Especificações do Berloque:</strong><br>
+  • Material: Prata 925 de alta qualidade<br>
+  • Cores: Prata com acabamento espelhado<br>
+  • Tamanho aproximado: 12 mm de altura × 11 mm de largura<br>
+  • Passador: 4,5 mm de diâmetro (compatível com pulseiras Pandora, Life, Vivara e similares)
+  <hr style="border:0;border-top:1px solid #E5E5E5;margin:12px 0;">
+  <strong>O que acompanha:</strong><br>
+  • 1 Berloque Chapéu Country em Prata 925<br>
+  • Certificado de autenticidade Karina Pratas<br><br>
+  <hr style="border:0;border-top:1px solid #E5E5E5;margin:12px 0;">
+  <div style="text-align:center;font-size:12px;color:#555;">
+    Garantia vitalícia da Prata 925 | Joias hipoalergênicas | Karina Pratas
+  </div>
+</div>
+<!-- /Descrição Karina Pratas -->
+</td>
+  </tr>
+</table>
+]]>
+    </summary>
+    <s:variant>
+      <id>https://www.karinapratas.com.br/products/9796477190425</id>
+      <title>Default Title</title>
+      <s:price currency="BRL">149.90</s:price>
+      <s:sku>BL-160</s:sku>
+      <s:grams>0</s:grams>
+    </s:variant>
+  </entry>
+</feed>

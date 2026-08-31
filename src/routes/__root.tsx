@@ -77,11 +77,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lojora" },
-      { name: "description", content: "Plataforma SaaS multi-loja para criar e gerenciar lojas online." },
-      { name: "author", content: "Lojora" },
-      { property: "og:title", content: "Lojora" },
-      { property: "og:description", content: "Plataforma SaaS multi-loja para criar e gerenciar lojas online." },
+      { title: "Lovable App" },
+      { name: "description", content: "Lovable Generated Project" },
+      { name: "author", content: "Lovable" },
+      { property: "og:title", content: "Lovable App" },
+      { property: "og:description", content: "Lovable Generated Project" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },
@@ -91,15 +91,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Questrial&display=swap",
-      },
-      { rel: "icon", href: "/favicon.png", type: "image/png" },
+      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
     ],
-
   }),
   shellComponent: RootShell,
   component: RootComponent,
@@ -121,45 +114,8 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
-function useLegacyCacheCleanup() {
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    const done = "lojora:legacy-cache-cleared";
-    try {
-      if (window.localStorage.getItem(done)) return;
-      window.localStorage.setItem(done, "1");
-    } catch {
-      return;
-    }
-    void (async () => {
-      try {
-        const regs = await navigator.serviceWorker?.getRegistrations?.();
-        await Promise.all((regs ?? []).map((r) => r.unregister()));
-      } catch {
-        /* noop */
-      }
-      try {
-        const keys = await window.caches?.keys?.();
-        await Promise.all((keys ?? []).map((k) => window.caches.delete(k)));
-      } catch {
-        /* noop */
-      }
-      for (const storage of [window.localStorage, window.sessionStorage]) {
-        try {
-          Object.keys(storage)
-            .filter((k) => k !== done && !k.startsWith("lojora:") && !k.startsWith("sb-"))
-            .forEach((k) => storage.removeItem(k));
-        } catch {
-          /* noop */
-        }
-      }
-    })();
-  }, []);
-}
-
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-  useLegacyCacheCleanup();
 
   return (
     <QueryClientProvider client={queryClient}>
