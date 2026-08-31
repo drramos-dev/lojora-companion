@@ -92,11 +92,11 @@
       "@media screen and (max-width:400px){" +
       "#shopify-section-announcement-bar .announcement-bar__message," +
       "#shopify-section-announcement-bar .announcement-bar__message p{font-size:10px!important}}" +
-      "#shopify-section-header .header__logo-image{" +
-      "display:block!important;width:170px!important;height:auto!important;" +
-      "max-width:170px!important;max-height:96px!important;object-fit:contain!important}" +
+  "#shopify-section-header .header__logo-image{" +
+      "display:block!important;width:auto!important;height:auto!important;" +
+      "max-width:125px!important;object-fit:contain!important}" +
       "@media screen and (min-width:741px){#shopify-section-header .header__logo-image{" +
-      "width:240px!important;max-width:240px!important;max-height:120px!important}}";
+      "max-width:180px!important}}";
     document.head.appendChild(layout);
 
     if (L.cor) {
@@ -117,11 +117,11 @@
       var fallbackCss = document.createElement("style");
       fallbackCss.textContent =
         ".lojora-logo-fallback{display:inline-flex!important;align-items:center!important;justify-content:center!important;" +
-        "width:170px!important;height:96px!important;max-width:170px!important;object-fit:contain!important;" +
+        "width:auto!important;height:auto!important;max-width:125px!important;object-fit:contain!important;" +
         "font-family:var(--heading-font-family,serif)!important;font-size:18px!important;font-weight:600!important;" +
         "letter-spacing:.04em!important;text-align:center!important;color:inherit!important;" +
         "white-space:normal!important;line-height:1.2!important;overflow:hidden!important}" +
-        "@media screen and (min-width:741px){.lojora-logo-fallback{width:240px!important;max-width:240px!important;height:120px!important;font-size:22px!important}}" +
+        "@media screen and (min-width:741px){.lojora-logo-fallback{max-width:180px!important;font-size:20px!important}}" +
         ".lojora-logo-fallback--rodape{width:220px!important;max-width:220px!important;height:auto!important;min-height:44px!important;font-size:20px!important}" +
         ".lojora-logo-inicial{display:inline-flex!important;align-items:center!important;justify-content:center!important;" +
         "width:36px!important;height:36px!important;border-radius:50%!important;" +
