@@ -136,7 +136,12 @@ export const criarLoja = createServerFn({ method: "POST" })
       _name: data.nome,
       _slug: data.slug,
     });
-    if (error) throw new Error(error.message);
+    if (error) {
+      const msg = /slug j[áa] em uso/i.test(error.message)
+        ? "Esse endereço já está em uso. Escolha outro (ex.: " + data.slug + "-oficial)."
+        : error.message;
+      throw new Error(msg);
+    }
     return { id: id as string };
   });
 
