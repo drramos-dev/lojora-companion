@@ -70,10 +70,10 @@ export const Route = createFileRoute("/api/public/pedidos")({
           _tenant_id: tenant.id,
           _itens: input.itens,
           _forma_pagamento: input.forma_pagamento,
-          _cliente_nome: input.cliente_nome ?? null,
-          _cliente_telefone: input.cliente_telefone ?? null,
-          _cliente_email: input.cliente_email ?? null,
-          _observacao: input.observacao ?? null,
+          _cliente_nome: input.cliente_nome ?? undefined,
+          _cliente_telefone: input.cliente_telefone ?? undefined,
+          _cliente_email: input.cliente_email ?? undefined,
+          _observacao: input.observacao ?? undefined,
         });
 
         const pedido = resultado as {
