@@ -61,3 +61,23 @@ export function renderLojaHtml(template: string, loja: LojaPublica): string {
 
   return html;
 }
+
+export function renderProdutoHtml(template: string, loja: LojaPublica, produto: LojaPublica["produtos"][number]): string {
+  const html = renderLojaHtml(template, loja);
+  const produtoPublico = {
+    id: produto.id,
+    titulo: produto.titulo,
+    descricao: produto.descricao,
+    preco: produto.preco_centavos,
+    precoAntigo: produto.preco_antigo_centavos,
+    imagem: assetUrl(produto.imagem_url),
+    estoque: produto.estoque,
+    controlarEstoque: produto.controlar_estoque,
+    esgotado: produto.controlar_estoque && (produto.estoque ?? 0) <= 0,
+  };
+
+  return html.replace(
+    /<script>window\.__LOJA__=([\s\S]*?);<\/script>/,
+    (match) => match.replace(";</script>", `;window.__LOJA__.produto=${JSON.stringify(produtoPublico).replace(/</g, "\\u003c")};</script>`),
+  );
+}
