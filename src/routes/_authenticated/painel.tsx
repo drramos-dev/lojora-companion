@@ -3,6 +3,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
+import { ExternalLink, LayoutDashboard, LogOut, Package, Store } from "lucide-react";
 
 import {
   apagarBanner,
@@ -13,7 +14,7 @@ import {
   salvarProduto,
 } from "@/lib/loja.functions";
 import { supabase } from "@/integrations/supabase/client";
-import { LojaShell } from "@/components/loja-shell";
+import { PlatformShell } from "@/components/platform-shell";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -121,44 +122,50 @@ function Painel() {
   const banners = data?.banners ?? [];
 
   return (
-    <LojaShell
-      aviso={form.anuncio_topo?.trim() || "PAINEL DO LOJISTA · EDITE SUA LOJA"}
-      acao={
-        <button
+    <PlatformShell
+      area="Dashboard"
+      wide
+      action={
+        <Button
           type="button"
-          className="uppercase tracking-[0.18em]"
+          variant="ghost"
+          size="sm"
           onClick={async () => {
             await supabase.auth.signOut();
             window.location.href = "/";
           }}
         >
-          Sair
-        </button>
+          <LogOut /> <span className="hidden sm:inline">Sair</span>
+        </Button>
       }
     >
-      <div className="mx-auto max-w-4xl space-y-8">
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e4e4e4] pb-5">
+      <div className="grid gap-6 lg:grid-cols-[220px_1fr]">
+      <aside className="h-fit rounded-md border border-brand-line bg-background p-3">
+        <p className="px-3 pb-3 pt-2 text-xs font-bold uppercase text-muted-foreground">Gerenciamento</p>
+        <nav className="space-y-1">
+          <a href="#visao-geral" className="flex items-center gap-3 rounded-md bg-brand-mint-soft px-3 py-2.5 text-sm font-medium"><LayoutDashboard className="size-4" />Visão geral</a>
+          <a href="#identidade" className="flex items-center gap-3 rounded-md px-3 py-2.5 text-sm text-muted-foreground hover:bg-muted"><Store className="size-4" />Minha loja</a>
+          <a href="#produtos" className="flex items-center gap-3 rounded-md px-3 py-2.5 text-sm text-muted-foreground hover:bg-muted"><Package className="size-4" />Produtos</a>
+        </nav>
+      </aside>
+      <div className="min-w-0 space-y-8">
+      <header id="visao-geral" className="flex flex-wrap items-end justify-between gap-4 border-b border-brand-line pb-6">
         <div>
-          <h1 className="text-[15px] font-medium uppercase tracking-[0.18em]">Painel da loja</h1>
-          <p className="mt-1 text-sm text-[#666]">
-            {data?.loja ? (
-              <a className="underline" href={`/loja/${data.loja.slug}`} target="_blank" rel="noreferrer">
-                Ver minha loja: /loja/{data.loja.slug}
-              </a>
-            ) : (
-              "Preencha os dados abaixo para publicar sua loja."
-            )}
-          </p>
+          <p className="text-xs font-bold uppercase text-muted-foreground">Área administrativa</p>
+          <h1 className="mt-2 font-display text-3xl font-bold">Dashboard da loja</h1>
+          <p className="mt-2 text-sm text-muted-foreground">{data?.loja ? `Gerencie a vitrine da ${data.loja.nome}.` : "Preencha os dados abaixo para publicar sua loja."}</p>
         </div>
-        <Link to="/">
-          <Button variant="outline" size="sm">
-            Ver site
-          </Button>
-        </Link>
+        {data?.loja ? <Button asChild><a href={`/loja/${data.loja.slug}`} target="_blank" rel="noreferrer">Ver minha loja <ExternalLink /></a></Button> : <Button asChild variant="outline"><Link to="/">Ver site</Link></Button>}
       </header>
 
+      <div className="grid gap-3 sm:grid-cols-3">
+        <div className="rounded-md border border-brand-line bg-background p-5"><p className="text-xs uppercase text-muted-foreground">Status</p><p className="mt-2 font-display text-xl font-bold">{form.publicada ? "Publicada" : "Rascunho"}</p></div>
+        <div className="rounded-md border border-brand-line bg-background p-5"><p className="text-xs uppercase text-muted-foreground">Produtos</p><p className="mt-2 font-display text-xl font-bold">{produtos.length}</p></div>
+        <div className="rounded-md border border-brand-line bg-background p-5"><p className="text-xs uppercase text-muted-foreground">Banners</p><p className="mt-2 font-display text-xl font-bold">{banners.length}</p></div>
+      </div>
 
-      <Card>
+
+      <Card id="identidade">
         <CardHeader>
           <CardTitle>Identidade da loja</CardTitle>
         </CardHeader>
@@ -257,7 +264,7 @@ function Painel() {
         </CardContent>
       </Card>
 
-      <Card>
+      <Card id="produtos">
         <CardHeader>
           <CardTitle>Produtos</CardTitle>
         </CardHeader>
@@ -357,7 +364,8 @@ function Painel() {
         </CardContent>
       </Card>
       </div>
-    </LojaShell>
+      </div>
+    </PlatformShell>
 
   );
 }
