@@ -19,6 +19,25 @@ export const Route = createFileRoute("/loja/$slug")({
       Loja não encontrada.
     </div>
   ),
+  head: ({ loaderData }) => {
+    const tenant = loaderData?.tenant as
+      | { name: string; description?: string | null; favicon_url?: string | null }
+      | undefined;
+    if (!tenant) return {};
+    const description = tenant.description ?? `Conheça os produtos da loja ${tenant.name}.`;
+    return {
+      meta: [
+        { title: tenant.name },
+        { name: "description", content: description },
+        { property: "og:title", content: tenant.name },
+        { property: "og:description", content: description },
+        { property: "og:type", content: "website" },
+      ],
+      links: tenant.favicon_url
+        ? [{ rel: "icon", href: tenant.favicon_url }]
+        : [],
+    };
+  },
   component: StoreLayout,
 });
 
