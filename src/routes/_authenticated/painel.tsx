@@ -15,6 +15,7 @@ import {
   salvarLoja,
   salvarProduto,
 } from "@/lib/loja.functions";
+import type { PedidoItem } from "@/lib/loja.functions";
 
 import { supabase } from "@/integrations/supabase/client";
 import { PlatformShell } from "@/components/platform-shell";
@@ -215,7 +216,7 @@ function Painel() {
                         ))}
                       </td>
                       <td className="py-3 pr-3 capitalize">{rotuloPagamento(p.forma_pagamento)}</td>
-                      <td className="py-3 pr-3 font-medium">{reais(p.total_centavos)}</td>
+                      <td className="py-3 pr-3 font-medium">{brl(p.total_centavos)}</td>
                       <td className="py-3">
                         <select
                           value={p.status}
@@ -477,6 +478,21 @@ type ProdutoValores = {
   estoque: number;
   controlar_estoque: boolean;
 };
+
+const PAGAMENTOS: Record<string, string> = {
+  pix: "Pix",
+  cartao: "Cartão de crédito",
+  boleto: "Boleto",
+  whatsapp: "Combinar no WhatsApp",
+};
+
+function rotuloPagamento(v: string) {
+  return PAGAMENTOS[v] ?? v;
+}
+
+function brl(cents: number) {
+  return "R$ " + (cents / 100).toFixed(2).replace(".", ",");
+}
 
 function reais(cents: number | null | undefined) {
   return cents == null ? "" : (cents / 100).toFixed(2);
