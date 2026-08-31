@@ -505,9 +505,36 @@
     document.body.appendChild(a);
   }
 
+  function corrigirLinksHome() {
+    var home = "/loja/" + encodeURIComponent(L.slug);
+    each(document, "a[href]", function (a) {
+      var href = a.getAttribute("href") || "";
+      var url;
+      try {
+        url = new URL(href, window.location.origin);
+      } catch (e) {
+        return;
+      }
+      var caminho = url.pathname.replace(/\/+$/, "");
+      var ehHome =
+        caminho === "" ||
+        /(^|\/)index\.html$/.test(url.pathname) ||
+        (url.hostname.indexOf("karinapratas") !== -1 && caminho === "");
+      if (!ehHome) return;
+      // Mantém âncoras internas (ex.: index.html#secao)
+      var hash = href.indexOf("#") !== -1 ? href.slice(href.indexOf("#")) : "";
+      a.setAttribute("href", home + hash);
+    });
+
+    each(document, ".header__logo-link .visually-hidden", function (el) {
+      el.textContent = L.nome + " ";
+    });
+  }
+
   function run() {
     try {
       each(document, "#shopify-section-barra-topo-vision", function (timer) { timer.remove(); });
+      corrigirLinksHome();
       aplicarMarca();
       aplicarBanners();
       if (L.produto) aplicarPaginaProduto();
