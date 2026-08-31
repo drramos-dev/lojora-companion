@@ -7,6 +7,22 @@ export function assetUrl(value: string | null | undefined): string | null {
 }
 
 
+/** Converte caminhos de mídia guardados no JSON das seções em URLs servíveis. */
+function resolverMidia(value: unknown): unknown {
+  if (typeof value === "string") {
+    return /\.(png|jpe?g|webp|gif|avif|svg|mp4|webm|mov)(\?|$)/i.test(value) || value.startsWith("tenants/")
+      ? assetUrl(value)
+      : value;
+  }
+  if (Array.isArray(value)) return value.map(resolverMidia);
+  if (value && typeof value === "object") {
+    const out: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(value as Record<string, unknown>)) out[k] = resolverMidia(v);
+    return out;
+  }
+  return value;
+}
+
 function escapeHtml(v: string) {
   return v.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
@@ -44,7 +60,7 @@ export function renderLojaHtml(template: string, loja: LojaPublica): string {
     redes: loja.social,
     menus: loja.menus,
     rodapeConfig: loja.rodape,
-    secoes: loja.secoes.map((s) => ({ ...s, data: s.data })),
+    secoes: loja.secoes.map((s) => ({ ...s, data: resolverMidia(s.data) })),
     categorias: loja.categorias.map((c) => ({
       id: c.id,
       slug: c.slug,
