@@ -1222,15 +1222,14 @@
       if (img.getAttribute("data-lojora-placeholder") === "1") return;
       img.setAttribute("data-lojora-placeholder", "1");
       img.removeAttribute("srcset");
-      img.removeAttribute("src");
       img.alt = "";
-      img.style.background = "#f0f0f0";
-      img.style.objectFit = "cover";
-      img.style.width = "100%";
-      img.style.height = "100%";
-      img.style.minHeight = "160px";
-      img.style.aspectRatio = "1 / 1";
-      img.style.maxHeight = "420px";
+      var w = parseInt(img.getAttribute("width") || "", 10) || 800;
+      var h = parseInt(img.getAttribute("height") || "", 10) || 800;
+      img.src =
+        "data:image/svg+xml;charset=utf-8," +
+        encodeURIComponent(
+          '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '"><rect width="100%" height="100%" fill="#f0f0f0"/></svg>',
+        );
     }
     function ligar(img) {
       if (img.complete && img.naturalWidth === 0 && img.currentSrc) tratar(img);
