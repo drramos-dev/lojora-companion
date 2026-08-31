@@ -1223,13 +1223,13 @@
       img.setAttribute("data-lojora-placeholder", "1");
       img.removeAttribute("srcset");
       img.alt = "";
-      var w = parseInt(img.getAttribute("width") || "", 10) || 800;
-      var h = parseInt(img.getAttribute("height") || "", 10) || 800;
-      img.src =
-        "data:image/svg+xml;charset=utf-8," +
-        encodeURIComponent(
-          '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '"><rect width="100%" height="100%" fill="#f0f0f0"/></svg>',
-        );
+      // Sem a imagem original disponível localmente, o bloco inteiro sai da
+      // vitrine — o lojista publica os próprios banners pelo painel.
+      var bloco =
+        img.closest("[data-lojora-secao], .banner-collage__item, .slideshow__slide, .banner, .image-with-text, .multicolumn-card, .card") ||
+        img.closest("[id^='shopify-section']");
+      if (bloco && !/header|announcement|footer/i.test(bloco.id || "")) bloco.remove();
+      else img.style.display = "none";
     }
     function ligar(img) {
       if (img.complete && img.naturalWidth === 0 && img.currentSrc) tratar(img);
