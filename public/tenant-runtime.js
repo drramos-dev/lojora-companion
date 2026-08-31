@@ -43,10 +43,29 @@
         if (L.logo) {
           img.removeAttribute("srcset");
           img.src = L.logo;
+          img.alt = L.nome;
+        } else {
+          img.replaceWith(logoFallback("lojora-logo-fallback--rodape"));
         }
-        img.alt = L.nome;
       }
     });
+  }
+
+  function logoFallback(classeExtra) {
+    var span = document.createElement("span");
+    span.className = "lojora-logo-fallback" + (classeExtra ? " " + classeExtra : "");
+    span.setAttribute("role", "img");
+    span.setAttribute("aria-label", L.nome);
+    span.textContent = L.nome;
+    return span;
+  }
+
+  function logoInicial() {
+    var span = document.createElement("span");
+    span.className = "lojora-logo-inicial";
+    span.setAttribute("aria-label", L.nome);
+    span.textContent = (L.nome || "L").trim().charAt(0).toUpperCase() || "L";
+    return span;
   }
 
   function aplicarMarca() {
@@ -88,10 +107,41 @@
     }
 
     if (L.logo) {
-      each(document, ".header__logo-image, .header__logo img, .footer__logo img, .footer-logo img", function (img) {
+      each(document, ".header__logo-image, .header__logo img, .footer__logo img, .footer-logo img, .mobile-menu__logo img, .drawer__logo img", function (img) {
         img.removeAttribute("srcset");
         img.src = L.logo;
         img.alt = L.nome;
+      });
+    } else {
+      // Sem logo: remove as imagens de marca do template e mostra o nome da loja.
+      var fallbackCss = document.createElement("style");
+      fallbackCss.textContent =
+        ".lojora-logo-fallback{display:inline-flex!important;align-items:center!important;justify-content:center!important;" +
+        "width:125px!important;height:69.859375px!important;max-width:125px!important;object-fit:contain!important;" +
+        "font-family:var(--heading-font-family,serif)!important;font-size:18px!important;font-weight:600!important;" +
+        "letter-spacing:.04em!important;text-align:center!important;color:inherit!important;" +
+        "white-space:normal!important;line-height:1.2!important;overflow:hidden!important}" +
+        "@media screen and (min-width:741px){.lojora-logo-fallback{width:180px!important;max-width:180px!important;height:79.2px!important;font-size:22px!important}}" +
+        ".lojora-logo-fallback--rodape{width:180px!important;max-width:180px!important;height:auto!important;min-height:44px!important;font-size:20px!important}" +
+        ".lojora-logo-inicial{display:inline-flex!important;align-items:center!important;justify-content:center!important;" +
+        "width:36px!important;height:36px!important;border-radius:50%!important;" +
+        "font-size:16px!important;font-weight:700!important;color:inherit!important;border:1px solid currentColor!important}";
+      document.head.appendChild(fallbackCss);
+      each(document, ".header__logo-image, .header__logo img, .footer__logo img, .footer-logo img, .mobile-menu__logo img, .drawer__logo img", function (img) {
+        img.replaceWith(logoFallback());
+      });
+      // Última varredura: nenhuma imagem de marca de outra loja pode sobrar.
+      each(document, "img", function (img) {
+        if (/karina|logotipo/i.test((img.src || "") + " " + (img.alt || ""))) {
+          img.replaceWith(logoFallback());
+        }
+      });
+      // Botão/sacola com identidade da loja usa a inicial do nome.
+      each(document, ".header__cart-icon, .header__icon--cart, .cart-count-bubble, [data-lojora-marca]", function (el) {
+        if (el.querySelector("img")) {
+          el.textContent = "";
+          el.appendChild(logoInicial());
+        }
       });
     }
 
@@ -556,6 +606,42 @@
     document.body.appendChild(a);
   }
 
+  function varrerMarcaGlobal() {
+    // Nenhum texto visível pode manter a marca de referência.
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    var nos = [];
+    var n;
+    while ((n = walker.nextNode())) nos.push(n);
+    nos.forEach(function (textNode) {
+      var parent = textNode.parentElement;
+      if (!parent || parent.closest("script, style")) return;
+      if (!/karina/i.test(textNode.nodeValue || "")) return;
+      textNode.nodeValue = textNode.nodeValue
+        .replace(/karina\s+pratas(\s+comercio\s+de\s+joias\s+ltda)?/gi, L.nome)
+        .replace(/karina/gi, L.nome);
+    });
+    // JSON-LD e metadados não podem apontar para o domínio de referência.
+    each(document, 'script[type="application/ld+json"]', function (sc) {
+      if (/karinapratas/i.test(sc.textContent || "")) {
+        sc.textContent = (sc.textContent || "")
+          .replace(/https?:\/\/(www\.)?karinapratas\.com\.br/gi, window.location.origin + "/loja/" + encodeURIComponent(L.slug));
+      }
+    });
+    // Selos/badges que embutem o domínio de referência na query string
+    each(document, 'a[href*="karinapratas"]', function (a) {
+      var h = a.getAttribute("href") || "";
+      if (h.indexOf("transparencyreport.google.com") !== -1 || h.indexOf("safe-browsing") !== -1) {
+        var li = a.closest("li, div, span");
+        if (li) li.remove(); else a.remove();
+      } else {
+        a.setAttribute("href", "/loja/" + encodeURIComponent(L.slug));
+      }
+    });
+    each(document, 'meta[content*="karinapratas"]', function (m) {
+      m.setAttribute("content", m.getAttribute("content").replace(/https?:\/\/(www\.)?karinapratas\.com\.br/gi, window.location.origin + "/loja/" + encodeURIComponent(L.slug)));
+    });
+  }
+
   function corrigirLinksHome() {
     var home = "/loja/" + encodeURIComponent(L.slug);
     each(document, "a[href]", function (a) {
@@ -567,6 +653,12 @@
         return;
       }
       var caminho = url.pathname.replace(/\/+$/, "");
+      // Qualquer link externo para a loja de referência vira link interno da loja atual
+      if (url.hostname.indexOf("karinapratas") !== -1) {
+        var hashRef = href.indexOf("#") !== -1 ? href.slice(href.indexOf("#")) : "";
+        a.setAttribute("href", home + hashRef);
+        return;
+      }
       var ehHome =
         caminho === "" ||
         /(^|\/)index\.html$/.test(url.pathname) ||
@@ -949,6 +1041,7 @@
     try {
       each(document, "#shopify-section-barra-topo-vision", function (timer) { timer.remove(); });
       corrigirLinksHome();
+      varrerMarcaGlobal();
       aplicarMarca();
       aplicarBanners();
       if (L.produto) aplicarPaginaProduto();

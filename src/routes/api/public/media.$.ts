@@ -27,6 +27,15 @@ export const Route = createFileRoute("/api/public/media/$")({
           .maybeSingle();
         if (!registro) return new Response("Not found", { status: 404 });
 
+        // Só serve mídia de tenants ativos.
+        const { data: tenant } = await supabaseAdmin
+          .from("tenants")
+          .select("id")
+          .eq("id", tenantId)
+          .eq("status", "active")
+          .maybeSingle();
+        if (!tenant) return new Response("Not found", { status: 404 });
+
         const { data, error } = await supabaseAdmin.storage
           .from("tenant-media")
           .createSignedUrl(path, 60 * 60);
