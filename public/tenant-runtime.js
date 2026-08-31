@@ -121,7 +121,7 @@
         "font-family:var(--heading-font-family,serif)!important;font-size:18px!important;font-weight:600!important;" +
         "letter-spacing:.04em!important;text-align:center!important;color:inherit!important;" +
         "white-space:normal!important;line-height:1.2!important;overflow:hidden!important}" +
-        "@media screen and (min-width:741px){.lojora-logo-fallback{width:240px!important;max-width:240px!important;height:120px!important;font-size:22px!important}}" +
+        "@media screen and (min-width:741px){.lojora-logo-fallback{max-width:180px!important;font-size:20px!important}}" +
         ".lojora-logo-fallback--rodape{width:220px!important;max-width:220px!important;height:auto!important;min-height:44px!important;font-size:20px!important}" +
         ".lojora-logo-inicial{display:inline-flex!important;align-items:center!important;justify-content:center!important;" +
         "width:36px!important;height:36px!important;border-radius:50%!important;" +
