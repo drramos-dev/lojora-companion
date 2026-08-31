@@ -25,6 +25,8 @@ export type LojaPublica = {
     preco_centavos: number;
     preco_antigo_centavos: number | null;
     imagem_url: string | null;
+    estoque: number;
+    controlar_estoque: boolean;
   }>;
   banners: Array<{ id: string; imagem_url: string; link: string | null }>;
 };
