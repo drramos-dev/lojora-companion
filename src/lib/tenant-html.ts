@@ -1,0 +1,60 @@
+import type { LojaPublica } from "./loja.functions";
+
+export function assetUrl(value: string | null | undefined): string | null {
+  if (!value) return null;
+  if (/^https?:\/\//i.test(value) || value.startsWith("//")) return value;
+  return `/api/public/img/${value.split("/").map(encodeURIComponent).join("/")}`;
+}
+
+function escapeHtml(v: string) {
+  return v.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+/**
+ * Pega o layout espelhado (public/index.html) e injeta os dados da loja.
+ * A personalização visual acontece no navegador via /tenant-runtime.js.
+ */
+export function renderLojaHtml(template: string, loja: LojaPublica): string {
+  const dados = {
+    slug: loja.slug,
+    nome: loja.nome,
+    logo: assetUrl(loja.logo_url),
+    cor: loja.cor_principal,
+    whatsapp: (loja.whatsapp ?? "").replace(/\D/g, ""),
+    instagram: loja.instagram,
+    facebook: loja.facebook,
+    anuncio: loja.anuncio_topo,
+    heroTitulo: loja.hero_titulo,
+    heroSubtitulo: loja.hero_subtitulo,
+    rodape: loja.rodape_texto,
+    produtos: loja.produtos.map((p) => ({
+      id: p.id,
+      titulo: p.titulo,
+      descricao: p.descricao,
+      preco: p.preco_centavos,
+      precoAntigo: p.preco_antigo_centavos,
+      imagem: assetUrl(p.imagem_url),
+    })),
+    banners: loja.banners.map((b) => ({ imagem: assetUrl(b.imagem_url), link: b.link })),
+  };
+
+  let html = template;
+
+  // 1. Todos os caminhos relativos do espelho precisam resolver a partir da raiz.
+  html = html.replace(/<head(\s[^>]*)?>/i, (m) => `${m}\n<base href="/">`);
+
+  // 2. Marca textual
+  html = html.split("Karina Pratas").join(escapeHtml(loja.nome));
+
+  // 3. Título da página
+  html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(loja.nome)}</title>`);
+
+  // 4. Dados + runtime de personalização
+  const inject = `<script>window.__LOJA__=${JSON.stringify(dados).replace(/</g, "\\u003c")};</script>
+<script src="/tenant-runtime.js" defer></script>`;
+  html = html.includes("</body>")
+    ? html.replace("</body>", `${inject}\n</body>`)
+    : html + inject;
+
+  return html;
+}
