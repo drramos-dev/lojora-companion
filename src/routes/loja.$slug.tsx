@@ -74,7 +74,16 @@ function Header({ name, slug, logo }: { name: string; slug: string; logo: string
     <header className="sticky top-0 z-30 border-b border-border bg-background/90 backdrop-blur">
       <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 py-4">
         <Link to="/loja/$slug" params={{ slug }} className="flex items-center gap-2">
-          {logo ? <img src={logo} alt={name} className="h-8 w-auto" /> : null}
+          {logo ? (
+            <img src={logo} alt={name} className="h-8 w-auto" loading="lazy" />
+          ) : (
+            <span
+              aria-hidden
+              className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-sm font-bold text-primary-foreground"
+            >
+              {name.trim().charAt(0).toUpperCase()}
+            </span>
+          )}
           <span className="text-lg font-semibold tracking-[0.2em] uppercase">{name}</span>
         </Link>
         <Link
