@@ -109,6 +109,41 @@ export type Database = {
           },
         ]
       }
+      banners: {
+        Row: {
+          created_at: string
+          id: string
+          imagem_url: string
+          link: string | null
+          loja_id: string
+          posicao: number
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          imagem_url: string
+          link?: string | null
+          loja_id: string
+          posicao?: number
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          imagem_url?: string
+          link?: string | null
+          loja_id?: string
+          posicao?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "banners_loja_id_fkey"
+            columns: ["loja_id"]
+            isOneToOne: false
+            referencedRelation: "lojas"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       cart_items: {
         Row: {
           cart_id: string
@@ -456,6 +491,63 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      lojas: {
+        Row: {
+          anuncio_topo: string | null
+          cor_principal: string
+          created_at: string
+          facebook: string | null
+          hero_subtitulo: string | null
+          hero_titulo: string | null
+          id: string
+          instagram: string | null
+          logo_url: string | null
+          nome: string
+          owner_id: string
+          publicada: boolean
+          rodape_texto: string | null
+          slug: string
+          updated_at: string
+          whatsapp: string | null
+        }
+        Insert: {
+          anuncio_topo?: string | null
+          cor_principal?: string
+          created_at?: string
+          facebook?: string | null
+          hero_subtitulo?: string | null
+          hero_titulo?: string | null
+          id?: string
+          instagram?: string | null
+          logo_url?: string | null
+          nome: string
+          owner_id: string
+          publicada?: boolean
+          rodape_texto?: string | null
+          slug: string
+          updated_at?: string
+          whatsapp?: string | null
+        }
+        Update: {
+          anuncio_topo?: string | null
+          cor_principal?: string
+          created_at?: string
+          facebook?: string | null
+          hero_subtitulo?: string | null
+          hero_titulo?: string | null
+          id?: string
+          instagram?: string | null
+          logo_url?: string | null
+          nome?: string
+          owner_id?: string
+          publicada?: boolean
+          rodape_texto?: string | null
+          slug?: string
+          updated_at?: string
+          whatsapp?: string | null
+        }
+        Relationships: []
       }
       order_items: {
         Row: {
@@ -813,6 +905,56 @@ export type Database = {
             columns: ["tenant_id"]
             isOneToOne: false
             referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      produtos: {
+        Row: {
+          ativo: boolean
+          created_at: string
+          descricao: string | null
+          id: string
+          imagem_url: string | null
+          loja_id: string
+          posicao: number
+          preco_antigo_centavos: number | null
+          preco_centavos: number
+          titulo: string
+          updated_at: string
+        }
+        Insert: {
+          ativo?: boolean
+          created_at?: string
+          descricao?: string | null
+          id?: string
+          imagem_url?: string | null
+          loja_id: string
+          posicao?: number
+          preco_antigo_centavos?: number | null
+          preco_centavos?: number
+          titulo: string
+          updated_at?: string
+        }
+        Update: {
+          ativo?: boolean
+          created_at?: string
+          descricao?: string | null
+          id?: string
+          imagem_url?: string | null
+          loja_id?: string
+          posicao?: number
+          preco_antigo_centavos?: number | null
+          preco_centavos?: number
+          titulo?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "produtos_loja_id_fkey"
+            columns: ["loja_id"]
+            isOneToOne: false
+            referencedRelation: "lojas"
             referencedColumns: ["id"]
           },
         ]
