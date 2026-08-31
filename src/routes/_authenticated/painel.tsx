@@ -201,11 +201,27 @@ function Painel() {
             )}
           </div>
 
-          {isLoading || !data ? (
+          {error ? (
+            <div className="space-y-4 py-16 text-center">
+              <p className="text-sm text-white/60">
+                Não foi possível carregar esta loja. Ela pode ter sido removida ou seu acesso mudou.
+              </p>
+              <button
+                className={ui.secondary}
+                onClick={() => {
+                  qc.invalidateQueries({ queryKey: ["meus-tenants"] });
+                  void refetch();
+                }}
+              >
+                Tentar novamente
+              </button>
+            </div>
+          ) : isLoading || !data ? (
             <div className="flex justify-center py-24">
               <Loader2 className="size-6 animate-spin text-white/20" />
             </div>
           ) : (
+
             <>
               {aba === "produtos" && (
                 <AbaProdutos dados={data} tenantId={tenantId!} upload={upload} recarregar={recarregar} />
