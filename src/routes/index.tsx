@@ -58,7 +58,6 @@ function Home() {
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Button asChild size="lg"><Link to="/painel">Criar minha loja <ArrowRight /></Link></Button>
-              <Button asChild size="lg" variant="outline"><a href="/loja/lumen-semi-joias">Ver loja de exemplo</a></Button>
             </div>
             <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm text-muted-foreground">
               {['Sem programação', 'Catálogo editável', 'Pedidos no WhatsApp'].map((item) => (

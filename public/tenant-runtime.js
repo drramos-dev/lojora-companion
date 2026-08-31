@@ -1170,6 +1170,7 @@
       else {
         aplicarSecoes();
         aplicarProdutos();
+        estadoVazio();
       }
       botaoWhatsapp();
       Carrinho.iniciar();
