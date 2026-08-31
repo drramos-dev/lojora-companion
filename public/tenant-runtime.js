@@ -266,12 +266,10 @@
     });
   }
 
-  /* ------------------------- Carrinho da loja ------------------------- */
+  /* ---- Carrinho: usa o mini-cart nativo do template (nada é criado novo) ---- */
   var Carrinho = (function () {
     var chave = "lojora:carrinho:" + (L.slug || "loja");
     var itens = [];
-    var painel = null;
-    var badge = null;
 
     try {
       itens = JSON.parse(localStorage.getItem(chave) || "[]");
@@ -280,6 +278,9 @@
       itens = [];
     }
 
+    function drawer() {
+      return document.getElementById("mini-cart");
+    }
     function salvar() {
       try {
         localStorage.setItem(chave, JSON.stringify(itens));
@@ -329,97 +330,60 @@
       render();
     }
 
-    function montar() {
-      if (painel) return;
-
-      var estilo = document.createElement("style");
-      estilo.textContent =
-        "#lojora-cart-fab{position:fixed;right:16px;bottom:148px;z-index:99999;width:56px;height:56px;border:0;" +
-        "border-radius:50%;background:#111;color:#fff;display:flex;align-items:center;justify-content:center;" +
-        "box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer}" +
-        "#lojora-cart-fab span{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;border-radius:10px;" +
-        "background:" + (L.cor || "#c00") + ";color:#fff;font-size:11px;line-height:20px;text-align:center;padding:0 5px}" +
-        "#lojora-cart{position:fixed;inset:0;z-index:100000;display:none}" +
-        "#lojora-cart.aberto{display:block}" +
-        "#lojora-cart .lc-overlay{position:absolute;inset:0;background:rgba(0,0,0,.45)}" +
-        "#lojora-cart .lc-painel{position:absolute;top:0;right:0;bottom:0;width:min(420px,92vw);background:#fff;" +
-        "display:flex;flex-direction:column;font-family:inherit;color:#111}" +
-        "#lojora-cart header{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;" +
-        "border-bottom:1px solid #e6e6e6;font-size:12px;letter-spacing:.16em;text-transform:uppercase}" +
-        "#lojora-cart .lc-itens{flex:1;overflow:auto;padding:12px 18px}" +
-        "#lojora-cart .lc-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #f0f0f0}" +
-        "#lojora-cart .lc-item img{width:64px;height:64px;object-fit:cover;background:#f4f4f4}" +
-        "#lojora-cart .lc-item b{display:block;font-size:13px;font-weight:500;margin-bottom:4px}" +
-        "#lojora-cart .lc-qtd{display:flex;align-items:center;gap:10px;margin-top:6px}" +
-        "#lojora-cart .lc-qtd button{width:26px;height:26px;border:1px solid #ddd;background:#fff;cursor:pointer}" +
-        "#lojora-cart footer{border-top:1px solid #e6e6e6;padding:16px 18px;display:grid;gap:10px}" +
-        "#lojora-cart input,#lojora-cart select,#lojora-cart textarea{width:100%;padding:10px;border:1px solid #ddd;" +
-        "font-size:13px;font-family:inherit;background:#fff;color:#111}" +
-        "#lojora-cart .lc-total{display:flex;justify-content:space-between;font-size:14px;font-weight:600}" +
-        "#lojora-cart .lc-finalizar{padding:14px;border:0;background:" + (L.cor || "#111") + ";color:#fff;" +
-        "text-transform:uppercase;letter-spacing:.12em;font-size:13px;cursor:pointer}" +
-        "#lojora-cart .lc-msg{font-size:12px;color:#666;text-align:center}";
-      document.head.appendChild(estilo);
-
-      var fab = document.createElement("button");
-      fab.id = "lojora-cart-fab";
-      fab.type = "button";
-      fab.setAttribute("aria-label", "Abrir carrinho");
-      fab.innerHTML =
-        '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="1.8" ' +
-        'stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle>' +
-        '<circle cx="20" cy="21" r="1"></circle>' +
-        '<path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg><span>0</span>';
-      fab.addEventListener("click", abrir);
-      document.body.appendChild(fab);
-      badge = fab.querySelector("span");
-
-      painel = document.createElement("div");
-      painel.id = "lojora-cart";
-      painel.innerHTML =
-        '<div class="lc-overlay" data-fechar></div>' +
-        '<aside class="lc-painel">' +
-        "<header><span>Carrinho</span><button type='button' data-fechar style='border:0;background:none;font-size:20px;cursor:pointer'>&times;</button></header>" +
-        '<div class="lc-itens"></div>' +
-        "<footer>" +
-        '<div class="lc-total"><span>Total</span><span data-total>R$ 0,00</span></div>' +
-        '<input data-nome placeholder="Seu nome" />' +
-        '<input data-telefone placeholder="Seu WhatsApp (DDD + número)" />' +
-        "<select data-pagamento>" +
-        '<option value="pix">Pix</option>' +
-        '<option value="cartao">Cartão de crédito</option>' +
-        '<option value="boleto">Boleto</option>' +
-        '<option value="whatsapp">Combinar no WhatsApp</option>' +
-        "</select>" +
-        '<button type="button" class="lc-finalizar">Finalizar pedido</button>' +
-        '<div class="lc-msg"></div>' +
-        "</footer></aside>";
-      document.body.appendChild(painel);
-
-      each(painel, "[data-fechar]", function (el) {
-        el.addEventListener("click", fechar);
-      });
-      painel.querySelector(".lc-finalizar").addEventListener("click", finalizar);
+    function conteudo() {
+      var d = drawer();
+      if (!d) return null;
+      var alvo = d.querySelector("[data-lojora-cart-body]");
+      if (alvo) return alvo;
+      alvo = d.querySelector(".drawer__content");
+      if (!alvo) {
+        alvo = document.createElement("div");
+        alvo.className = "drawer__content";
+        d.appendChild(alvo);
+      }
+      alvo.setAttribute("data-lojora-cart-body", "");
+      alvo.classList.remove("drawer__content--center");
+      alvo.style.cssText = "display:flex;flex-direction:column;flex:1;min-height:0;padding:0";
+      return alvo;
     }
 
     function render() {
-      montar();
-      var lista = painel.querySelector(".lc-itens");
-      lista.innerHTML = "";
+      var alvo = conteudo();
+      if (!alvo) return;
+      atualizarBolha();
+
       if (!itens.length) {
-        lista.innerHTML = '<p class="lc-msg" style="padding:24px 0">Seu carrinho está vazio.</p>';
+        alvo.innerHTML =
+          '<div style="padding:32px 18px;text-align:center"><p>Sua sacola de compras está vazia</p></div>';
+        return;
       }
+
+      alvo.innerHTML =
+        '<div data-lc-itens style="flex:1;overflow:auto;padding:12px 18px"></div>' +
+        '<div data-lc-rodape style="border-top:1px solid #e6e6e6;padding:16px 18px;display:grid;gap:10px">' +
+        '<div style="display:flex;justify-content:space-between;font-size:14px;font-weight:600">' +
+        "<span>Total</span><span data-total></span></div>" +
+        '<input data-nome placeholder="Seu nome" style="width:100%;padding:10px;border:1px solid #ddd;font:inherit;font-size:13px" />' +
+        '<input data-telefone placeholder="Seu WhatsApp (DDD + número)" style="width:100%;padding:10px;border:1px solid #ddd;font:inherit;font-size:13px" />' +
+        '<select data-pagamento style="width:100%;padding:10px;border:1px solid #ddd;font:inherit;font-size:13px">' +
+        '<option value="pix">Pix</option><option value="cartao">Cartão de crédito</option>' +
+        '<option value="boleto">Boleto</option><option value="whatsapp">Combinar no WhatsApp</option></select>' +
+        '<button type="button" class="button button--primary lc-finalizar">Finalizar pedido</button>' +
+        '<div class="lc-msg" style="font-size:12px;color:#666;text-align:center"></div></div>';
+
+      var lista = alvo.querySelector("[data-lc-itens]");
       itens.forEach(function (i) {
         var el = document.createElement("div");
-        el.className = "lc-item";
+        el.style.cssText = "display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #f0f0f0";
         el.innerHTML =
-          (i.imagem ? '<img src="' + i.imagem + '" alt="" />' : '<img alt="" />') +
-          "<div style='flex:1'><b></b><span style='font-size:13px'>" +
-          brl(i.preco) +
-          "</span>" +
-          '<div class="lc-qtd"><button type="button" data-menos>-</button><span>' +
-          i.quantidade +
-          '</span><button type="button" data-mais>+</button></div></div>';
+          '<img src="' + (i.imagem || "") + '" alt="" style="width:64px;height:64px;object-fit:cover;background:#f4f4f4" />' +
+          "<div style='flex:1'><b style='display:block;font-size:13px;font-weight:500;margin-bottom:4px'></b>" +
+          "<span style='font-size:13px'>" + brl(i.preco) + "</span>" +
+          '<div style="display:flex;align-items:center;gap:10px;margin-top:6px">' +
+          '<button type="button" data-menos style="width:26px;height:26px;border:1px solid #ddd;background:#fff">-</button>' +
+          "<span>" + i.quantidade + "</span>" +
+          '<button type="button" data-mais style="width:26px;height:26px;border:1px solid #ddd;background:#fff">+</button>' +
+          "</div></div>";
         el.querySelector("b").textContent = i.titulo;
         el.querySelector("[data-menos]").addEventListener("click", function () {
           alterar(i.id, -1);
@@ -429,25 +393,33 @@
         });
         lista.appendChild(el);
       });
-      painel.querySelector("[data-total]").textContent = brl(total());
-      if (badge) {
-        badge.textContent = String(quantidadeTotal());
-        badge.style.display = quantidadeTotal() ? "block" : "none";
-      }
+
+      alvo.querySelector("[data-total]").textContent = brl(total());
+      alvo.querySelector(".lc-finalizar").addEventListener("click", finalizar);
+    }
+
+    function atualizarBolha() {
+      var q = quantidadeTotal();
+      each(document, "cart-count, .header__cart-count", function (el) {
+        el.textContent = String(q);
+        el.style.display = q ? "" : "none";
+      });
     }
 
     function abrir() {
-      render();
-      painel.classList.add("aberto");
-    }
-    function fechar() {
-      if (painel) painel.classList.remove("aberto");
+      var d = drawer();
+      if (!d) return;
+      try {
+        d.open = true;
+      } catch (e) {}
+      d.setAttribute("open", "");
     }
 
     function finalizar() {
       if (!itens.length) return;
-      var msg = painel.querySelector(".lc-msg");
-      var botao = painel.querySelector(".lc-finalizar");
+      var alvo = conteudo();
+      var msg = alvo.querySelector(".lc-msg");
+      var botao = alvo.querySelector(".lc-finalizar");
       botao.disabled = true;
       msg.textContent = "Registrando seu pedido...";
 
@@ -456,9 +428,9 @@
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           slug: L.slug,
-          cliente_nome: painel.querySelector("[data-nome]").value || null,
-          cliente_telefone: painel.querySelector("[data-telefone]").value || null,
-          forma_pagamento: painel.querySelector("[data-pagamento]").value,
+          cliente_nome: alvo.querySelector("[data-nome]").value || null,
+          cliente_telefone: alvo.querySelector("[data-telefone]").value || null,
+          forma_pagamento: alvo.querySelector("[data-pagamento]").value,
           itens: itens.map(function (i) {
             return { id: i.id, quantidade: i.quantidade };
           }),
@@ -468,15 +440,17 @@
           return r.json();
         })
         .then(function (data) {
-          botao.disabled = false;
           if (!data || !data.ok) {
+            botao.disabled = false;
             msg.textContent = (data && data.error) || "Não foi possível finalizar o pedido.";
             return;
           }
+          var numero = data.numero;
           itens = [];
           salvar();
           render();
-          msg.textContent = "Pedido " + data.numero + " registrado!";
+          var m = conteudo().querySelector("p");
+          if (m) m.textContent = "Pedido " + numero + " registrado!";
           if (data.whatsappUrl) window.open(data.whatsappUrl, "_blank", "noopener");
         })
         .catch(function () {
@@ -485,8 +459,19 @@
         });
     }
 
-    return { adicionar: adicionar, abrir: abrir, iniciar: render };
+    function iniciar() {
+      render();
+      // o ícone de carrinho do template já abre o mini-cart; garante o conteúdo atualizado
+      each(document, '[aria-controls="mini-cart"]', function (el) {
+        el.addEventListener("click", function () {
+          render();
+        });
+      });
+    }
+
+    return { adicionar: adicionar, abrir: abrir, iniciar: iniciar };
   })();
+
 
 
 
