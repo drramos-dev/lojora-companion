@@ -1141,6 +1141,14 @@
       if (header && header.parentNode) header.parentNode.insertBefore(neutro, header.nextSibling);
       else document.body.appendChild(neutro);
     }
+    // Nenhuma mídia herdada de outra loja pode permanecer no DOM da vitrine vazia.
+    each(document, "img, source", function (el) {
+      var src = el.getAttribute("src") || el.getAttribute("srcset") || "";
+      if (/karinapratas|^https?:\/\//i.test(src) && src.indexOf(window.location.origin) !== 0) {
+        var alvo = el.closest("picture") || el;
+        alvo.remove();
+      }
+    });
     if (!L.anuncio) {
       each(document, "#shopify-section-announcement-bar", function (el) {
         el.remove();
