@@ -169,13 +169,14 @@ function Painel() {
       }}
       tabs={
         semLoja || carregandoLojas
-          ? []
+          ? undefined
           : abas.map((a) => (
               <TabButton key={a.id} ativo={aba === a.id} onClick={() => setAba(a.id)}>
                 {a.nome}
               </TabButton>
             ))
       }
+
     >
       {carregandoLojas ? (
         <div className="flex justify-center py-24">
