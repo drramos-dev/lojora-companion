@@ -43,6 +43,12 @@ export function renderLojaHtml(template: string, loja: LojaPublica): string {
 
   let html = template;
 
+  // O cronômetro promocional não faz parte do modelo global das lojas.
+  html = html.replace(
+    /<div id="shopify-section-barra-topo-vision"[\s\S]*?(?=<div id="shopify-section-announcement-bar")/i,
+    "",
+  );
+
   // 1. Todos os caminhos relativos do espelho precisam resolver a partir da raiz.
   html = html.replace(/<head(\s[^>]*)?>/i, (m) => `${m}\n<base href="/">`);
 
@@ -60,4 +66,24 @@ export function renderLojaHtml(template: string, loja: LojaPublica): string {
     : html + inject;
 
   return html;
+}
+
+export function renderProdutoHtml(template: string, loja: LojaPublica, produto: LojaPublica["produtos"][number]): string {
+  const html = renderLojaHtml(template, loja);
+  const produtoPublico = {
+    id: produto.id,
+    titulo: produto.titulo,
+    descricao: produto.descricao,
+    preco: produto.preco_centavos,
+    precoAntigo: produto.preco_antigo_centavos,
+    imagem: assetUrl(produto.imagem_url),
+    estoque: produto.estoque,
+    controlarEstoque: produto.controlar_estoque,
+    esgotado: produto.controlar_estoque && (produto.estoque ?? 0) <= 0,
+  };
+
+  return html.replace(
+    /<script>window\.__LOJA__=([\s\S]*?);<\/script>/,
+    (match) => match.replace(";</script>", `;window.__LOJA__.produto=${JSON.stringify(produtoPublico).replace(/</g, "\\u003c")};</script>`),
+  );
 }
