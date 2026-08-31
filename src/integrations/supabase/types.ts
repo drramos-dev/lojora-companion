@@ -1142,6 +1142,11 @@ export type Database = {
         Args: { _tenant_id: string; _user_id?: string }
         Returns: boolean
       }
+      claim_platform_admin: { Args: never; Returns: boolean }
+      create_tenant_with_owner: {
+        Args: { _name: string; _plan_code?: string; _slug: string }
+        Returns: string
+      }
       current_tenant_role: {
         Args: { _tenant_id: string; _user_id?: string }
         Returns: Database["public"]["Enums"]["tenant_role"]
