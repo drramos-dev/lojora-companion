@@ -1364,14 +1364,12 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      can_admin_tenant: {
-        Args: { _tenant_id: string; _user_id?: string }
-        Returns: boolean
-      }
-      can_manage_tenant: {
-        Args: { _tenant_id: string; _user_id?: string }
-        Returns: boolean
-      }
+      can_admin_tenant:
+        | { Args: { _tenant_id: string }; Returns: boolean }
+        | { Args: { _tenant_id: string; _user_id?: string }; Returns: boolean }
+      can_manage_tenant:
+        | { Args: { _tenant_id: string }; Returns: boolean }
+        | { Args: { _tenant_id: string; _user_id?: string }; Returns: boolean }
       claim_platform_admin: { Args: never; Returns: boolean }
       create_tenant_with_owner: {
         Args: { _name: string; _plan_code?: string; _slug: string }
@@ -1393,11 +1391,12 @@ export type Database = {
         Args: { _tenant_id: string; _user_id?: string }
         Returns: Database["public"]["Enums"]["tenant_role"]
       }
-      is_platform_admin: { Args: { _user_id?: string }; Returns: boolean }
-      is_tenant_member: {
-        Args: { _tenant_id: string; _user_id?: string }
-        Returns: boolean
-      }
+      is_platform_admin:
+        | { Args: never; Returns: boolean }
+        | { Args: { _user_id?: string }; Returns: boolean }
+      is_tenant_member:
+        | { Args: { _tenant_id: string }; Returns: boolean }
+        | { Args: { _tenant_id: string; _user_id?: string }; Returns: boolean }
       storage_path_tenant: { Args: { _name: string }; Returns: string }
     }
     Enums: {
