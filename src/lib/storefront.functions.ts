@@ -37,7 +37,7 @@ export const getStorefront = createServerFn({ method: "GET" })
       sb.from("collections").select("id, slug, name").eq("tenant_id", tenant.id).order("position"),
       sb
         .from("products")
-        .select("id, slug, title, price_cents, compare_at_cents, image_url, is_featured, category_id, collection_id")
+        .select("id, slug, title, price_cents, compare_at_cents, image_url, is_featured, category_id, collection_id, created_at")
         .eq("tenant_id", tenant.id)
         .order("position")
         .limit(60),
