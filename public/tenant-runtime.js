@@ -17,6 +17,38 @@
     Array.prototype.forEach.call(root.querySelectorAll(sel), fn);
   }
 
+  function substituirMarcaNoRodape() {
+    var footer = document.querySelector("footer.footer");
+    if (!footer) return;
+
+    var walker = document.createTreeWalker(footer, NodeFilter.SHOW_TEXT);
+    var nodes = [];
+    var node;
+    while ((node = walker.nextNode())) nodes.push(node);
+    nodes.forEach(function (textNode) {
+      var parent = textNode.parentElement;
+      if (!parent || parent.closest("script, style")) return;
+      if (/karinapratas/i.test(textNode.nodeValue || "") && /@/.test(textNode.nodeValue || "")) {
+        var contactLine = parent.closest("p");
+        if (contactLine) contactLine.remove();
+        return;
+      }
+      textNode.nodeValue = textNode.nodeValue
+        .replace(/Karina Pratas/gi, L.nome)
+        .replace(/Karina/gi, L.nome);
+    });
+
+    each(footer, "img", function (img) {
+      if (/karina|logotipo/i.test((img.src || "") + " " + (img.alt || ""))) {
+        if (L.logo) {
+          img.removeAttribute("srcset");
+          img.src = L.logo;
+        }
+        img.alt = L.nome;
+      }
+    });
+  }
+
   function aplicarMarca() {
     var layout = document.createElement("style");
     layout.textContent =
@@ -42,7 +74,7 @@
     }
 
     if (L.logo) {
-      each(document, ".header__logo-image, .header__logo img, .footer__logo img", function (img) {
+      each(document, ".header__logo-image, .header__logo img, .footer__logo img, .footer-logo img", function (img) {
         img.removeAttribute("srcset");
         img.src = L.logo;
         img.alt = L.nome;
@@ -68,6 +100,8 @@
       var f = document.querySelector(".footer__copyright, .footer .copyright");
       if (f) f.textContent = L.rodape;
     }
+
+    substituirMarcaNoRodape();
 
     if (L.instagram) each(document, 'a[href*="instagram.com"]', function (a) { a.href = L.instagram; });
     if (L.facebook) each(document, 'a[href*="facebook.com"]', function (a) { a.href = L.facebook; });
