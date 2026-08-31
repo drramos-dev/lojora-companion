@@ -647,27 +647,60 @@
    * ===================================================================== */
   var HOME = "/loja/" + encodeURIComponent(L.slug);
 
-  function contatosPermitidos() {
+  function normalizarContato(v) {
+    var s = String(v || "").trim();
+    if (!s) return "";
+    if (/^mailto:/i.test(s)) return "mailto:" + s.slice(7).trim().toLowerCase();
+    if (/^tel:/i.test(s)) return "tel:" + s.slice(4).replace(/[^\d+]/g, "");
+    if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s)) return "mailto:" + s.toLowerCase();
+    if (/^\+?[\d\s().-]{8,}$/.test(s)) return "tel:" + s.replace(/[^\d+]/g, "");
+    if (/^https?:\/\//i.test(s)) {
+      try {
+        var u = new URL(s);
+        return u.origin.toLowerCase() + u.pathname.replace(/\/+$/, "") + u.search;
+      } catch (e) {
+        return "";
+      }
+    }
+    return "";
+  }
+
+  /** Conjunto explícito de destinos configurados pelo tenant atual. */
+  var CONTATOS = (function () {
     var lista = [];
+    function add(v) {
+      var n = normalizarContato(v);
+      if (n && lista.indexOf(n) === -1) lista.push(n);
+    }
     var redes = L.redes || {};
     Object.keys(redes).forEach(function (k) {
-      if (redes[k]) lista.push(String(redes[k]));
+      add(redes[k]);
     });
     var c = L.contato || {};
     Object.keys(c).forEach(function (k) {
-      if (typeof c[k] === "string" && /^https?:|^mailto:|^tel:/i.test(c[k])) lista.push(c[k]);
+      if (typeof c[k] === "string") add(c[k]);
     });
-    if (L.instagram) lista.push(L.instagram);
-    if (L.facebook) lista.push(L.facebook);
-    if (L.whatsapp) lista.push("https://wa.me/" + L.whatsapp);
+    add(L.instagram);
+    add(L.facebook);
+    if (L.whatsapp) add("https://wa.me/" + L.whatsapp);
     return lista;
+  })();
+
+  function contatoConfigurado(valor) {
+    var n = normalizarContato(valor);
+    return !!n && CONTATOS.indexOf(n) !== -1;
   }
 
-  /** Retorna a URL permitida (tenant-scoped) ou null quando o link deve sumir. */
+  /**
+   * Retorna a URL permitida (tenant-scoped) ou null quando o destino deve ser
+   * neutralizado (javascript:, contato/externo não configurado).
+   */
   function urlPermitida(valor) {
     if (!valor) return HOME;
     var bruto = String(valor).trim();
-    if (/^(mailto:|tel:|javascript:|#)/i.test(bruto)) return bruto;
+    if (/^javascript:/i.test(bruto)) return null;
+    if (/^(mailto:|tel:)/i.test(bruto)) return contatoConfigurado(bruto) ? bruto : null;
+    if (bruto.charAt(0) === "#") return HOME + bruto;
     var url;
     try {
       url = new URL(bruto, window.location.origin);
@@ -675,19 +708,37 @@
       return HOME;
     }
     if (url.origin !== window.location.origin) {
-      var ok = contatosPermitidos().some(function (p) {
-        try {
-          return new URL(p, window.location.origin).hostname === url.hostname;
-        } catch (e) {
-          return false;
-        }
-      });
-      return ok ? url.href : HOME;
+      return contatoConfigurado(url.href) ? url.href : HOME;
     }
     var caminho = url.pathname.replace(/\/+$/, "");
     if (caminho === HOME) return HOME + url.search + url.hash;
     if (caminho.indexOf(HOME + "/produto/") === 0) return caminho + url.search + url.hash;
     return HOME;
+  }
+
+  var MODO_VAZIO = false;
+
+  function limparMidiaExterna(raiz) {
+    if (!MODO_VAZIO || !raiz || raiz.nodeType !== 1) return;
+    var alvos = raiz.matches && raiz.matches("img, source") ? [raiz] : [];
+    alvos = alvos.concat(Array.prototype.slice.call(raiz.querySelectorAll("img, source")));
+    alvos.forEach(function (el) {
+      var refs = [el.currentSrc || "", el.getAttribute("src") || "", el.getAttribute("srcset") || ""];
+      var externo = refs.some(function (ref) {
+        return String(ref)
+          .split(",")
+          .some(function (parte) {
+            var u = parte.trim().split(/\s+/)[0];
+            if (!u || /^data:/i.test(u)) return false;
+            try {
+              return new URL(u, window.location.href).origin !== window.location.origin;
+            } catch (e) {
+              return false;
+            }
+          });
+      });
+      if (externo) (el.closest("picture") || el).remove();
+    });
   }
 
   var ATTRS = ["href", "action", "data-url", "data-href"];
@@ -698,6 +749,12 @@
       if (!el.hasAttribute || !el.hasAttribute(attr)) return;
       var atual = el.getAttribute(attr);
       var novo = urlPermitida(atual);
+      if (novo === null) {
+        el.removeAttribute(attr);
+        el.setAttribute("data-lojora-bloqueado", "");
+        el.removeAttribute("target");
+        return;
+      }
       if (novo !== atual) el.setAttribute(attr, novo);
       if (novo.charAt(0) === "/" || novo.charAt(0) === "#") el.removeAttribute("target");
     });
@@ -711,6 +768,10 @@
 
   function corrigirLinksHome() {
     sanitizarArvore(document.documentElement);
+    // Assets herdados que carregam identidade da loja de referência.
+    each(document, 'link[href*="karina"], script[src*="karina"]', function (el) {
+      el.remove();
+    });
 
     each(document, ".header__logo-link .visually-hidden", function (el) {
       el.textContent = L.nome + " ";
@@ -721,6 +782,7 @@
         if (m.type === "attributes") sanitizarElemento(m.target);
         Array.prototype.forEach.call(m.addedNodes || [], function (n) {
           sanitizarArvore(n);
+          limparMidiaExterna(n);
         });
       });
     });
@@ -737,7 +799,14 @@
         var a = e.target && e.target.closest && e.target.closest("a[href]");
         if (!a) return;
         var destino = urlPermitida(a.getAttribute("href"));
-        if (/^(mailto:|tel:|javascript:|#)/i.test(destino)) return;
+        if (destino === null) {
+          e.preventDefault();
+          e.stopPropagation();
+          return;
+        }
+        if (/^(mailto:|tel:)/i.test(destino)) return;
+        // Âncora dentro da própria vitrine: deixa o tema tratar (drawers, abas).
+        if (destino.indexOf(HOME + "#") === 0) return;
         var atualCompleta;
         try {
           atualCompleta = new URL(destino, window.location.origin).href;
@@ -1102,6 +1171,14 @@
       if (header && header.parentNode) header.parentNode.insertBefore(neutro, header.nextSibling);
       else document.body.appendChild(neutro);
     }
+    // Nenhuma mídia herdada de outra loja pode permanecer no DOM da vitrine vazia.
+    MODO_VAZIO = true;
+    limparMidiaExterna(document.documentElement);
+    var passes = 0;
+    var timer = setInterval(function () {
+      limparMidiaExterna(document.documentElement);
+      if (++passes > 10) clearInterval(timer);
+    }, 400);
     if (!L.anuncio) {
       each(document, "#shopify-section-announcement-bar", function (el) {
         el.remove();
