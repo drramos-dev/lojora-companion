@@ -1,33 +1,31 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 
+import type { SupabaseClient } from "@supabase/supabase-js";
+
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import type { Database, Json } from "@/integrations/supabase/types";
 
 /* ---------------------------------------------------------------------------
  * Painel multi-tenant: a fonte de verdade é tenant_members + RLS.
  * Nenhuma mutação age só por id — todas filtram por tenant_id validado.
  * ------------------------------------------------------------------------- */
 
-type Supa = Parameters<Parameters<typeof withTenant>[0]>[0] extends never ? never : never;
+type Supa = SupabaseClient<Database>;
 
 const uuid = z.string().uuid();
 const slugRe = /^[a-z0-9][a-z0-9-]{1,60}$/;
 
-async function assertManage(
-  supabase: { rpc: (fn: string, args: Record<string, unknown>) => Promise<{ data: unknown; error: unknown }> },
-  tenantId: string,
-) {
+async function assertManage(supabase: Supa, tenantId: string) {
   const { data, error } = await supabase.rpc("can_manage_tenant", { _tenant_id: tenantId });
   if (error || data !== true) throw new Error("Sem permissão para administrar esta loja.");
 }
 
-// util só para tipagem acima
-function withTenant<T>(fn: T) {
-  return fn;
-}
-void (undefined as unknown as Supa);
-
 const jsonRecord = z.record(z.string(), z.unknown());
+
+function asJson(v: unknown): Json {
+  return v as Json;
+}
 
 /* ------------------------------- Leitura -------------------------------- */
 
@@ -143,7 +141,7 @@ export const salvarIdentidade = createServerFn({ method: "POST" })
   )
   .handler(async ({ data, context }) => {
     const { tenantId, ...campos } = data;
-    await assertManage(context.supabase, tenantId);
+    await assertManage(context.supabase as unknown as Supa, tenantId);
 
     const { data: conflito } = await context.supabase
       .from("tenant_slug_aliases")
@@ -179,8 +177,10 @@ export const salvarConfiguracoes = createServerFn({ method: "POST" })
   )
   .handler(async ({ data, context }) => {
     const { tenantId, ...campos } = data;
-    await assertManage(context.supabase, tenantId);
-    const patch = Object.fromEntries(Object.entries(campos).filter(([, v]) => v !== undefined));
+    await assertManage(context.supabase as unknown as Supa, tenantId);
+    const patch = Object.fromEntries(
+      Object.entries(campos).filter(([, v]) => v !== undefined).map(([k, v]) => [k, asJson(v)]),
+    );
     const { error } = await context.supabase
       .from("tenant_settings")
       .upsert({ tenant_id: tenantId, ...patch }, { onConflict: "tenant_id" });
@@ -204,11 +204,11 @@ export const salvarSecao = createServerFn({ method: "POST" })
   )
   .handler(async ({ data, context }) => {
     const { tenantId, id, ...campos } = data;
-    await assertManage(context.supabase, tenantId);
+    await assertManage(context.supabase as unknown as Supa, tenantId);
     if (id) {
       const { error } = await context.supabase
         .from("tenant_sections")
-        .update(campos)
+        .update({ ...campos, data: asJson(campos.data) })
         .eq("id", id)
         .eq("tenant_id", tenantId);
       if (error) throw new Error(error.message);
@@ -216,7 +216,7 @@ export const salvarSecao = createServerFn({ method: "POST" })
     }
     const { data: criada, error } = await context.supabase
       .from("tenant_sections")
-      .insert({ ...campos, tenant_id: tenantId })
+      .insert({ ...campos, data: asJson(campos.data), tenant_id: tenantId })
       .select("id")
       .single();
     if (error) throw new Error(error.message);
@@ -250,7 +250,7 @@ export const salvarProdutoTenant = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     const s = context.supabase;
     const { tenantId, id, estoque, controlar_estoque, ...campos } = data;
-    await assertManage(s, tenantId);
+    await assertManage(s as unknown as Supa, tenantId);
 
     // Categoria/coleção precisam pertencer ao mesmo tenant
     for (const [tabela, valor] of [
@@ -302,7 +302,7 @@ export const apagarProdutoTenant = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d: unknown) => z.object({ tenantId: uuid, id: uuid }).parse(d))
   .handler(async ({ data, context }) => {
-    await assertManage(context.supabase, data.tenantId);
+    await assertManage(context.supabase as unknown as Supa, data.tenantId);
     for (const tabela of ["inventory", "product_images", "product_variants"] as const) {
       await context.supabase.from(tabela).delete().eq("product_id", data.id).eq("tenant_id", data.tenantId);
     }
@@ -330,7 +330,7 @@ export const salvarImagemProduto = createServerFn({ method: "POST" })
   )
   .handler(async ({ data, context }) => {
     const { tenantId, ...campos } = data;
-    await assertManage(context.supabase, tenantId);
+    await assertManage(context.supabase as unknown as Supa, tenantId);
     const { data: prod } = await context.supabase
       .from("products")
       .select("id")
@@ -347,7 +347,7 @@ export const apagarImagemProduto = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d: unknown) => z.object({ tenantId: uuid, id: uuid }).parse(d))
   .handler(async ({ data, context }) => {
-    await assertManage(context.supabase, data.tenantId);
+    await assertManage(context.supabase as unknown as Supa, data.tenantId);
     const { error } = await context.supabase
       .from("product_images")
       .delete()
@@ -374,7 +374,7 @@ export const salvarVariante = createServerFn({ method: "POST" })
   )
   .handler(async ({ data, context }) => {
     const { tenantId, id, ...campos } = data;
-    await assertManage(context.supabase, tenantId);
+    await assertManage(context.supabase as unknown as Supa, tenantId);
     const { data: prod } = await context.supabase
       .from("products")
       .select("id")
@@ -400,7 +400,7 @@ export const apagarVariante = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d: unknown) => z.object({ tenantId: uuid, id: uuid }).parse(d))
   .handler(async ({ data, context }) => {
-    await assertManage(context.supabase, data.tenantId);
+    await assertManage(context.supabase as unknown as Supa, data.tenantId);
     const { error } = await context.supabase
       .from("product_variants")
       .delete()
@@ -428,7 +428,7 @@ export const salvarCategoria = createServerFn({ method: "POST" })
   .inputValidator((d: unknown) => taxonomia.extend({ parent_id: uuid.nullable().default(null) }).parse(d))
   .handler(async ({ data, context }) => {
     const { tenantId, id, ...campos } = data;
-    await assertManage(context.supabase, tenantId);
+    await assertManage(context.supabase as unknown as Supa, tenantId);
     if (campos.parent_id) {
       const { data: pai } = await context.supabase
         .from("categories")
@@ -456,7 +456,7 @@ export const apagarCategoria = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d: unknown) => z.object({ tenantId: uuid, id: uuid }).parse(d))
   .handler(async ({ data, context }) => {
-    await assertManage(context.supabase, data.tenantId);
+    await assertManage(context.supabase as unknown as Supa, data.tenantId);
     await context.supabase
       .from("products")
       .update({ category_id: null })
@@ -476,7 +476,7 @@ export const salvarColecao = createServerFn({ method: "POST" })
   .inputValidator((d: unknown) => taxonomia.parse(d))
   .handler(async ({ data, context }) => {
     const { tenantId, id, ...campos } = data;
-    await assertManage(context.supabase, tenantId);
+    await assertManage(context.supabase as unknown as Supa, tenantId);
     if (id) {
       const { error } = await context.supabase
         .from("collections")
@@ -495,7 +495,7 @@ export const apagarColecao = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d: unknown) => z.object({ tenantId: uuid, id: uuid }).parse(d))
   .handler(async ({ data, context }) => {
-    await assertManage(context.supabase, data.tenantId);
+    await assertManage(context.supabase as unknown as Supa, data.tenantId);
     await context.supabase
       .from("products")
       .update({ collection_id: null })
@@ -524,7 +524,7 @@ export const atualizarStatusPedidoTenant = createServerFn({ method: "POST" })
       .parse(d),
   )
   .handler(async ({ data, context }) => {
-    await assertManage(context.supabase, data.tenantId);
+    await assertManage(context.supabase as unknown as Supa, data.tenantId);
     const { error } = await context.supabase
       .from("orders")
       .update({ status: data.status })
@@ -551,7 +551,7 @@ export const salvarCupom = createServerFn({ method: "POST" })
   )
   .handler(async ({ data, context }) => {
     const { tenantId, id, ...campos } = data;
-    await assertManage(context.supabase, tenantId);
+    await assertManage(context.supabase as unknown as Supa, tenantId);
     if (id) {
       const { error } = await context.supabase.from("coupons").update(campos).eq("id", id).eq("tenant_id", tenantId);
       if (error) throw new Error(error.message);
@@ -566,7 +566,7 @@ export const apagarCupom = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d: unknown) => z.object({ tenantId: uuid, id: uuid }).parse(d))
   .handler(async ({ data, context }) => {
-    await assertManage(context.supabase, data.tenantId);
+    await assertManage(context.supabase as unknown as Supa, data.tenantId);
     const { error } = await context.supabase
       .from("coupons")
       .delete()
@@ -584,7 +584,7 @@ export const assinarUploadMedia = createServerFn({ method: "POST" })
     z.object({ tenantId: uuid, filename: z.string().min(1).max(200) }).parse(d),
   )
   .handler(async ({ data, context }) => {
-    await assertManage(context.supabase, data.tenantId);
+    await assertManage(context.supabase as unknown as Supa, data.tenantId);
     const limpo = data.filename.replace(/[^\w.-]/g, "-").slice(-80);
     const path = `tenants/${data.tenantId}/uploads/${crypto.randomUUID()}-${limpo}`;
 
@@ -603,7 +603,7 @@ export const registrarMedia = createServerFn({ method: "POST" })
     z.object({ tenantId: uuid, path: z.string().min(1), size_bytes: z.number().int().min(0).default(0) }).parse(d),
   )
   .handler(async ({ data, context }) => {
-    await assertManage(context.supabase, data.tenantId);
+    await assertManage(context.supabase as unknown as Supa, data.tenantId);
     if (!data.path.startsWith(`tenants/${data.tenantId}/`)) throw new Error("Caminho inválido.");
     await context.supabase.from("tenant_media").insert({
       tenant_id: data.tenantId,
