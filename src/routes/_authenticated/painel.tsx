@@ -156,41 +156,61 @@ function Painel() {
     { id: "cupons", nome: "Cupons" },
   ];
 
+  const semLoja = !carregandoLojas && !lojas?.length;
+
   return (
     <AdminShell
-      titulo={data?.tenant ? `Painel ${data.tenant.name}` : "Painel"}
+      titulo={data?.tenant ? `Painel ${data.tenant.name}` : semLoja ? "Criar sua loja" : "Painel"}
       onSair={async () => {
         await qc.cancelQueries();
         qc.clear();
         await supabase.auth.signOut();
         window.location.href = "/auth";
       }}
-      tabs={abas.map((a) => (
-        <TabButton key={a.id} ativo={aba === a.id} onClick={() => setAba(a.id)}>
-          {a.nome}
-        </TabButton>
-      ))}
+      tabs={
+        semLoja || carregandoLojas
+          ? undefined
+          : abas.map((a) => (
+              <TabButton key={a.id} ativo={aba === a.id} onClick={() => setAba(a.id)}>
+                {a.nome}
+              </TabButton>
+            ))
+      }
+
     >
       {carregandoLojas ? (
         <div className="flex justify-center py-24">
           <Loader2 className="size-6 animate-spin text-white/20" />
         </div>
-      ) : !lojas?.length ? (
+      ) : semLoja ? (
         <NovaLojaForm
           onCriar={async (nome, slug) => {
             const { id } = await novaLoja({ data: { nome, slug } });
+            // cache determinístico: já mostra o painel da nova loja sem esperar refetch
+            qc.setQueryData(["meus-tenants"], (antigo: unknown) => {
+              const atual = Array.isArray(antigo) ? antigo : [];
+              if (atual.some((l: { id: string }) => l.id === id)) return atual;
+              return [
+                ...atual,
+                { id, role: "owner", slug, nome, status: "active", logo_url: null },
+              ];
+            });
             setTenantId(id);
-            qc.invalidateQueries({ queryKey: ["meus-tenants"] });
+            setAba("identidade");
+            void qc.invalidateQueries({ queryKey: ["meus-tenants"] });
+            void qc.invalidateQueries({ queryKey: ["painel", id] });
           }}
         />
       ) : (
+
         <div className="space-y-8">
           <div className="flex flex-wrap items-center gap-4">
-            {lojas.length > 1 && (
+            {(lojas?.length ?? 0) > 1 && (
               <label className="flex items-center gap-3">
                 <span className={ui.label}>Loja</span>
                 <select className={ui.input} value={tenantId ?? ""} onChange={(e) => setTenantId(e.target.value)}>
-                  {lojas.map((l) => (
+                  {(lojas ?? []).map((l) => (
+
                     <option key={l.id} value={l.id}>
                       {l.nome}
                     </option>
@@ -276,23 +296,30 @@ function NovaLojaForm({ onCriar }: { onCriar: (nome: string, slug: string) => Pr
   const [nome, setNome] = useState("");
   const [slug, setSlug] = useState("");
   const [salvando, setSalvando] = useState(false);
+  const [erro, setErro] = useState<string | null>(null);
   return (
     <form
       className={`${ui.panel} grid max-w-2xl gap-6`}
       onSubmit={async (e) => {
         e.preventDefault();
+        if (salvando) return;
         setSalvando(true);
+        setErro(null);
         try {
-          await onCriar(nome, slug || slugify(nome));
+          await onCriar(nome.trim(), slug || slugify(nome));
           toast.success("Loja criada!");
         } catch (err) {
-          toast.error(err instanceof Error ? err.message : "Erro ao criar loja");
-        } finally {
+          const msg = err instanceof Error ? err.message : "Erro ao criar loja";
+          setErro(msg);
+          toast.error(msg);
           setSalvando(false);
         }
       }}
     >
       <h1 className={ui.title}>Criar sua loja</h1>
+      <p className="text-sm text-white/50">
+        Você ainda não tem uma loja. Crie a primeira para liberar o painel completo.
+      </p>
       <div className="space-y-2">
         <label className={ui.label}>Nome</label>
         <input
@@ -309,6 +336,7 @@ function NovaLojaForm({ onCriar }: { onCriar: (nome: string, slug: string) => Pr
         <label className={ui.label}>Endereço (/loja/...)</label>
         <input className={ui.input} value={slug} onChange={(e) => setSlug(slugify(e.target.value))} required />
       </div>
+      {erro && <p className="text-sm text-red-400">{erro}</p>}
       <button className={ui.primary} disabled={salvando}>
         {salvando ? "Criando..." : "Criar loja"}
       </button>
