@@ -295,23 +295,30 @@ function NovaLojaForm({ onCriar }: { onCriar: (nome: string, slug: string) => Pr
   const [nome, setNome] = useState("");
   const [slug, setSlug] = useState("");
   const [salvando, setSalvando] = useState(false);
+  const [erro, setErro] = useState<string | null>(null);
   return (
     <form
       className={`${ui.panel} grid max-w-2xl gap-6`}
       onSubmit={async (e) => {
         e.preventDefault();
+        if (salvando) return;
         setSalvando(true);
+        setErro(null);
         try {
-          await onCriar(nome, slug || slugify(nome));
+          await onCriar(nome.trim(), slug || slugify(nome));
           toast.success("Loja criada!");
         } catch (err) {
-          toast.error(err instanceof Error ? err.message : "Erro ao criar loja");
-        } finally {
+          const msg = err instanceof Error ? err.message : "Erro ao criar loja";
+          setErro(msg);
+          toast.error(msg);
           setSalvando(false);
         }
       }}
     >
       <h1 className={ui.title}>Criar sua loja</h1>
+      <p className="text-sm text-white/50">
+        Você ainda não tem uma loja. Crie a primeira para liberar o painel completo.
+      </p>
       <div className="space-y-2">
         <label className={ui.label}>Nome</label>
         <input
@@ -328,9 +335,13 @@ function NovaLojaForm({ onCriar }: { onCriar: (nome: string, slug: string) => Pr
         <label className={ui.label}>Endereço (/loja/...)</label>
         <input className={ui.input} value={slug} onChange={(e) => setSlug(slugify(e.target.value))} required />
       </div>
+      {erro && <p className="text-sm text-red-400">{erro}</p>}
       <button className={ui.primary} disabled={salvando}>
         {salvando ? "Criando..." : "Criar loja"}
       </button>
+    </form>
+  );
+
     </form>
   );
 }
