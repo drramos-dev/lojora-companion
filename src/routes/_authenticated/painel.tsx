@@ -3,16 +3,20 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
-import { ExternalLink, LayoutDashboard, LogOut, Package, Store } from "lucide-react";
+import { ExternalLink, LayoutDashboard, LogOut, Package, ShoppingBag, Store } from "lucide-react";
 
 import {
   apagarBanner,
   apagarProduto,
+  atualizarStatusPedido,
+  listarPedidos,
   minhaLoja,
   salvarBanner,
   salvarLoja,
   salvarProduto,
 } from "@/lib/loja.functions";
+import type { PedidoItem } from "@/lib/loja.functions";
+
 import { supabase } from "@/integrations/supabase/client";
 import { PlatformShell } from "@/components/platform-shell";
 
@@ -83,6 +87,10 @@ function Painel() {
   const delBanner = useServerFn(apagarBanner);
 
   const { data } = useQuery({ queryKey: ["minha-loja"], queryFn: () => fetchLoja() });
+  const fetchPedidos = useServerFn(listarPedidos);
+  const setStatusPedido = useServerFn(atualizarStatusPedido);
+  const { data: pedidos } = useQuery({ queryKey: ["meus-pedidos"], queryFn: () => fetchPedidos() });
+
   const [form, setForm] = useState<Form>(vazio);
   const [salvando, setSalvando] = useState(false);
 
@@ -146,6 +154,8 @@ function Painel() {
           <a href="#visao-geral" className="flex items-center gap-3 rounded-md bg-brand-mint-soft px-3 py-2.5 text-sm font-medium"><LayoutDashboard className="size-4" />Visão geral</a>
           <a href="#identidade" className="flex items-center gap-3 rounded-md px-3 py-2.5 text-sm text-muted-foreground hover:bg-muted"><Store className="size-4" />Minha loja</a>
           <a href="#produtos" className="flex items-center gap-3 rounded-md px-3 py-2.5 text-sm text-muted-foreground hover:bg-muted"><Package className="size-4" />Produtos</a>
+          <a href="#pedidos" className="flex items-center gap-3 rounded-md px-3 py-2.5 text-sm text-muted-foreground hover:bg-muted"><ShoppingBag className="size-4" />Pedidos</a>
+
         </nav>
       </aside>
       <div className="min-w-0 space-y-8">
@@ -158,11 +168,85 @@ function Painel() {
         {data?.loja ? <Button asChild><a href={`/loja/${data.loja.slug}`} target="_blank" rel="noreferrer">Ver minha loja <ExternalLink /></a></Button> : <Button asChild variant="outline"><Link to="/">Ver site</Link></Button>}
       </header>
 
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="grid gap-3 sm:grid-cols-4">
         <div className="rounded-md border border-brand-line bg-background p-5"><p className="text-xs uppercase text-muted-foreground">Status</p><p className="mt-2 font-display text-xl font-bold">{form.publicada ? "Publicada" : "Rascunho"}</p></div>
         <div className="rounded-md border border-brand-line bg-background p-5"><p className="text-xs uppercase text-muted-foreground">Produtos</p><p className="mt-2 font-display text-xl font-bold">{produtos.length}</p></div>
         <div className="rounded-md border border-brand-line bg-background p-5"><p className="text-xs uppercase text-muted-foreground">Banners</p><p className="mt-2 font-display text-xl font-bold">{banners.length}</p></div>
+        <div className="rounded-md border border-brand-line bg-background p-5"><p className="text-xs uppercase text-muted-foreground">Pedidos</p><p className="mt-2 font-display text-xl font-bold">{pedidos?.length ?? 0}</p></div>
       </div>
+
+      <Card id="pedidos">
+        <CardHeader>
+          <CardTitle>Pedidos recebidos</CardTitle>
+        </CardHeader>
+        <CardContent>
+          {!pedidos?.length ? (
+            <p className="text-sm text-muted-foreground">Nenhum pedido ainda. Assim que um cliente finalizar o carrinho, ele aparece aqui.</p>
+          ) : (
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[640px] text-sm">
+                <thead>
+                  <tr className="border-b border-brand-line text-left text-xs uppercase text-muted-foreground">
+                    <th className="py-2 pr-3">Pedido</th>
+                    <th className="py-2 pr-3">Cliente</th>
+                    <th className="py-2 pr-3">Itens</th>
+                    <th className="py-2 pr-3">Pagamento</th>
+                    <th className="py-2 pr-3">Total</th>
+                    <th className="py-2">Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {pedidos.map((p) => (
+                    <tr key={p.id} className="border-b border-brand-line/60 align-top">
+                      <td className="py-3 pr-3">
+                        <span className="font-medium">{p.numero}</span>
+                        <span className="block text-xs text-muted-foreground">
+                          {new Date(p.created_at).toLocaleString("pt-BR")}
+                        </span>
+                      </td>
+                      <td className="py-3 pr-3">
+                        {p.cliente_nome || "—"}
+                        <span className="block text-xs text-muted-foreground">{p.cliente_telefone || ""}</span>
+                      </td>
+                      <td className="py-3 pr-3 text-xs text-muted-foreground">
+                        {((p.itens ?? []) as unknown as PedidoItem[]).map((i) => (
+                          <span key={i.produto_id} className="block">
+                            {i.quantidade}x {i.titulo}
+                          </span>
+                        ))}
+                      </td>
+                      <td className="py-3 pr-3 capitalize">{rotuloPagamento(p.forma_pagamento)}</td>
+                      <td className="py-3 pr-3 font-medium">{brl(p.total_centavos)}</td>
+                      <td className="py-3">
+                        <select
+                          value={p.status}
+                          className="rounded-md border border-brand-line bg-background px-2 py-1 text-xs"
+                          onChange={async (e) => {
+                            try {
+                              await setStatusPedido({ data: { id: p.id, status: e.target.value as never } });
+                              qc.invalidateQueries({ queryKey: ["meus-pedidos"] });
+                              toast.success("Status atualizado");
+                            } catch {
+                              toast.error("Não foi possível atualizar");
+                            }
+                          }}
+                        >
+                          <option value="pendente">Pendente</option>
+                          <option value="pago">Pago</option>
+                          <option value="enviado">Enviado</option>
+                          <option value="concluido">Concluído</option>
+                          <option value="cancelado">Cancelado</option>
+                        </select>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </CardContent>
+      </Card>
+
 
 
       <Card id="identidade">
@@ -394,6 +478,21 @@ type ProdutoValores = {
   estoque: number;
   controlar_estoque: boolean;
 };
+
+const PAGAMENTOS: Record<string, string> = {
+  pix: "Pix",
+  cartao: "Cartão de crédito",
+  boleto: "Boleto",
+  whatsapp: "Combinar no WhatsApp",
+};
+
+function rotuloPagamento(v: string) {
+  return PAGAMENTOS[v] ?? v;
+}
+
+function brl(cents: number) {
+  return "R$ " + (cents / 100).toFixed(2).replace(".", ",");
+}
 
 function reais(cents: number | null | undefined) {
   return cents == null ? "" : (cents / 100).toFixed(2);
