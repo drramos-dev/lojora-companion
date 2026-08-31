@@ -39,14 +39,19 @@ function AuthPage() {
     setCarregando(true);
     try {
       if (modo === "criar") {
-        const { error } = await supabase.auth.signUp({
+        const { data, error } = await supabase.auth.signUp({
           email,
           password: senha,
           options: { emailRedirectTo: `${window.location.origin}/painel` },
         });
         if (error) throw error;
-        toast.success("Conta criada! Você já pode entrar.");
-        setModo("entrar");
+        if (data.session) {
+          toast.success("Conta criada! Bem-vindo(a).");
+          navigate({ to: "/painel" });
+        } else {
+          toast.success("Conta criada! Confirme o e-mail que enviamos para ativar o acesso.");
+          setModo("entrar");
+        }
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email, password: senha });
         if (error) throw error;
