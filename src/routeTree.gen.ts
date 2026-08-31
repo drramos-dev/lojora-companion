@@ -17,6 +17,7 @@ import { Route as AuthenticatedPainelRouteImport } from './routes/_authenticated
 import { Route as LojaSlugRouteImport } from './routes/loja.$slug'
 import { Route as ApiPublicPedidosRouteImport } from './routes/api/public/pedidos'
 import { Route as ApiPublicImgSplatRouteImport } from './routes/api/public/img.$'
+import { Route as ApiPublicMediaSplatRouteImport } from './routes/api/public/media.$'
 import { Route as LojaSlugProdutoIdRouteImport } from './routes/loja.$slug.produto.$id'
 
 const IndexRoute = IndexRouteImport.update({
@@ -58,6 +59,11 @@ const ApiPublicImgSplatRoute = ApiPublicImgSplatRouteImport.update({
   path: '/api/public/img/$',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicMediaSplatRoute = ApiPublicMediaSplatRouteImport.update({
+  id: '/api/public/media/$',
+  path: '/api/public/media/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LojaSlugProdutoIdRoute = LojaSlugProdutoIdRouteImport.update({
   id: '/produto/$id',
   path: '/produto/$id',
@@ -72,6 +78,7 @@ export interface FileRoutesByFullPath {
   '/loja/$slug': typeof LojaSlugRouteWithChildren
   '/api/public/pedidos': typeof ApiPublicPedidosRoute
   '/api/public/img/$': typeof ApiPublicImgSplatRoute
+  '/api/public/media/$': typeof ApiPublicMediaSplatRoute
   '/loja/$slug/produto/$id': typeof LojaSlugProdutoIdRoute
 }
 export interface FileRoutesByTo {
@@ -82,6 +89,7 @@ export interface FileRoutesByTo {
   '/loja/$slug': typeof LojaSlugRouteWithChildren
   '/api/public/pedidos': typeof ApiPublicPedidosRoute
   '/api/public/img/$': typeof ApiPublicImgSplatRoute
+  '/api/public/media/$': typeof ApiPublicMediaSplatRoute
   '/loja/$slug/produto/$id': typeof LojaSlugProdutoIdRoute
 }
 export interface FileRoutesById {
@@ -94,6 +102,7 @@ export interface FileRoutesById {
   '/loja/$slug': typeof LojaSlugRouteWithChildren
   '/api/public/pedidos': typeof ApiPublicPedidosRoute
   '/api/public/img/$': typeof ApiPublicImgSplatRoute
+  '/api/public/media/$': typeof ApiPublicMediaSplatRoute
   '/loja/$slug/produto/$id': typeof LojaSlugProdutoIdRoute
 }
 export interface FileRouteTypes {
@@ -106,6 +115,7 @@ export interface FileRouteTypes {
     | '/loja/$slug'
     | '/api/public/pedidos'
     | '/api/public/img/$'
+    | '/api/public/media/$'
     | '/loja/$slug/produto/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -116,6 +126,7 @@ export interface FileRouteTypes {
     | '/loja/$slug'
     | '/api/public/pedidos'
     | '/api/public/img/$'
+    | '/api/public/media/$'
     | '/loja/$slug/produto/$id'
   id:
     | '__root__'
@@ -127,6 +138,7 @@ export interface FileRouteTypes {
     | '/loja/$slug'
     | '/api/public/pedidos'
     | '/api/public/img/$'
+    | '/api/public/media/$'
     | '/loja/$slug/produto/$id'
   fileRoutesById: FileRoutesById
 }
@@ -138,6 +150,7 @@ export interface RootRouteChildren {
   LojaSlugRoute: typeof LojaSlugRouteWithChildren
   ApiPublicPedidosRoute: typeof ApiPublicPedidosRoute
   ApiPublicImgSplatRoute: typeof ApiPublicImgSplatRoute
+  ApiPublicMediaSplatRoute: typeof ApiPublicMediaSplatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -198,6 +211,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicImgSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/media/$': {
+      id: '/api/public/media/$'
+      path: '/api/public/media/$'
+      fullPath: '/api/public/media/$'
+      preLoaderRoute: typeof ApiPublicMediaSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/loja/$slug/produto/$id': {
       id: '/loja/$slug/produto/$id'
       path: '/produto/$id'
@@ -239,6 +259,7 @@ const rootRouteChildren: RootRouteChildren = {
   LojaSlugRoute: LojaSlugRouteWithChildren,
   ApiPublicPedidosRoute: ApiPublicPedidosRoute,
   ApiPublicImgSplatRoute: ApiPublicImgSplatRoute,
+  ApiPublicMediaSplatRoute: ApiPublicMediaSplatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
