@@ -1031,6 +1031,7 @@
     try {
       each(document, "#shopify-section-barra-topo-vision", function (timer) { timer.remove(); });
       corrigirLinksHome();
+      varrerMarcaGlobal();
       aplicarMarca();
       aplicarBanners();
       if (L.produto) aplicarPaginaProduto();
