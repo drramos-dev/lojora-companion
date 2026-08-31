@@ -1121,13 +1121,7 @@
     var seletoresNav =
       ".header__linklist, .mobile-menu__linklist, .mobile-menu__nav, .header__menu, nav.header__inline-navigation, .mobile-menu__panel-list";
     if (!principal || !principal.length) {
-      // Loja sem menu configurado: o menu herdado do template não pode aparecer.
-      each(document, seletoresNav, function (nav) {
-        nav.remove();
-      });
-      each(document, '[aria-controls="menu-drawer"], .header__icon--menu, mobile-menu-toggle', function (el) {
-        el.remove();
-      });
+      // Sem menu personalizado a loja mantém a navegação padrão do template.
       return;
     }
     each(document, ".header__linklist, .mobile-menu__linklist", function (ul) {
