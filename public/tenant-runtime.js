@@ -516,6 +516,8 @@
       if (L.produto) aplicarPaginaProduto();
       else aplicarProdutos();
       botaoWhatsapp();
+      Carrinho.iniciar();
+
     } catch (e) {
       console.error("tenant-runtime", e);
     }
