@@ -193,6 +193,7 @@
 
   function run() {
     try {
+      each(document, "#shopify-section-barra-topo-vision", function (timer) { timer.remove(); });
       aplicarMarca();
       aplicarBanners();
       if (L.produto) aplicarPaginaProduto();
