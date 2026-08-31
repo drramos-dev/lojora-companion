@@ -1267,14 +1267,76 @@
    * Toda imagem do template que não existir localmente vira um bloco neutro,
    * preservando o layout até o lojista subir a própria foto.
    */
+  var GENERICAS = [
+    "/banners/generico-1.jpg",
+    "/banners/generico-2.jpg",
+    "/banners/generico-3.jpg",
+    "/banners/generico-4.jpg",
+    "/banners/generico-5.jpg",
+    "/banners/generico-6.jpg",
+  ];
+  var contadorGenerico = 0;
+
+  function ehLogo(img) {
+    return !!(
+      img.closest(
+        ".header__logo, .header__logo-link, .footer__logo, .footer-logo, .mobile-menu__logo, .drawer__logo",
+      ) || img.classList.contains("header__logo-image")
+    );
+  }
+
+  function aplicarGenerica(img) {
+    img.removeAttribute("srcset");
+    img.removeAttribute("sizes");
+    var picture = img.closest("picture");
+    if (picture) each(picture, "source", function (s) { s.remove(); });
+    img.src = GENERICAS[contadorGenerico++ % GENERICAS.length];
+    img.alt = "";
+    img.style.objectFit = "cover";
+    img.style.visibility = "visible";
+  }
+
+  // Nenhuma foto do espelho original pode aparecer numa loja Lojora:
+  // toda mídia herdada do template vira uma foto genérica da plataforma.
+  function trocarMidiaTemplate() {
+    function herdada(img) {
+      var refs = (img.getAttribute("src") || "") + " " + (img.getAttribute("srcset") || "");
+      return /\/cdn\/shop\/|\/_https_\//i.test(refs);
+    }
+    function processar(img) {
+      if (img.getAttribute("data-lojora-generica") === "1") return;
+      if (!herdada(img) || ehLogo(img)) return;
+      img.setAttribute("data-lojora-generica", "1");
+      if (img.closest('[id$="__slideshow"], slide-show, .slideshow')) {
+        img.removeAttribute("srcset");
+        img.removeAttribute("sizes");
+        img.src = BANNER_PADRAO;
+        img.style.objectFit = "cover";
+        img.style.width = "100%";
+        return;
+      }
+      aplicarGenerica(img);
+    }
+    each(document, "img", processar);
+    new MutationObserver(function (muts) {
+      muts.forEach(function (m) {
+        Array.prototype.forEach.call(m.addedNodes, function (n) {
+          if (n.nodeType !== 1) return;
+          if (n.tagName === "IMG") processar(n);
+          else each(n, "img", processar);
+        });
+      });
+    }).observe(document.documentElement, { childList: true, subtree: true });
+  }
+
   function neutralizarImagensQuebradas() {
+
     function tratar(img) {
       if (img.getAttribute("data-lojora-placeholder") === "1") return;
       img.setAttribute("data-lojora-placeholder", "1");
       img.removeAttribute("srcset");
       img.alt = "";
-      // Sem a imagem original disponível localmente, o bloco inteiro sai da
-      // vitrine — o lojista publica os próprios banners pelo painel.
+      if (ehLogo(img)) return;
       // O banner do topo nunca some: recebe o banner genérico da Lojora.
       if (img.closest('[id$="__slideshow"], slide-show, .slideshow')) {
         img.removeAttribute("sizes");
@@ -1283,12 +1345,11 @@
         img.style.width = "100%";
         return;
       }
-      // Uma mídia ausente nunca pode apagar a seção padrão. Ocultamos somente
-      // a mídia quebrada, mantendo estrutura, títulos, categorias e espaçamento.
-      var picture = img.closest("picture");
-      if (picture) picture.style.visibility = "hidden";
-      else img.style.visibility = "hidden";
+      // Demais mídias do template recebem uma foto genérica da Lojora,
+      // preservando o layout até o lojista subir as próprias imagens.
+      aplicarGenerica(img);
     }
+
     function ligar(img) {
       if (img.complete && img.naturalWidth === 0 && img.currentSrc) tratar(img);
       img.addEventListener("error", function () {
@@ -1309,6 +1370,8 @@
 
   function run() {
     neutralizarImagensQuebradas();
+    trocarMidiaTemplate();
+
     try {
       each(document, "#shopify-section-barra-topo-vision", function (timer) { timer.remove(); });
       corrigirLinksHome();
