@@ -958,9 +958,9 @@
     var cats = L.categorias || [];
     var circulos = document.querySelector(SEC.categories);
     var lista = document.querySelector(SEC.collectionList);
-    if (!d || !cats.length) {
-      ocultar(circulos);
-      ocultar(lista);
+    // As categorias do template são fixas. Sem categorias personalizadas,
+    // preserva integralmente os itens originais e seus links internos.
+    if (!cats.length) {
       return;
     }
     var href = function (c) {
@@ -1009,12 +1009,15 @@
     var bloco = document.querySelector(seletor);
     if (!bloco) return false;
     var d = dadosSecao(kind);
-    if (!d || !produtos.length) {
-      ocultar(bloco);
+    // Mantém a seção padrão na página mesmo vazia; aplicarProdutos/estadoVazio
+    // cuidam apenas dos cards, sem desmontar o template.
+    if (!produtos.length) {
       return true;
     }
-    texto(bloco.querySelector(".section-header__title, .section__title, h2"), d.title);
-    texto(bloco.querySelector(".section-header__description, .section__subtitle"), d.subtitle);
+    if (d) {
+      texto(bloco.querySelector(".section-header__title, .section__title, h2"), d.title);
+      texto(bloco.querySelector(".section-header__description, .section__subtitle"), d.subtitle);
+    }
     each(bloco, ".product-list", function (lista) {
       preencherListaProdutos(lista, produtos);
     });
@@ -1029,10 +1032,7 @@
     var bloco = document.querySelector(SEC.editorial);
     if (!bloco) return;
     var d = dadosSecao("editorial");
-    if (!d) {
-      ocultar(bloco);
-      return;
-    }
+    if (!d) return;
     each(bloco, "img", function (img) {
       trocarImagem(img, d.image, d.title || L.nome);
     });
@@ -1050,10 +1050,8 @@
     if (!bloco) return;
     var d = dadosSecao("inspiration");
     var midias = (d && d.images) || [];
-    if (!d || !midias.length) {
-      ocultar(bloco);
-      return;
-    }
+    if (!d) return;
+    if (!midias.length) return;
     texto(bloco.querySelector(".sv-special-eyebrow"), d.title);
     texto(bloco.querySelector(".sv-special-main"), d.subtitle);
     ajustarItens(bloco, ".sv-item", midias.length).forEach(function (item, i) {
@@ -1284,11 +1282,11 @@
         img.style.width = "100%";
         return;
       }
-      var bloco =
-        img.closest("[data-lojora-secao], .banner-collage__item, .slideshow__slide, .banner, .image-with-text, .multicolumn-card, .card") ||
-        img.closest("[id^='shopify-section']");
-      if (bloco && !/header|announcement|footer/i.test(bloco.id || "")) bloco.remove();
-      else img.style.display = "none";
+      // Uma mídia ausente nunca pode apagar a seção padrão. Ocultamos somente
+      // a mídia quebrada, mantendo estrutura, títulos, categorias e espaçamento.
+      var picture = img.closest("picture");
+      if (picture) picture.style.visibility = "hidden";
+      else img.style.visibility = "hidden";
     }
     function ligar(img) {
       if (img.complete && img.naturalWidth === 0 && img.currentSrc) tratar(img);
