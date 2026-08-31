@@ -18,6 +18,22 @@
   }
 
   function aplicarMarca() {
+    var layout = document.createElement("style");
+    layout.textContent =
+      "#shopify-section-announcement-bar .announcement-bar__message," +
+      "#shopify-section-announcement-bar .announcement-bar__message p{" +
+      "display:block!important;width:100%!important;max-width:100%!important;" +
+      "white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;" +
+      "line-height:1.2!important;margin:0!important}" +
+      "#shopify-section-announcement-bar .announcement-bar__item{" +
+      "min-width:0!important;overflow:hidden!important;padding-inline:16px!important}" +
+      "#shopify-section-header .header__logo-image{" +
+      "display:block!important;width:125px!important;height:69.859375px!important;" +
+      "max-width:125px!important;object-fit:contain!important}" +
+      "@media screen and (min-width:741px){#shopify-section-header .header__logo-image{" +
+      "width:180px!important;max-width:180px!important;height:79.2px!important}}";
+    document.head.appendChild(layout);
+
     if (L.cor) {
       var s = document.createElement("style");
       s.textContent =
@@ -35,7 +51,8 @@
 
     if (L.anuncio) {
       each(document, ".announcement-bar__item", function (el) {
-        el.textContent = L.anuncio;
+        var mensagem = el.querySelector(".announcement-bar__message p");
+        if (mensagem) mensagem.textContent = L.anuncio;
       });
     }
 
