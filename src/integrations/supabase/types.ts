@@ -1238,6 +1238,32 @@ export type Database = {
           },
         ]
       }
+      tenant_slug_aliases: {
+        Row: {
+          created_at: string
+          slug: string
+          tenant_id: string
+        }
+        Insert: {
+          created_at?: string
+          slug: string
+          tenant_id: string
+        }
+        Update: {
+          created_at?: string
+          slug?: string
+          tenant_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tenant_slug_aliases_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       tenant_subscriptions: {
         Row: {
           created_at: string

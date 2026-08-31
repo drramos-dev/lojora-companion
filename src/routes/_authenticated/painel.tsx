@@ -1,21 +1,29 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import { Edit2, ExternalLink, Loader2, Plus, Trash2 } from "lucide-react";
 
 import {
-  apagarBanner,
-  apagarProduto,
-  atualizarStatusPedido,
-  listarPedidos,
-  minhaLoja,
-  salvarBanner,
-  salvarLoja,
-  salvarProduto,
-} from "@/lib/loja.functions";
-import type { PedidoItem } from "@/lib/loja.functions";
+  apagarCategoria,
+  apagarColecao,
+  apagarCupom,
+  apagarProdutoTenant,
+  assinarUploadMedia,
+  atualizarStatusPedidoTenant,
+  carregarPainel,
+  criarLoja,
+  meusTenants,
+  registrarMedia,
+  salvarCategoria,
+  salvarColecao,
+  salvarConfiguracoes,
+  salvarCupom,
+  salvarIdentidade,
+  salvarProdutoTenant,
+  salvarSecao,
+} from "@/lib/painel.functions";
 
 import { supabase } from "@/integrations/supabase/client";
 import { AdminShell, TabButton, ui } from "@/components/admin-shell";
@@ -24,9 +32,9 @@ export const Route = createFileRoute("/_authenticated/painel")({
   head: () => ({
     meta: [
       { title: "Painel da loja — Lojora" },
-      { name: "description", content: "Edite a identidade, os produtos e os banners da sua loja." },
+      { name: "description", content: "Administre identidade, vitrine, catálogo e pedidos da sua loja." },
       { property: "og:title", content: "Painel da loja — Lojora" },
-      { property: "og:description", content: "Edite a identidade e o catálogo da sua loja." },
+      { property: "og:description", content: "Administre identidade, vitrine, catálogo e pedidos da sua loja." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -34,110 +42,112 @@ export const Route = createFileRoute("/_authenticated/painel")({
   component: Painel,
 });
 
-type Form = {
-  slug: string;
-  nome: string;
-  logo_url: string | null;
-  cor_principal: string;
-  whatsapp: string | null;
-  instagram: string | null;
-  facebook: string | null;
-  anuncio_topo: string | null;
-  aviso_carrinho: string | null;
-  hero_titulo: string | null;
-  hero_subtitulo: string | null;
-  rodape_texto: string | null;
-  publicada: boolean;
-};
+type Aba =
+  | "produtos"
+  | "vitrine"
+  | "categorias"
+  | "colecoes"
+  | "pedidos"
+  | "identidade"
+  | "tema"
+  | "contato"
+  | "clientes"
+  | "cupons";
 
-const vazio: Form = {
-  slug: "",
-  nome: "",
-  logo_url: null,
-  cor_principal: "#111111",
-  whatsapp: null,
-  instagram: null,
-  facebook: null,
-  anuncio_topo: null,
-  aviso_carrinho: null,
-  hero_titulo: null,
-  hero_subtitulo: null,
-  rodape_texto: null,
-  publicada: true,
-};
+type Json = Record<string, unknown>;
 
-function preview(url: string | null) {
+function midia(url: string | null | undefined) {
   if (!url) return null;
-  if (/^https?:\/\//i.test(url)) return url;
-  return `/api/public/img/${url.split("/").map(encodeURIComponent).join("/")}`;
+  if (/^https?:\/\//i.test(url) || url.startsWith("/")) return url;
+  return `/api/public/media/${url}`;
 }
 
-type Aba = "loja" | "produtos" | "pedidos" | "banners";
+function brl(cents: number) {
+  return "R$ " + (cents / 100).toFixed(2).replace(".", ",");
+}
+function reais(cents: number | null | undefined) {
+  return cents == null ? "" : (cents / 100).toFixed(2);
+}
+function slugify(v: string) {
+  return v
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+function obj(v: unknown): Json {
+  return v && typeof v === "object" && !Array.isArray(v) ? (v as Json) : {};
+}
+function txt(v: unknown) {
+  return typeof v === "string" ? v : "";
+}
+
+const ROTULO_SECAO: Record<string, string> = {
+  announcement: "Aviso do topo",
+  hero: "Destaque principal",
+  categories: "Categorias",
+  new: "Lançamentos",
+  featured: "Destaques",
+  editorial: "Editorial",
+  bestsellers: "Mais vendidos",
+  inspiration: "Inspire-se",
+  benefits: "Benefícios",
+  newsletter: "Newsletter",
+};
 
 function Painel() {
   const qc = useQueryClient();
-  const fetchLoja = useServerFn(minhaLoja);
-  const saveLoja = useServerFn(salvarLoja);
-  const saveProduto = useServerFn(salvarProduto);
-  const delProduto = useServerFn(apagarProduto);
-  const saveBanner = useServerFn(salvarBanner);
-  const delBanner = useServerFn(apagarBanner);
+  const listarTenants = useServerFn(meusTenants);
+  const buscarPainel = useServerFn(carregarPainel);
+  const novaLoja = useServerFn(criarLoja);
+  const assinar = useServerFn(assinarUploadMedia);
+  const registrar = useServerFn(registrarMedia);
 
-  const { data, isLoading } = useQuery({ queryKey: ["minha-loja"], queryFn: () => fetchLoja() });
-  const fetchPedidos = useServerFn(listarPedidos);
-  const setStatusPedido = useServerFn(atualizarStatusPedido);
-  const { data: pedidos } = useQuery({ queryKey: ["meus-pedidos"], queryFn: () => fetchPedidos() });
+  const { data: lojas, isLoading: carregandoLojas } = useQuery({
+    queryKey: ["meus-tenants"],
+    queryFn: () => listarTenants(),
+  });
+
+  const [tenantId, setTenantId] = useState<string | null>(null);
+  useEffect(() => {
+    if (!tenantId && lojas?.length) setTenantId(lojas[0]!.id);
+  }, [lojas, tenantId]);
+
+  const { data, isLoading } = useQuery({
+    queryKey: ["painel", tenantId],
+    queryFn: () => buscarPainel({ data: { tenantId: tenantId! } }),
+    enabled: !!tenantId,
+  });
 
   const [aba, setAba] = useState<Aba>("produtos");
-  const [form, setForm] = useState<Form>(vazio);
-  const [salvando, setSalvando] = useState(false);
-  const [novoProduto, setNovoProduto] = useState(false);
-
-  useEffect(() => {
-    if (data?.loja) setForm({ ...vazio, ...(data.loja as unknown as Form) });
-  }, [data]);
-
-  function set<K extends keyof Form>(k: K, v: Form[K]) {
-    setForm((f) => ({ ...f, [k]: v }));
-  }
+  const recarregar = () => qc.invalidateQueries({ queryKey: ["painel", tenantId] });
 
   async function upload(file: File) {
-    const { data: userData } = await supabase.auth.getUser();
-    const uid = userData.user?.id;
-    if (!uid) throw new Error("Sessão expirada");
-    const path = `${uid}/${crypto.randomUUID()}-${file.name.replace(/[^\w.-]/g, "")}`;
-    const { error } = await supabase.storage.from("loja-assets").upload(path, file);
+    if (!tenantId) throw new Error("Selecione uma loja");
+    const { path, token, publicPath } = await assinar({ data: { tenantId, filename: file.name } });
+    const { error } = await supabase.storage.from("tenant-media").uploadToSignedUrl(path, token, file);
     if (error) throw new Error(error.message);
-    return path;
+    await registrar({ data: { tenantId, path, size_bytes: file.size } });
+    return publicPath;
   }
-
-  async function submitLoja(e: React.FormEvent) {
-    e.preventDefault();
-    setSalvando(true);
-    try {
-      await saveLoja({ data: form });
-      toast.success("Loja salva!");
-      qc.invalidateQueries({ queryKey: ["minha-loja"] });
-    } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Erro ao salvar");
-    } finally {
-      setSalvando(false);
-    }
-  }
-
-  const produtos = data?.produtos ?? [];
-  const banners = data?.banners ?? [];
 
   const abas: { id: Aba; nome: string }[] = [
-    { id: "produtos", nome: "Inventário" },
+    { id: "produtos", nome: "Produtos" },
+    { id: "vitrine", nome: "Vitrine" },
+    { id: "categorias", nome: "Categorias" },
+    { id: "colecoes", nome: "Coleções" },
     { id: "pedidos", nome: "Pedidos" },
-    { id: "loja", nome: "Identidade" },
-    { id: "banners", nome: "Banners" },
+    { id: "identidade", nome: "Identidade" },
+    { id: "tema", nome: "Tema" },
+    { id: "contato", nome: "Contato & Rodapé" },
+    { id: "clientes", nome: "Clientes" },
+    { id: "cupons", nome: "Cupons" },
   ];
 
   return (
     <AdminShell
-      titulo={data?.loja ? `Painel ${data.loja.nome}` : "Painel"}
+      titulo={data?.tenant ? `Painel ${data.tenant.name}` : "Painel"}
       onSair={async () => {
         await qc.cancelQueries();
         qc.clear();
@@ -150,385 +160,350 @@ function Painel() {
         </TabButton>
       ))}
     >
-      {isLoading ? (
+      {carregandoLojas ? (
         <div className="flex justify-center py-24">
           <Loader2 className="size-6 animate-spin text-white/20" />
         </div>
+      ) : !lojas?.length ? (
+        <NovaLojaForm
+          onCriar={async (nome, slug) => {
+            const { id } = await novaLoja({ data: { nome, slug } });
+            setTenantId(id);
+            qc.invalidateQueries({ queryKey: ["meus-tenants"] });
+          }}
+        />
       ) : (
-        <>
-          {aba === "produtos" && (
-            <section className="space-y-8">
-              <div className="flex flex-wrap items-end justify-between gap-4">
-                <div>
-                  <h1 className={ui.title}>Inventário</h1>
-                  <p className={`mt-3 ${ui.micro}`}>{produtos.length} itens cadastrados</p>
-                </div>
-                <div className="flex gap-3">
-                  {data?.loja && (
-                    <a className={ui.secondary} href={`/loja/${data.loja.slug}`} target="_blank" rel="noreferrer">
-                      Ver loja <ExternalLink className="size-3.5" />
-                    </a>
-                  )}
-                  <button type="button" className={ui.primary} onClick={() => setNovoProduto((v) => !v)} disabled={!data?.loja}>
-                    <Plus className="size-3.5" /> Novo Produto
-                  </button>
-                </div>
-              </div>
+        <div className="space-y-8">
+          <div className="flex flex-wrap items-center gap-4">
+            {lojas.length > 1 && (
+              <label className="flex items-center gap-3">
+                <span className={ui.label}>Loja</span>
+                <select className={ui.input} value={tenantId ?? ""} onChange={(e) => setTenantId(e.target.value)}>
+                  {lojas.map((l) => (
+                    <option key={l.id} value={l.id}>
+                      {l.nome}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
+            {data?.tenant && (
+              <a className={ui.secondary} href={`/loja/${data.tenant.slug}`} target="_blank" rel="noreferrer">
+                Ver loja <ExternalLink className="size-3.5" />
+              </a>
+            )}
+          </div>
 
-              {!data?.loja && <p className="text-sm text-white/40">Salve a identidade da sua loja primeiro.</p>}
-
-              {novoProduto && data?.loja && (
-                <ProdutoForm
-                  key={`novo-${produtos.length}`}
-                  posicao={produtos.length}
+          {isLoading || !data ? (
+            <div className="flex justify-center py-24">
+              <Loader2 className="size-6 animate-spin text-white/20" />
+            </div>
+          ) : (
+            <>
+              {aba === "produtos" && (
+                <AbaProdutos dados={data} tenantId={tenantId!} upload={upload} recarregar={recarregar} />
+              )}
+              {aba === "vitrine" && (
+                <AbaVitrine dados={data} tenantId={tenantId!} upload={upload} recarregar={recarregar} />
+              )}
+              {aba === "categorias" && (
+                <AbaTaxonomia
+                  tipo="categoria"
+                  itens={data.categories}
+                  tenantId={tenantId!}
                   upload={upload}
-                  onCancelar={() => setNovoProduto(false)}
-                  onSalvar={async (valores) => {
-                    await saveProduto({ data: valores });
-                    toast.success("Produto adicionado!");
-                    setNovoProduto(false);
-                    qc.invalidateQueries({ queryKey: ["minha-loja"] });
-                  }}
+                  recarregar={recarregar}
                 />
               )}
-
-              {!produtos.length && data?.loja && !novoProduto && (
-                <p className="py-16 text-center text-sm text-white/40">Nenhum produto cadastrado.</p>
+              {aba === "colecoes" && (
+                <AbaTaxonomia
+                  tipo="colecao"
+                  itens={data.collections}
+                  tenantId={tenantId!}
+                  upload={upload}
+                  recarregar={recarregar}
+                />
               )}
-
-              <div className="space-y-3">
-                {produtos.map((p) => (
-                  <ProdutoLinha
-                    key={p.id}
-                    produto={p as unknown as Produto}
-                    upload={upload}
-                    onSalvar={async (valores) => {
-                      await saveProduto({ data: { ...valores, id: p.id } });
-                      toast.success("Produto atualizado!");
-                      qc.invalidateQueries({ queryKey: ["minha-loja"] });
-                    }}
-                    onRemover={async () => {
-                      await delProduto({ data: { id: p.id } });
-                      qc.invalidateQueries({ queryKey: ["minha-loja"] });
-                    }}
-                  />
-                ))}
-              </div>
-            </section>
-          )}
-
-          {aba === "pedidos" && (
-            <section className="space-y-8">
-              <div>
-                <h1 className={ui.title}>Pedidos</h1>
-                <p className={`mt-3 ${ui.micro}`}>{pedidos?.length ?? 0} pedidos recebidos</p>
-              </div>
-              {!pedidos?.length ? (
-                <p className="py-16 text-center text-sm text-white/40">Nenhum pedido ainda.</p>
-              ) : (
-                <div className="space-y-3">
-                  {pedidos.map((p) => (
-                    <details key={p.id} className="border border-white/10 bg-white/5">
-                      <summary className="flex cursor-pointer flex-wrap items-center gap-4 px-6 py-5">
-                        <span className="font-serif tracking-[0.15em]">{p.numero}</span>
-                        <span className="text-sm font-light text-white/60">{p.cliente_nome || "—"}</span>
-                        <span className="ml-auto text-sm font-light">{brl(p.total_centavos)}</span>
-                        <span className={ui.micro}>{p.status}</span>
-                      </summary>
-                      <div className="space-y-4 border-t border-white/10 px-6 py-5">
-                        <p className={ui.micro}>{new Date(p.created_at).toLocaleString("pt-BR")}</p>
-                        <p className="text-sm font-light text-white/70">
-                          {p.cliente_telefone || "sem telefone"} · {rotuloPagamento(p.forma_pagamento)}
-                        </p>
-                        <div className="space-y-1 text-sm font-light text-white/60">
-                          {((p.itens ?? []) as unknown as PedidoItem[]).map((i) => (
-                            <p key={i.produto_id}>
-                              {i.quantidade}x {i.titulo}
-                            </p>
-                          ))}
-                        </div>
-                        <div className="space-y-2">
-                          <span className={ui.label}>Status</span>
-                          <select
-                            value={p.status}
-                            className={ui.input}
-                            onChange={async (e) => {
-                              try {
-                                await setStatusPedido({ data: { id: p.id, status: e.target.value as never } });
-                                qc.invalidateQueries({ queryKey: ["meus-pedidos"] });
-                                toast.success("Status atualizado");
-                              } catch {
-                                toast.error("Não foi possível atualizar");
-                              }
-                            }}
-                          >
-                            <option value="pendente">Pendente</option>
-                            <option value="pago">Pago</option>
-                            <option value="enviado">Enviado</option>
-                            <option value="concluido">Concluído</option>
-                            <option value="cancelado">Cancelado</option>
-                          </select>
-                        </div>
-                      </div>
-                    </details>
-                  ))}
-                </div>
+              {aba === "pedidos" && <AbaPedidos dados={data} tenantId={tenantId!} recarregar={recarregar} />}
+              {aba === "identidade" && (
+                <AbaIdentidade dados={data} tenantId={tenantId!} upload={upload} recarregar={recarregar} />
               )}
-            </section>
+              {aba === "tema" && <AbaTema dados={data} tenantId={tenantId!} recarregar={recarregar} />}
+              {aba === "contato" && <AbaContato dados={data} tenantId={tenantId!} recarregar={recarregar} />}
+              {aba === "clientes" && <AbaClientes dados={data} />}
+              {aba === "cupons" && <AbaCupons dados={data} tenantId={tenantId!} recarregar={recarregar} />}
+            </>
           )}
-
-          {aba === "loja" && (
-            <section className="space-y-8">
-              <div>
-                <h1 className={ui.title}>Identidade</h1>
-                <p className={`mt-3 ${ui.micro}`}>Marca, contato e vitrine</p>
-              </div>
-              <form onSubmit={submitLoja} className={`${ui.panel} grid gap-6 md:grid-cols-2`}>
-                <div className="space-y-2">
-                  <label className={ui.label}>Nome da loja</label>
-                  <input className={ui.input} value={form.nome} onChange={(e) => set("nome", e.target.value)} required />
-                </div>
-                <div className="space-y-2">
-                  <label className={ui.label}>Endereço (/loja/...)</label>
-                  <input
-                    className={ui.input}
-                    value={form.slug}
-                    onChange={(e) => set("slug", e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, "-"))}
-                    required
-                  />
-                </div>
-                <div className="space-y-2">
-                  <label className={ui.label}>WhatsApp (ex: 5511999999999)</label>
-                  <input className={ui.input} value={form.whatsapp ?? ""} onChange={(e) => set("whatsapp", e.target.value)} />
-                </div>
-                <div className="space-y-2">
-                  <label className={ui.label}>Cor principal</label>
-                  <input
-                    type="color"
-                    className={`${ui.input} h-12 p-1`}
-                    value={form.cor_principal}
-                    onChange={(e) => set("cor_principal", e.target.value)}
-                  />
-                </div>
-                <div className="space-y-2 md:col-span-2">
-                  <label className={ui.label}>Logo</label>
-                  <div className="flex items-center gap-4">
-                    {preview(form.logo_url) && <img src={preview(form.logo_url)!} alt="Logo" className="h-10 w-auto" />}
-                    <label className={`${ui.secondary} cursor-pointer`}>
-                      Enviar imagem
-                      <input
-                        type="file"
-                        accept="image/*"
-                        className="hidden"
-                        onChange={async (e) => {
-                          const f = e.target.files?.[0];
-                          if (!f) return;
-                          try {
-                            set("logo_url", await upload(f));
-                            toast.success("Logo enviada — salve para aplicar.");
-                          } catch (err) {
-                            toast.error(err instanceof Error ? err.message : "Falha no envio");
-                          }
-                        }}
-                      />
-                    </label>
-                  </div>
-                </div>
-                <div className="space-y-2 md:col-span-2">
-                  <label className={ui.label}>Aviso no topo</label>
-                  <input
-                    className={ui.input}
-                    value={form.anuncio_topo ?? ""}
-                    onChange={(e) => set("anuncio_topo", e.target.value)}
-                    placeholder="FRETE GRÁTIS ACIMA DE R$ 199"
-                  />
-                </div>
-                <div className="space-y-2 md:col-span-2">
-                  <label className={ui.label}>Aviso no carrinho (opcional)</label>
-                  <input
-                    className={ui.input}
-                    value={form.aviso_carrinho ?? ""}
-                    onChange={(e) => set("aviso_carrinho", e.target.value)}
-                    placeholder="Deixe vazio para não exibir nenhuma faixa no carrinho"
-                  />
-                </div>
-                <div className="space-y-2">
-                  <label className={ui.label}>Título do destaque</label>
-                  <input className={ui.input} value={form.hero_titulo ?? ""} onChange={(e) => set("hero_titulo", e.target.value)} />
-                </div>
-                <div className="space-y-2">
-                  <label className={ui.label}>Subtítulo do destaque</label>
-                  <input className={ui.input} value={form.hero_subtitulo ?? ""} onChange={(e) => set("hero_subtitulo", e.target.value)} />
-                </div>
-                <div className="space-y-2">
-                  <label className={ui.label}>Instagram (link)</label>
-                  <input className={ui.input} value={form.instagram ?? ""} onChange={(e) => set("instagram", e.target.value)} />
-                </div>
-                <div className="space-y-2">
-                  <label className={ui.label}>Facebook (link)</label>
-                  <input className={ui.input} value={form.facebook ?? ""} onChange={(e) => set("facebook", e.target.value)} />
-                </div>
-                <div className="space-y-2 md:col-span-2">
-                  <label className={ui.label}>Texto do rodapé</label>
-                  <textarea
-                    className={`${ui.input} min-h-24`}
-                    value={form.rodape_texto ?? ""}
-                    onChange={(e) => set("rodape_texto", e.target.value)}
-                  />
-                </div>
-                <label className="flex items-center gap-3 md:col-span-2">
-                  <input type="checkbox" checked={form.publicada} onChange={(e) => set("publicada", e.target.checked)} className="size-4 accent-white" />
-                  <span className={ui.label}>Publicada</span>
-                </label>
-                <div className="md:col-span-2">
-                  <button type="submit" className={ui.primary} disabled={salvando}>
-                    {salvando ? "Salvando..." : "Salvar"}
-                  </button>
-                </div>
-              </form>
-            </section>
-          )}
-
-          {aba === "banners" && (
-            <section className="space-y-8">
-              <div>
-                <h1 className={ui.title}>Banners</h1>
-                <p className={`mt-3 ${ui.micro}`}>{banners.length} banners</p>
-              </div>
-              <div className="space-y-3">
-                {banners.map((b) => (
-                  <div key={b.id} className={ui.row}>
-                    <img src={preview(b.imagem_url)!} alt="Banner" className="h-14 w-24 object-cover" />
-                    <span className="flex-1 truncate text-sm font-light text-white/60">{b.link ?? "sem link"}</span>
-                    <button
-                      type="button"
-                      aria-label="Excluir banner"
-                      className="text-white/40 transition-colors hover:text-red-400"
-                      onClick={async () => {
-                        await delBanner({ data: { id: b.id } });
-                        qc.invalidateQueries({ queryKey: ["minha-loja"] });
-                      }}
-                    >
-                      <Trash2 className="size-4" />
-                    </button>
-                  </div>
-                ))}
-              </div>
-              {data?.loja && (
-                <form
-                  className={`${ui.panel} grid gap-6 md:grid-cols-2`}
-                  onSubmit={async (e) => {
-                    e.preventDefault();
-                    const formEl = e.currentTarget as HTMLFormElement;
-                    const fd = new FormData(formEl);
-                    const file = fd.get("imagem") as File | null;
-                    if (!file || file.size === 0) {
-                      toast.error("Escolha uma imagem");
-                      return;
-                    }
-                    try {
-                      await saveBanner({
-                        data: {
-                          imagem_url: await upload(file),
-                          link: String(fd.get("link") ?? "") || null,
-                          posicao: banners.length,
-                        },
-                      });
-                      formEl.reset();
-                      qc.invalidateQueries({ queryKey: ["minha-loja"] });
-                    } catch (err) {
-                      toast.error(err instanceof Error ? err.message : "Erro ao salvar banner");
-                    }
-                  }}
-                >
-                  <div className="space-y-2">
-                    <label className={ui.label}>Imagem</label>
-                    <input name="imagem" type="file" accept="image/*" className={`${ui.input} file:mr-4 file:border-0 file:bg-transparent file:text-[10px] file:uppercase file:tracking-[0.2em] file:text-white/70`} />
-                  </div>
-                  <div className="space-y-2">
-                    <label className={ui.label}>Link (opcional)</label>
-                    <input name="link" className={ui.input} />
-                  </div>
-                  <div className="md:col-span-2">
-                    <button type="submit" className={ui.primary}>
-                      Adicionar banner
-                    </button>
-                  </div>
-                </form>
-              )}
-            </section>
-          )}
-        </>
+        </div>
       )}
     </AdminShell>
   );
 }
 
-type Produto = {
-  id: string;
-  titulo: string;
-  descricao: string | null;
-  preco_centavos: number;
-  preco_antigo_centavos: number | null;
-  imagem_url: string | null;
-  posicao: number;
-  ativo: boolean;
-  estoque: number;
-  controlar_estoque: boolean;
-};
+type Dados = Awaited<ReturnType<typeof carregarPainel>>;
+type Upload = (file: File) => Promise<string>;
+
+/* ------------------------------ Nova loja ------------------------------- */
+
+function NovaLojaForm({ onCriar }: { onCriar: (nome: string, slug: string) => Promise<void> }) {
+  const [nome, setNome] = useState("");
+  const [slug, setSlug] = useState("");
+  const [salvando, setSalvando] = useState(false);
+  return (
+    <form
+      className={`${ui.panel} grid max-w-2xl gap-6`}
+      onSubmit={async (e) => {
+        e.preventDefault();
+        setSalvando(true);
+        try {
+          await onCriar(nome, slug || slugify(nome));
+          toast.success("Loja criada!");
+        } catch (err) {
+          toast.error(err instanceof Error ? err.message : "Erro ao criar loja");
+        } finally {
+          setSalvando(false);
+        }
+      }}
+    >
+      <h1 className={ui.title}>Criar sua loja</h1>
+      <div className="space-y-2">
+        <label className={ui.label}>Nome</label>
+        <input
+          className={ui.input}
+          value={nome}
+          onChange={(e) => {
+            setNome(e.target.value);
+            setSlug(slugify(e.target.value));
+          }}
+          required
+        />
+      </div>
+      <div className="space-y-2">
+        <label className={ui.label}>Endereço (/loja/...)</label>
+        <input className={ui.input} value={slug} onChange={(e) => setSlug(slugify(e.target.value))} required />
+      </div>
+      <button className={ui.primary} disabled={salvando}>
+        {salvando ? "Criando..." : "Criar loja"}
+      </button>
+    </form>
+  );
+}
+
+/* ------------------------------- Upload --------------------------------- */
+
+function CampoImagem({
+  valor,
+  upload,
+  onChange,
+  rotulo = "Imagem",
+}: {
+  valor: string | null;
+  upload: Upload;
+  onChange: (v: string | null) => void;
+  rotulo?: string;
+}) {
+  const [enviando, setEnviando] = useState(false);
+  return (
+    <div className="space-y-2">
+      <label className={ui.label}>{rotulo}</label>
+      <div className="flex items-center gap-4">
+        {midia(valor) && <img src={midia(valor)!} alt="" className="h-14 w-14 object-cover" />}
+        <label className={`${ui.secondary} cursor-pointer`}>
+          {enviando ? "Enviando..." : "Enviar imagem"}
+          <input
+            type="file"
+            accept="image/*"
+            className="hidden"
+            onChange={async (e) => {
+              const f = e.target.files?.[0];
+              if (!f) return;
+              setEnviando(true);
+              try {
+                onChange(await upload(f));
+                toast.success("Imagem enviada — salve para aplicar.");
+              } catch (err) {
+                toast.error(err instanceof Error ? err.message : "Falha no envio");
+              } finally {
+                setEnviando(false);
+              }
+            }}
+          />
+        </label>
+        {valor && (
+          <button type="button" className={ui.secondary} onClick={() => onChange(null)}>
+            Remover
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/* ------------------------------ Produtos -------------------------------- */
+
+function AbaProdutos({
+  dados,
+  tenantId,
+  upload,
+  recarregar,
+}: {
+  dados: Dados;
+  tenantId: string;
+  upload: Upload;
+  recarregar: () => void;
+}) {
+  const salvar = useServerFn(salvarProdutoTenant);
+  const apagar = useServerFn(apagarProdutoTenant);
+  const [novo, setNovo] = useState(false);
+  const [editando, setEditando] = useState<string | null>(null);
+
+  const estoquePorProduto = useMemo(() => {
+    const m = new Map<string, { quantity: number; track: boolean }>();
+    dados.inventory.forEach((i) => m.set(i.product_id, { quantity: i.quantity, track: i.track }));
+    return m;
+  }, [dados.inventory]);
+
+  return (
+    <section className="space-y-8">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h1 className={ui.title}>Produtos</h1>
+          <p className={`mt-3 ${ui.micro}`}>{dados.products.length} itens cadastrados</p>
+        </div>
+        <button type="button" className={ui.primary} onClick={() => setNovo((v) => !v)}>
+          <Plus className="size-3.5" /> Novo produto
+        </button>
+      </div>
+
+      {novo && (
+        <ProdutoForm
+          dados={dados}
+          tenantId={tenantId}
+          upload={upload}
+          posicao={dados.products.length + 1}
+          onCancelar={() => setNovo(false)}
+          onSalvar={async (v) => {
+            await salvar({ data: { ...v, tenantId } });
+            toast.success("Produto adicionado!");
+            setNovo(false);
+            recarregar();
+          }}
+        />
+      )}
+
+      {!dados.products.length && !novo && (
+        <p className="py-16 text-center text-sm text-white/40">Nenhum produto cadastrado.</p>
+      )}
+
+      <div className="space-y-3">
+        {dados.products.map((p) => {
+          const inv = estoquePorProduto.get(p.id);
+          if (editando === p.id) {
+            return (
+              <ProdutoForm
+                key={p.id}
+                dados={dados}
+                tenantId={tenantId}
+                upload={upload}
+                produto={p}
+                estoque={inv?.quantity ?? 0}
+                controlar={inv?.track ?? false}
+                posicao={p.position}
+                onCancelar={() => setEditando(null)}
+                onSalvar={async (v) => {
+                  await salvar({ data: { ...v, id: p.id, tenantId } });
+                  toast.success("Produto atualizado!");
+                  setEditando(null);
+                  recarregar();
+                }}
+              />
+            );
+          }
+          return (
+            <div key={p.id} className={ui.row}>
+              {midia(p.image_url) && <img src={midia(p.image_url)!} alt={p.title} className="h-14 w-14 object-cover" />}
+              <div className="min-w-0 flex-1">
+                <p className="truncate font-serif tracking-[0.15em] text-white">
+                  {p.title} {!p.is_active && <span className={ui.micro}>(oculto)</span>}
+                </p>
+                <p className={`mt-2 ${ui.micro}`}>
+                  {brl(p.price_cents)}
+                  {inv?.track ? (inv.quantity > 0 ? ` · ${inv.quantity} em estoque` : " · esgotado") : " · estoque livre"}
+                </p>
+              </div>
+              <button type="button" aria-label="Editar" className="text-white/40 hover:text-white" onClick={() => setEditando(p.id)}>
+                <Edit2 className="size-4" />
+              </button>
+              <button
+                type="button"
+                aria-label="Excluir"
+                className="text-white/40 hover:text-red-400"
+                onClick={async () => {
+                  await apagar({ data: { tenantId, id: p.id } });
+                  recarregar();
+                }}
+              >
+                <Trash2 className="size-4" />
+              </button>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
 
 type ProdutoValores = {
-  titulo: string;
-  descricao: string | null;
-  preco_centavos: number;
-  preco_antigo_centavos: number | null;
-  imagem_url: string | null;
-  posicao: number;
-  ativo: boolean;
+  slug: string;
+  title: string;
+  description: string | null;
+  sku: string | null;
+  price_cents: number;
+  compare_at_cents: number | null;
+  category_id: string | null;
+  collection_id: string | null;
+  image_url: string | null;
+  is_active: boolean;
+  is_featured: boolean;
+  position: number;
   estoque: number;
   controlar_estoque: boolean;
 };
 
-const PAGAMENTOS: Record<string, string> = {
-  pix: "Pix",
-  cartao: "Cartão de crédito",
-  boleto: "Boleto",
-  whatsapp: "Combinar no WhatsApp",
-};
-
-function rotuloPagamento(v: string) {
-  return PAGAMENTOS[v] ?? v;
-}
-
-function brl(cents: number) {
-  return "R$ " + (cents / 100).toFixed(2).replace(".", ",");
-}
-
-function reais(cents: number | null | undefined) {
-  return cents == null ? "" : (cents / 100).toFixed(2);
-}
-
 function ProdutoForm({
-  produto,
-  posicao,
+  dados,
   upload,
+  produto,
+  estoque: estoqueInicial = 0,
+  controlar: controlarInicial = false,
+  posicao,
   onSalvar,
   onCancelar,
 }: {
-  produto?: Produto;
+  dados: Dados;
+  tenantId: string;
+  upload: Upload;
+  produto?: Dados["products"][number];
+  estoque?: number;
+  controlar?: boolean;
   posicao: number;
-  upload: (file: File) => Promise<string>;
-  onSalvar: (valores: ProdutoValores) => Promise<void>;
-  onCancelar?: () => void;
+  onSalvar: (v: ProdutoValores) => Promise<void>;
+  onCancelar: () => void;
 }) {
-  const [titulo, setTitulo] = useState(produto?.titulo ?? "");
-  const [descricao, setDescricao] = useState(produto?.descricao ?? "");
-  const [preco, setPreco] = useState(reais(produto?.preco_centavos));
-  const [precoAntigo, setPrecoAntigo] = useState(reais(produto?.preco_antigo_centavos));
-  const [imagem, setImagem] = useState<string | null>(produto?.imagem_url ?? null);
-  const [estoque, setEstoque] = useState(String(produto?.estoque ?? 0));
-  const [controlar, setControlar] = useState(produto?.controlar_estoque ?? false);
-  const [ativo, setAtivo] = useState(produto?.ativo ?? true);
+  const [title, setTitle] = useState(produto?.title ?? "");
+  const [slug, setSlug] = useState(produto?.slug ?? "");
+  const [description, setDescription] = useState(produto?.description ?? "");
+  const [sku, setSku] = useState(produto?.sku ?? "");
+  const [preco, setPreco] = useState(reais(produto?.price_cents));
+  const [precoAntigo, setPrecoAntigo] = useState(reais(produto?.compare_at_cents));
+  const [categoria, setCategoria] = useState(produto?.category_id ?? "");
+  const [colecao, setColecao] = useState(produto?.collection_id ?? "");
+  const [imagem, setImagem] = useState<string | null>(produto?.image_url ?? null);
+  const [ativo, setAtivo] = useState(produto?.is_active ?? true);
+  const [destaque, setDestaque] = useState(produto?.is_featured ?? false);
+  const [posicaoCampo, setPosicaoCampo] = useState(String(produto?.position ?? posicao));
+  const [estoque, setEstoque] = useState(String(estoqueInicial));
+  const [controlar, setControlar] = useState(controlarInicial);
   const [salvando, setSalvando] = useState(false);
 
   return (
@@ -539,24 +514,21 @@ function ProdutoForm({
         setSalvando(true);
         try {
           await onSalvar({
-            titulo,
-            descricao: descricao || null,
-            preco_centavos: Math.round(Number(preco || 0) * 100),
-            preco_antigo_centavos: precoAntigo ? Math.round(Number(precoAntigo) * 100) : null,
-            imagem_url: imagem,
-            posicao: produto?.posicao ?? posicao,
-            ativo,
+            slug: slug || slugify(title),
+            title,
+            description: description || null,
+            sku: sku || null,
+            price_cents: Math.round(Number(preco || 0) * 100),
+            compare_at_cents: precoAntigo ? Math.round(Number(precoAntigo) * 100) : null,
+            category_id: categoria || null,
+            collection_id: colecao || null,
+            image_url: imagem,
+            is_active: ativo,
+            is_featured: destaque,
+            position: Math.max(0, Math.round(Number(posicaoCampo || 0))),
             estoque: Math.max(0, Math.round(Number(estoque || 0))),
             controlar_estoque: controlar,
           });
-          if (!produto) {
-            setTitulo("");
-            setDescricao("");
-            setPreco("");
-            setPrecoAntigo("");
-            setImagem(null);
-            setEstoque("0");
-          }
         } catch (err) {
           toast.error(err instanceof Error ? err.message : "Erro ao salvar produto");
         } finally {
@@ -569,122 +541,1025 @@ function ProdutoForm({
       </h2>
       <div className="space-y-2">
         <label className={ui.label}>Título</label>
-        <input className={ui.input} value={titulo} onChange={(e) => setTitulo(e.target.value)} required />
+        <input
+          className={ui.input}
+          value={title}
+          onChange={(e) => {
+            setTitle(e.target.value);
+            if (!produto) setSlug(slugify(e.target.value));
+          }}
+          required
+        />
+      </div>
+      <div className="space-y-2">
+        <label className={ui.label}>Endereço do produto</label>
+        <input className={ui.input} value={slug} onChange={(e) => setSlug(slugify(e.target.value))} required />
       </div>
       <div className="space-y-2">
         <label className={ui.label}>Preço (R$)</label>
         <input className={ui.input} type="number" step="0.01" min="0" value={preco} onChange={(e) => setPreco(e.target.value)} required />
       </div>
       <div className="space-y-2">
-        <label className={ui.label}>Preço antigo (opcional)</label>
+        <label className={ui.label}>Preço anterior (opcional)</label>
         <input className={ui.input} type="number" step="0.01" min="0" value={precoAntigo} onChange={(e) => setPrecoAntigo(e.target.value)} />
       </div>
       <div className="space-y-2">
-        <label className={ui.label}>Estoque</label>
-        <input className={ui.input} type="number" min="0" step="1" value={estoque} onChange={(e) => setEstoque(e.target.value)} disabled={!controlar} />
+        <label className={ui.label}>SKU</label>
+        <input className={ui.input} value={sku} onChange={(e) => setSku(e.target.value)} />
       </div>
-      <div className="space-y-2 md:col-span-2">
-        <label className={ui.label}>Foto</label>
-        <div className="flex items-center gap-4">
-          {preview(imagem) && <img src={preview(imagem)!} alt={titulo || "Produto"} className="h-14 w-14 object-cover" />}
-          <label className={`${ui.secondary} cursor-pointer`}>
-            Enviar imagem
-            <input
-              type="file"
-              accept="image/*"
-              className="hidden"
-              onChange={async (e) => {
-                const f = e.target.files?.[0];
-                if (!f) return;
-                try {
-                  setImagem(await upload(f));
-                  toast.success("Foto enviada — salve o produto.");
-                } catch (err) {
-                  toast.error(err instanceof Error ? err.message : "Falha no envio");
-                }
-              }}
-            />
-          </label>
-        </div>
+      <div className="space-y-2">
+        <label className={ui.label}>Posição</label>
+        <input className={ui.input} type="number" min="0" value={posicaoCampo} onChange={(e) => setPosicaoCampo(e.target.value)} />
+      </div>
+      <div className="space-y-2">
+        <label className={ui.label}>Categoria</label>
+        <select className={ui.input} value={categoria} onChange={(e) => setCategoria(e.target.value)}>
+          <option value="">Sem categoria</option>
+          {dados.categories.map((c) => (
+            <option key={c.id} value={c.id}>
+              {c.name}
+            </option>
+          ))}
+        </select>
+      </div>
+      <div className="space-y-2">
+        <label className={ui.label}>Coleção</label>
+        <select className={ui.input} value={colecao} onChange={(e) => setColecao(e.target.value)}>
+          <option value="">Sem coleção</option>
+          {dados.collections.map((c) => (
+            <option key={c.id} value={c.id}>
+              {c.name}
+            </option>
+          ))}
+        </select>
+      </div>
+      <div className="md:col-span-2">
+        <CampoImagem valor={imagem} upload={upload} onChange={setImagem} rotulo="Foto principal" />
       </div>
       <div className="space-y-2 md:col-span-2">
         <label className={ui.label}>Descrição</label>
-        <textarea className={`${ui.input} min-h-24`} value={descricao} onChange={(e) => setDescricao(e.target.value)} />
+        <textarea className={`${ui.input} min-h-24`} value={description} onChange={(e) => setDescription(e.target.value)} />
       </div>
-      <label className="flex items-center gap-3">
-        <input type="checkbox" checked={controlar} onChange={(e) => setControlar(e.target.checked)} className="size-4 accent-white" />
-        <span className={ui.label}>Controlar estoque</span>
-      </label>
-      <label className="flex items-center gap-3">
-        <input type="checkbox" checked={ativo} onChange={(e) => setAtivo(e.target.checked)} className="size-4 accent-white" />
-        <span className={ui.label}>Publicado</span>
-      </label>
+      <div className="space-y-2">
+        <label className={ui.label}>Estoque</label>
+        <input className={ui.input} type="number" min="0" value={estoque} onChange={(e) => setEstoque(e.target.value)} disabled={!controlar} />
+      </div>
+      <div className="flex flex-wrap items-center gap-6">
+        <label className="flex items-center gap-3">
+          <input type="checkbox" checked={controlar} onChange={(e) => setControlar(e.target.checked)} className="size-4 accent-white" />
+          <span className={ui.label}>Controlar estoque</span>
+        </label>
+        <label className="flex items-center gap-3">
+          <input type="checkbox" checked={ativo} onChange={(e) => setAtivo(e.target.checked)} className="size-4 accent-white" />
+          <span className={ui.label}>Publicado</span>
+        </label>
+        <label className="flex items-center gap-3">
+          <input type="checkbox" checked={destaque} onChange={(e) => setDestaque(e.target.checked)} className="size-4 accent-white" />
+          <span className={ui.label}>Destaque</span>
+        </label>
+      </div>
       <div className="flex gap-3 md:col-span-2">
         <button type="submit" className={ui.primary} disabled={salvando}>
-          {salvando ? "Salvando..." : produto ? "Salvar alterações" : "Adicionar produto"}
+          {salvando ? "Salvando..." : "Salvar"}
         </button>
-        {onCancelar && (
-          <button type="button" className={ui.secondary} onClick={onCancelar}>
-            Cancelar
-          </button>
-        )}
+        <button type="button" className={ui.secondary} onClick={onCancelar}>
+          Cancelar
+        </button>
       </div>
     </form>
   );
 }
 
-function ProdutoLinha({
-  produto,
+/* ------------------------------- Vitrine -------------------------------- */
+
+function AbaVitrine({
+  dados,
+  tenantId,
+  upload,
+  recarregar,
+}: {
+  dados: Dados;
+  tenantId: string;
+  upload: Upload;
+  recarregar: () => void;
+}) {
+  const salvar = useServerFn(salvarSecao);
+  return (
+    <section className="space-y-8">
+      <div>
+        <h1 className={ui.title}>Vitrine</h1>
+        <p className={`mt-3 ${ui.micro}`}>Conteúdo da página inicial da sua loja</p>
+      </div>
+      <div className="space-y-4">
+        {dados.sections.map((s) => (
+          <SecaoForm
+            key={s.id}
+            secao={s}
+            upload={upload}
+            onSalvar={async (valores) => {
+              await salvar({ data: { tenantId, id: s.id, kind: s.kind, ...valores } });
+              toast.success("Seção salva!");
+              recarregar();
+            }}
+          />
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function SecaoForm({
+  secao,
   upload,
   onSalvar,
-  onRemover,
 }: {
-  produto: Produto;
-  upload: (file: File) => Promise<string>;
-  onSalvar: (valores: ProdutoValores) => Promise<void>;
-  onRemover: () => Promise<void>;
+  secao: Dados["sections"][number];
+  upload: Upload;
+  onSalvar: (v: { position: number; enabled: boolean; data: Json }) => Promise<void>;
 }) {
-  const [editando, setEditando] = useState(false);
+  const [enabled, setEnabled] = useState(secao.enabled);
+  const [position, setPosition] = useState(String(secao.position));
+  const [dados, setDados] = useState<Json>(obj(secao.data));
+  const [salvando, setSalvando] = useState(false);
 
-  if (editando) {
-    return (
-      <ProdutoForm
-        produto={produto}
-        posicao={produto.posicao}
-        upload={upload}
-        onSalvar={async (v) => {
-          await onSalvar(v);
-          setEditando(false);
-        }}
-        onCancelar={() => setEditando(false)}
-      />
-    );
-  }
+  const set = (k: string, v: unknown) => setDados((d) => ({ ...d, [k]: v }));
+  const imagens = Array.isArray(dados["images"]) ? (dados["images"] as Array<Json>) : [];
+  const itens = Array.isArray(dados["items"]) ? (dados["items"] as Array<Json>) : [];
 
   return (
-    <div className={ui.row}>
-      {preview(produto.imagem_url) && (
-        <img src={preview(produto.imagem_url)!} alt={produto.titulo} className="h-14 w-14 object-cover" />
-      )}
-      <div className="min-w-0 flex-1">
-        <p className="truncate font-serif tracking-[0.15em] text-white">
-          {produto.titulo} {!produto.ativo && <span className={ui.micro}>(oculto)</span>}
-        </p>
-        <p className={`mt-2 ${ui.micro}`}>
-          R$ {(produto.preco_centavos / 100).toFixed(2).replace(".", ",")}
-          {produto.controlar_estoque
-            ? produto.estoque > 0
-              ? ` · ${produto.estoque} em estoque`
-              : " · esgotado"
-            : " · estoque livre"}
-        </p>
+    <details className="border border-white/10 bg-white/5">
+      <summary className="flex cursor-pointer flex-wrap items-center gap-4 px-6 py-5">
+        <span className="font-serif tracking-[0.15em]">{ROTULO_SECAO[secao.kind] ?? secao.kind}</span>
+        <span className={`ml-auto ${ui.micro}`}>{enabled ? "ativa" : "oculta"}</span>
+      </summary>
+      <form
+        className="grid gap-6 border-t border-white/10 px-6 py-6 md:grid-cols-2"
+        onSubmit={async (e) => {
+          e.preventDefault();
+          setSalvando(true);
+          try {
+            await onSalvar({ position: Number(position || 0), enabled, data: dados });
+          } catch (err) {
+            toast.error(err instanceof Error ? err.message : "Erro ao salvar seção");
+          } finally {
+            setSalvando(false);
+          }
+        }}
+      >
+        {secao.kind === "announcement" && (
+          <div className="space-y-2 md:col-span-2">
+            <label className={ui.label}>Texto do aviso</label>
+            <input className={ui.input} value={txt(dados["text"])} onChange={(e) => set("text", e.target.value)} />
+          </div>
+        )}
+
+        {secao.kind !== "announcement" && secao.kind !== "benefits" && (
+          <>
+            <div className="space-y-2">
+              <label className={ui.label}>Título</label>
+              <input className={ui.input} value={txt(dados["title"])} onChange={(e) => set("title", e.target.value)} />
+            </div>
+            <div className="space-y-2">
+              <label className={ui.label}>Subtítulo</label>
+              <input className={ui.input} value={txt(dados["subtitle"])} onChange={(e) => set("subtitle", e.target.value)} />
+            </div>
+          </>
+        )}
+
+        {(secao.kind === "hero" || secao.kind === "editorial") && (
+          <>
+            <div className="md:col-span-2">
+              <CampoImagem
+                valor={txt(dados["image"]) || null}
+                upload={upload}
+                onChange={(v) => set("image", v ?? "")}
+                rotulo="Imagem"
+              />
+            </div>
+            <div className="space-y-2">
+              <label className={ui.label}>Texto do botão</label>
+              <input
+                className={ui.input}
+                value={txt(obj(dados["cta"])["label"])}
+                onChange={(e) => set("cta", { ...obj(dados["cta"]), label: e.target.value })}
+              />
+            </div>
+            <div className="space-y-2">
+              <label className={ui.label}>Link do botão</label>
+              <input
+                className={ui.input}
+                value={txt(obj(dados["cta"])["href"])}
+                onChange={(e) => set("cta", { ...obj(dados["cta"]), href: e.target.value })}
+              />
+            </div>
+          </>
+        )}
+
+        {secao.kind === "inspiration" && (
+          <div className="space-y-3 md:col-span-2">
+            <span className={ui.label}>Imagens</span>
+            {imagens.map((img, i) => (
+              <div key={i} className="flex items-center gap-4">
+                {midia(txt(img["url"])) && <img src={midia(txt(img["url"]))!} alt="" className="h-14 w-14 object-cover" />}
+                <input
+                  className={ui.input}
+                  value={txt(img["alt"])}
+                  placeholder="Descrição da imagem"
+                  onChange={(e) => {
+                    const copia = imagens.slice();
+                    copia[i] = { ...img, alt: e.target.value };
+                    set("images", copia);
+                  }}
+                />
+                <button
+                  type="button"
+                  className="text-white/40 hover:text-red-400"
+                  aria-label="Remover imagem"
+                  onClick={() => set("images", imagens.filter((_, j) => j !== i))}
+                >
+                  <Trash2 className="size-4" />
+                </button>
+              </div>
+            ))}
+            <CampoImagem
+              valor={null}
+              upload={upload}
+              rotulo="Adicionar imagem"
+              onChange={(v) => v && set("images", [...imagens, { url: v, alt: "" }])}
+            />
+          </div>
+        )}
+
+        {secao.kind === "benefits" && (
+          <div className="space-y-3 md:col-span-2">
+            <span className={ui.label}>Benefícios</span>
+            {itens.map((item, i) => (
+              <div key={i} className="flex flex-wrap items-center gap-3">
+                <input
+                  className={`${ui.input} flex-1`}
+                  value={txt(item["title"])}
+                  placeholder="Título"
+                  onChange={(e) => {
+                    const copia = itens.slice();
+                    copia[i] = { ...item, title: e.target.value };
+                    set("items", copia);
+                  }}
+                />
+                <input
+                  className={`${ui.input} flex-[2]`}
+                  value={txt(item["text"])}
+                  placeholder="Descrição"
+                  onChange={(e) => {
+                    const copia = itens.slice();
+                    copia[i] = { ...item, text: e.target.value };
+                    set("items", copia);
+                  }}
+                />
+                <button
+                  type="button"
+                  className="text-white/40 hover:text-red-400"
+                  aria-label="Remover benefício"
+                  onClick={() => set("items", itens.filter((_, j) => j !== i))}
+                >
+                  <Trash2 className="size-4" />
+                </button>
+              </div>
+            ))}
+            <button type="button" className={ui.secondary} onClick={() => set("items", [...itens, { title: "", text: "" }])}>
+              <Plus className="size-3.5" /> Adicionar benefício
+            </button>
+          </div>
+        )}
+
+        <div className="space-y-2">
+          <label className={ui.label}>Posição</label>
+          <input className={ui.input} type="number" min="0" value={position} onChange={(e) => setPosition(e.target.value)} />
+        </div>
+        <label className="flex items-center gap-3">
+          <input type="checkbox" checked={enabled} onChange={(e) => setEnabled(e.target.checked)} className="size-4 accent-white" />
+          <span className={ui.label}>Seção ativa</span>
+        </label>
+        <div className="md:col-span-2">
+          <button type="submit" className={ui.primary} disabled={salvando}>
+            {salvando ? "Salvando..." : "Salvar seção"}
+          </button>
+        </div>
+      </form>
+    </details>
+  );
+}
+
+/* --------------------- Categorias / coleções ---------------------------- */
+
+function AbaTaxonomia({
+  tipo,
+  itens,
+  tenantId,
+  upload,
+  recarregar,
+}: {
+  tipo: "categoria" | "colecao";
+  itens: Dados["categories"] | Dados["collections"];
+  tenantId: string;
+  upload: Upload;
+  recarregar: () => void;
+}) {
+  const salvarCat = useServerFn(salvarCategoria);
+  const salvarCol = useServerFn(salvarColecao);
+  const apagarCat = useServerFn(apagarCategoria);
+  const apagarCol = useServerFn(apagarColecao);
+  const [novo, setNovo] = useState(false);
+  const [editando, setEditando] = useState<string | null>(null);
+
+  const salvar = async (v: Record<string, unknown>, id?: string) => {
+    const payload = { ...v, tenantId, ...(id ? { id } : {}) };
+    if (tipo === "categoria") await salvarCat({ data: payload as never });
+    else await salvarCol({ data: payload as never });
+    toast.success("Salvo!");
+    setNovo(false);
+    setEditando(null);
+    recarregar();
+  };
+  const apagar = async (id: string) => {
+    if (tipo === "categoria") await apagarCat({ data: { tenantId, id } });
+    else await apagarCol({ data: { tenantId, id } });
+    recarregar();
+  };
+
+  const rotulo = tipo === "categoria" ? "Categorias" : "Coleções";
+
+  return (
+    <section className="space-y-8">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h1 className={ui.title}>{rotulo}</h1>
+          <p className={`mt-3 ${ui.micro}`}>{itens.length} cadastradas</p>
+        </div>
+        <button type="button" className={ui.primary} onClick={() => setNovo((v) => !v)}>
+          <Plus className="size-3.5" /> Nova
+        </button>
       </div>
-      <button type="button" aria-label="Editar" className="text-white/40 transition-colors hover:text-white" onClick={() => setEditando(true)}>
-        <Edit2 className="size-4" />
-      </button>
-      <button type="button" aria-label="Excluir" className="text-white/40 transition-colors hover:text-red-400" onClick={onRemover}>
-        <Trash2 className="size-4" />
-      </button>
-    </div>
+
+      {novo && <TaxonomiaForm upload={upload} posicao={itens.length + 1} onSalvar={(v) => salvar(v)} onCancelar={() => setNovo(false)} />}
+
+      <div className="space-y-3">
+        {itens.map((c) =>
+          editando === c.id ? (
+            <TaxonomiaForm
+              key={c.id}
+              item={c}
+              upload={upload}
+              posicao={c.position}
+              onSalvar={(v) => salvar(v, c.id)}
+              onCancelar={() => setEditando(null)}
+            />
+          ) : (
+            <div key={c.id} className={ui.row}>
+              {midia(c.image_url) && <img src={midia(c.image_url)!} alt={c.name} className="h-14 w-14 object-cover" />}
+              <div className="min-w-0 flex-1">
+                <p className="truncate font-serif tracking-[0.15em] text-white">
+                  {c.name} {!c.is_active && <span className={ui.micro}>(oculta)</span>}
+                </p>
+                <p className={`mt-2 ${ui.micro}`}>/{c.slug}</p>
+              </div>
+              <button type="button" aria-label="Editar" className="text-white/40 hover:text-white" onClick={() => setEditando(c.id)}>
+                <Edit2 className="size-4" />
+              </button>
+              <button type="button" aria-label="Excluir" className="text-white/40 hover:text-red-400" onClick={() => apagar(c.id)}>
+                <Trash2 className="size-4" />
+              </button>
+            </div>
+          ),
+        )}
+      </div>
+    </section>
+  );
+}
+
+function TaxonomiaForm({
+  item,
+  upload,
+  posicao,
+  onSalvar,
+  onCancelar,
+}: {
+  item?: { name: string; slug: string; description: string | null; image_url: string | null; position: number; is_active: boolean };
+  upload: Upload;
+  posicao: number;
+  onSalvar: (v: Record<string, unknown>) => Promise<void>;
+  onCancelar: () => void;
+}) {
+  const [name, setName] = useState(item?.name ?? "");
+  const [slug, setSlug] = useState(item?.slug ?? "");
+  const [description, setDescription] = useState(item?.description ?? "");
+  const [image, setImage] = useState<string | null>(item?.image_url ?? null);
+  const [position, setPosition] = useState(String(item?.position ?? posicao));
+  const [isActive, setIsActive] = useState(item?.is_active ?? true);
+  const [salvando, setSalvando] = useState(false);
+
+  return (
+    <form
+      className={`${ui.panel} grid gap-6 md:grid-cols-2`}
+      onSubmit={async (e) => {
+        e.preventDefault();
+        setSalvando(true);
+        try {
+          await onSalvar({
+            name,
+            slug: slug || slugify(name),
+            description: description || null,
+            image_url: image,
+            position: Number(position || 0),
+            is_active: isActive,
+          });
+        } catch (err) {
+          toast.error(err instanceof Error ? err.message : "Erro ao salvar");
+        } finally {
+          setSalvando(false);
+        }
+      }}
+    >
+      <div className="space-y-2">
+        <label className={ui.label}>Nome</label>
+        <input
+          className={ui.input}
+          value={name}
+          onChange={(e) => {
+            setName(e.target.value);
+            if (!item) setSlug(slugify(e.target.value));
+          }}
+          required
+        />
+      </div>
+      <div className="space-y-2">
+        <label className={ui.label}>Endereço</label>
+        <input className={ui.input} value={slug} onChange={(e) => setSlug(slugify(e.target.value))} required />
+      </div>
+      <div className="md:col-span-2">
+        <CampoImagem valor={image} upload={upload} onChange={setImage} />
+      </div>
+      <div className="space-y-2 md:col-span-2">
+        <label className={ui.label}>Descrição</label>
+        <textarea className={`${ui.input} min-h-20`} value={description} onChange={(e) => setDescription(e.target.value)} />
+      </div>
+      <div className="space-y-2">
+        <label className={ui.label}>Posição</label>
+        <input className={ui.input} type="number" min="0" value={position} onChange={(e) => setPosition(e.target.value)} />
+      </div>
+      <label className="flex items-center gap-3">
+        <input type="checkbox" checked={isActive} onChange={(e) => setIsActive(e.target.checked)} className="size-4 accent-white" />
+        <span className={ui.label}>Ativa</span>
+      </label>
+      <div className="flex gap-3 md:col-span-2">
+        <button type="submit" className={ui.primary} disabled={salvando}>
+          {salvando ? "Salvando..." : "Salvar"}
+        </button>
+        <button type="button" className={ui.secondary} onClick={onCancelar}>
+          Cancelar
+        </button>
+      </div>
+    </form>
+  );
+}
+
+/* -------------------------------- Pedidos -------------------------------- */
+
+function AbaPedidos({ dados, tenantId, recarregar }: { dados: Dados; tenantId: string; recarregar: () => void }) {
+  const setStatus = useServerFn(atualizarStatusPedidoTenant);
+  return (
+    <section className="space-y-8">
+      <div>
+        <h1 className={ui.title}>Pedidos</h1>
+        <p className={`mt-3 ${ui.micro}`}>{dados.orders.length} pedidos recebidos</p>
+      </div>
+      {!dados.orders.length ? (
+        <p className="py-16 text-center text-sm text-white/40">Nenhum pedido ainda.</p>
+      ) : (
+        <div className="space-y-3">
+          {dados.orders.map((o) => (
+            <details key={o.id} className="border border-white/10 bg-white/5">
+              <summary className="flex cursor-pointer flex-wrap items-center gap-4 px-6 py-5">
+                <span className="font-serif tracking-[0.15em]">{o.number}</span>
+                <span className="text-sm font-light text-white/60">{o.contact_email ?? "—"}</span>
+                <span className="ml-auto text-sm font-light">{brl(o.total_cents)}</span>
+                <span className={ui.micro}>{o.status}</span>
+              </summary>
+              <div className="space-y-4 border-t border-white/10 px-6 py-5">
+                <p className={ui.micro}>{new Date(o.created_at).toLocaleString("pt-BR")}</p>
+                <div className="space-y-1 text-sm font-light text-white/60">
+                  {dados.orderItems
+                    .filter((i) => i.order_id === o.id)
+                    .map((i) => (
+                      <p key={i.id}>
+                        {i.quantity}x {i.title} — {brl(i.unit_price_cents * i.quantity)}
+                      </p>
+                    ))}
+                </div>
+                <div className="space-y-2">
+                  <span className={ui.label}>Status</span>
+                  <select
+                    value={o.status}
+                    className={ui.input}
+                    onChange={async (e) => {
+                      try {
+                        await setStatus({ data: { tenantId, id: o.id, status: e.target.value as never } });
+                        toast.success("Status atualizado");
+                        recarregar();
+                      } catch {
+                        toast.error("Não foi possível atualizar");
+                      }
+                    }}
+                  >
+                    <option value="pendente">Pendente</option>
+                    <option value="pago">Pago</option>
+                    <option value="enviado">Enviado</option>
+                    <option value="concluido">Concluído</option>
+                    <option value="cancelado">Cancelado</option>
+                  </select>
+                </div>
+              </div>
+            </details>
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}
+
+/* ------------------------------ Identidade ------------------------------- */
+
+function AbaIdentidade({
+  dados,
+  tenantId,
+  upload,
+  recarregar,
+}: {
+  dados: Dados;
+  tenantId: string;
+  upload: Upload;
+  recarregar: () => void;
+}) {
+  const salvar = useServerFn(salvarIdentidade);
+  const t = dados.tenant;
+  const [name, setName] = useState(t.name);
+  const [slug, setSlug] = useState(t.slug);
+  const [description, setDescription] = useState(t.description ?? "");
+  const [logo, setLogo] = useState<string | null>(t.logo_url);
+  const [favicon, setFavicon] = useState<string | null>(t.favicon_url);
+  const [publicada, setPublicada] = useState(t.status === "active");
+  const [salvando, setSalvando] = useState(false);
+
+  return (
+    <section className="space-y-8">
+      <div>
+        <h1 className={ui.title}>Identidade</h1>
+        <p className={`mt-3 ${ui.micro}`}>Nome, endereço e marca</p>
+      </div>
+      <form
+        className={`${ui.panel} grid gap-6 md:grid-cols-2`}
+        onSubmit={async (e) => {
+          e.preventDefault();
+          setSalvando(true);
+          try {
+            await salvar({
+              data: {
+                tenantId,
+                name,
+                slug,
+                description: description || null,
+                logo_url: logo,
+                favicon_url: favicon,
+                status: publicada ? "active" : "pending",
+              },
+            });
+            toast.success("Identidade salva!");
+            recarregar();
+          } catch (err) {
+            toast.error(err instanceof Error ? err.message : "Erro ao salvar");
+          } finally {
+            setSalvando(false);
+          }
+        }}
+      >
+        <div className="space-y-2">
+          <label className={ui.label}>Nome da loja</label>
+          <input className={ui.input} value={name} onChange={(e) => setName(e.target.value)} required />
+        </div>
+        <div className="space-y-2">
+          <label className={ui.label}>Endereço (/loja/...)</label>
+          <input className={ui.input} value={slug} onChange={(e) => setSlug(slugify(e.target.value))} required />
+        </div>
+        <CampoImagem valor={logo} upload={upload} onChange={setLogo} rotulo="Logo" />
+        <CampoImagem valor={favicon} upload={upload} onChange={setFavicon} rotulo="Favicon" />
+        <div className="space-y-2 md:col-span-2">
+          <label className={ui.label}>Descrição</label>
+          <textarea className={`${ui.input} min-h-20`} value={description} onChange={(e) => setDescription(e.target.value)} />
+        </div>
+        <label className="flex items-center gap-3 md:col-span-2">
+          <input type="checkbox" checked={publicada} onChange={(e) => setPublicada(e.target.checked)} className="size-4 accent-white" />
+          <span className={ui.label}>Loja publicada</span>
+        </label>
+        <div className="md:col-span-2">
+          <button type="submit" className={ui.primary} disabled={salvando}>
+            {salvando ? "Salvando..." : "Salvar"}
+          </button>
+        </div>
+      </form>
+    </section>
+  );
+}
+
+/* --------------------------------- Tema ---------------------------------- */
+
+function AbaTema({ dados, tenantId, recarregar }: { dados: Dados; tenantId: string; recarregar: () => void }) {
+  const salvar = useServerFn(salvarConfiguracoes);
+  const inicial = obj(dados.settings?.theme);
+  const [theme, setTheme] = useState<Json>(inicial);
+  const [salvando, setSalvando] = useState(false);
+  const set = (k: string, v: string) => setTheme((t) => ({ ...t, [k]: v }));
+
+  const campos: Array<[string, string, "color" | "text"]> = [
+    ["primary", "Cor principal", "color"],
+    ["accent", "Cor de destaque", "color"],
+    ["background", "Fundo", "color"],
+    ["foreground", "Texto", "color"],
+    ["muted", "Cor suave", "color"],
+    ["primaryForeground", "Texto sobre a cor principal", "color"],
+    ["headingFont", "Fonte dos títulos", "text"],
+    ["bodyFont", "Fonte do texto", "text"],
+    ["radius", "Arredondamento (ex: 0.5rem)", "text"],
+  ];
+
+  return (
+    <section className="space-y-8">
+      <div>
+        <h1 className={ui.title}>Tema</h1>
+        <p className={`mt-3 ${ui.micro}`}>Cores e tipografia da vitrine</p>
+      </div>
+      <form
+        className={`${ui.panel} grid gap-6 md:grid-cols-3`}
+        onSubmit={async (e) => {
+          e.preventDefault();
+          setSalvando(true);
+          try {
+            await salvar({ data: { tenantId, theme } });
+            toast.success("Tema salvo!");
+            recarregar();
+          } catch (err) {
+            toast.error(err instanceof Error ? err.message : "Erro ao salvar");
+          } finally {
+            setSalvando(false);
+          }
+        }}
+      >
+        {campos.map(([chave, rotulo, tipo]) => (
+          <div key={chave} className="space-y-2">
+            <label className={ui.label}>{rotulo}</label>
+            <input
+              className={tipo === "color" ? `${ui.input} h-12 p-1` : ui.input}
+              type={tipo === "color" ? "color" : "text"}
+              value={txt(theme[chave]) || (tipo === "color" ? "#111111" : "")}
+              onChange={(e) => set(chave, e.target.value)}
+            />
+          </div>
+        ))}
+        <div className="md:col-span-3">
+          <button type="submit" className={ui.primary} disabled={salvando}>
+            {salvando ? "Salvando..." : "Salvar tema"}
+          </button>
+        </div>
+      </form>
+    </section>
+  );
+}
+
+/* --------------------- Contato, menus, rodapé, checkout ------------------ */
+
+function AbaContato({ dados, tenantId, recarregar }: { dados: Dados; tenantId: string; recarregar: () => void }) {
+  const salvar = useServerFn(salvarConfiguracoes);
+  const [contact, setContact] = useState<Json>(obj(dados.settings?.contact));
+  const [social, setSocial] = useState<Json>(obj(dados.settings?.social));
+  const [footer, setFooter] = useState<Json>(obj(dados.settings?.footer));
+  const [checkout, setCheckout] = useState<Json>(obj(dados.settings?.checkout));
+  const [menus, setMenus] = useState<Json>(obj(dados.settings?.menus));
+  const [salvando, setSalvando] = useState(false);
+
+  const main = Array.isArray(menus["main"]) ? (menus["main"] as Array<Json>) : [];
+  const colunas = Array.isArray(footer["columns"]) ? (footer["columns"] as Array<Json>) : [];
+
+  return (
+    <section className="space-y-8">
+      <div>
+        <h1 className={ui.title}>Contato & Rodapé</h1>
+        <p className={`mt-3 ${ui.micro}`}>Atendimento, redes sociais, menu, rodapé e checkout</p>
+      </div>
+      <form
+        className={`${ui.panel} grid gap-6 md:grid-cols-2`}
+        onSubmit={async (e) => {
+          e.preventDefault();
+          setSalvando(true);
+          try {
+            await salvar({ data: { tenantId, contact, social, footer, checkout, menus } });
+            toast.success("Configurações salvas!");
+            recarregar();
+          } catch (err) {
+            toast.error(err instanceof Error ? err.message : "Erro ao salvar");
+          } finally {
+            setSalvando(false);
+          }
+        }}
+      >
+        <div className="space-y-2">
+          <label className={ui.label}>WhatsApp (ex: 5511999999999)</label>
+          <input className={ui.input} value={txt(contact["whatsapp"])} onChange={(e) => setContact({ ...contact, whatsapp: e.target.value })} />
+        </div>
+        <div className="space-y-2">
+          <label className={ui.label}>E-mail</label>
+          <input className={ui.input} value={txt(contact["email"])} onChange={(e) => setContact({ ...contact, email: e.target.value })} />
+        </div>
+        <div className="space-y-2">
+          <label className={ui.label}>Telefone</label>
+          <input className={ui.input} value={txt(contact["phone"])} onChange={(e) => setContact({ ...contact, phone: e.target.value })} />
+        </div>
+        <div className="space-y-2">
+          <label className={ui.label}>Instagram (link)</label>
+          <input className={ui.input} value={txt(social["instagram"])} onChange={(e) => setSocial({ ...social, instagram: e.target.value })} />
+        </div>
+        <div className="space-y-2">
+          <label className={ui.label}>Facebook (link)</label>
+          <input className={ui.input} value={txt(social["facebook"])} onChange={(e) => setSocial({ ...social, facebook: e.target.value })} />
+        </div>
+        <div className="space-y-2">
+          <label className={ui.label}>TikTok (link)</label>
+          <input className={ui.input} value={txt(social["tiktok"])} onChange={(e) => setSocial({ ...social, tiktok: e.target.value })} />
+        </div>
+
+        <div className="space-y-3 md:col-span-2">
+          <span className={ui.label}>Menu principal</span>
+          {main.map((m, i) => (
+            <div key={i} className="flex flex-wrap items-center gap-3">
+              <input
+                className={`${ui.input} flex-1`}
+                placeholder="Nome"
+                value={txt(m["label"])}
+                onChange={(e) => {
+                  const copia = main.slice();
+                  copia[i] = { ...m, label: e.target.value };
+                  setMenus({ ...menus, main: copia });
+                }}
+              />
+              <input
+                className={`${ui.input} flex-1`}
+                placeholder="Link"
+                value={txt(m["href"])}
+                onChange={(e) => {
+                  const copia = main.slice();
+                  copia[i] = { ...m, href: e.target.value };
+                  setMenus({ ...menus, main: copia });
+                }}
+              />
+              <button
+                type="button"
+                aria-label="Remover item do menu"
+                className="text-white/40 hover:text-red-400"
+                onClick={() => setMenus({ ...menus, main: main.filter((_, j) => j !== i) })}
+              >
+                <Trash2 className="size-4" />
+              </button>
+            </div>
+          ))}
+          <button type="button" className={ui.secondary} onClick={() => setMenus({ ...menus, main: [...main, { label: "", href: "" }] })}>
+            <Plus className="size-3.5" /> Adicionar item
+          </button>
+        </div>
+
+        <div className="space-y-2 md:col-span-2">
+          <label className={ui.label}>Texto do rodapé</label>
+          <textarea className={`${ui.input} min-h-20`} value={txt(footer["note"])} onChange={(e) => setFooter({ ...footer, note: e.target.value })} />
+        </div>
+        <div className="space-y-2 md:col-span-2">
+          <label className={ui.label}>Sobre a loja (rodapé)</label>
+          <textarea className={`${ui.input} min-h-20`} value={txt(footer["about"])} onChange={(e) => setFooter({ ...footer, about: e.target.value })} />
+        </div>
+
+        <div className="space-y-3 md:col-span-2">
+          <span className={ui.label}>Colunas do rodapé</span>
+          {colunas.map((col, i) => {
+            const links = Array.isArray(col["links"]) ? (col["links"] as Array<Json>) : [];
+            const atualizar = (novo: Json) => {
+              const copia = colunas.slice();
+              copia[i] = novo;
+              setFooter({ ...footer, columns: copia });
+            };
+            return (
+              <div key={i} className="space-y-3 border border-white/10 p-4">
+                <div className="flex items-center gap-3">
+                  <input
+                    className={`${ui.input} flex-1`}
+                    placeholder="Título da coluna"
+                    value={txt(col["title"])}
+                    onChange={(e) => atualizar({ ...col, title: e.target.value })}
+                  />
+                  <button
+                    type="button"
+                    aria-label="Remover coluna"
+                    className="text-white/40 hover:text-red-400"
+                    onClick={() => setFooter({ ...footer, columns: colunas.filter((_, j) => j !== i) })}
+                  >
+                    <Trash2 className="size-4" />
+                  </button>
+                </div>
+                {links.map((l, j) => (
+                  <div key={j} className="flex flex-wrap items-center gap-3">
+                    <input
+                      className={`${ui.input} flex-1`}
+                      placeholder="Nome"
+                      value={txt(l["label"])}
+                      onChange={(e) => {
+                        const copia = links.slice();
+                        copia[j] = { ...l, label: e.target.value };
+                        atualizar({ ...col, links: copia });
+                      }}
+                    />
+                    <input
+                      className={`${ui.input} flex-1`}
+                      placeholder="Link"
+                      value={txt(l["href"])}
+                      onChange={(e) => {
+                        const copia = links.slice();
+                        copia[j] = { ...l, href: e.target.value };
+                        atualizar({ ...col, links: copia });
+                      }}
+                    />
+                    <button
+                      type="button"
+                      aria-label="Remover link"
+                      className="text-white/40 hover:text-red-400"
+                      onClick={() => atualizar({ ...col, links: links.filter((_, k) => k !== j) })}
+                    >
+                      <Trash2 className="size-4" />
+                    </button>
+                  </div>
+                ))}
+                <button type="button" className={ui.secondary} onClick={() => atualizar({ ...col, links: [...links, { label: "", href: "" }] })}>
+                  <Plus className="size-3.5" /> Adicionar link
+                </button>
+              </div>
+            );
+          })}
+          <button
+            type="button"
+            className={ui.secondary}
+            onClick={() => setFooter({ ...footer, columns: [...colunas, { title: "", links: [] }] })}
+          >
+            <Plus className="size-3.5" /> Adicionar coluna
+          </button>
+        </div>
+
+        <div className="space-y-2 md:col-span-2">
+          <label className={ui.label}>Aviso no carrinho (opcional)</label>
+          <input
+            className={ui.input}
+            value={txt(checkout["cartNotice"])}
+            placeholder="Deixe vazio para não exibir faixa no carrinho"
+            onChange={(e) => setCheckout({ ...checkout, cartNotice: e.target.value })}
+          />
+        </div>
+        <div className="space-y-2">
+          <label className={ui.label}>Frete grátis a partir de (R$)</label>
+          <input
+            className={ui.input}
+            type="number"
+            min="0"
+            value={txt(checkout["freeShippingFrom"])}
+            onChange={(e) => setCheckout({ ...checkout, freeShippingFrom: e.target.value })}
+          />
+        </div>
+
+        <div className="md:col-span-2">
+          <button type="submit" className={ui.primary} disabled={salvando}>
+            {salvando ? "Salvando..." : "Salvar"}
+          </button>
+        </div>
+      </form>
+    </section>
+  );
+}
+
+/* ------------------------------- Clientes -------------------------------- */
+
+function AbaClientes({ dados }: { dados: Dados }) {
+  return (
+    <section className="space-y-8">
+      <div>
+        <h1 className={ui.title}>Clientes</h1>
+        <p className={`mt-3 ${ui.micro}`}>{dados.customers.length} clientes</p>
+      </div>
+      {!dados.customers.length ? (
+        <p className="py-16 text-center text-sm text-white/40">Nenhum cliente ainda.</p>
+      ) : (
+        <div className="space-y-3">
+          {dados.customers.map((c) => (
+            <div key={c.id} className={ui.row}>
+              <div className="min-w-0 flex-1">
+                <p className="truncate font-serif tracking-[0.15em] text-white">{c.full_name || c.email}</p>
+                <p className={`mt-2 ${ui.micro}`}>
+                  {c.email}
+                  {c.phone ? ` · ${c.phone}` : ""}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}
+
+/* -------------------------------- Cupons --------------------------------- */
+
+function AbaCupons({ dados, tenantId, recarregar }: { dados: Dados; tenantId: string; recarregar: () => void }) {
+  const salvar = useServerFn(salvarCupom);
+  const apagar = useServerFn(apagarCupom);
+  const [code, setCode] = useState("");
+  const [kind, setKind] = useState<"percent" | "fixed">("percent");
+  const [value, setValue] = useState("10");
+
+  return (
+    <section className="space-y-8">
+      <div>
+        <h1 className={ui.title}>Cupons</h1>
+        <p className={`mt-3 ${ui.micro}`}>{dados.coupons.length} cupons</p>
+      </div>
+
+      <form
+        className={`${ui.panel} grid gap-6 md:grid-cols-4`}
+        onSubmit={async (e) => {
+          e.preventDefault();
+          try {
+            await salvar({
+              data: {
+                tenantId,
+                code: code.toUpperCase(),
+                kind,
+                value: Math.max(0, Math.round(Number(value || 0))),
+                is_active: true,
+                usage_limit: null,
+              },
+            });
+            setCode("");
+            toast.success("Cupom criado!");
+            recarregar();
+          } catch (err) {
+            toast.error(err instanceof Error ? err.message : "Erro ao salvar cupom");
+          }
+        }}
+      >
+        <div className="space-y-2">
+          <label className={ui.label}>Código</label>
+          <input className={ui.input} value={code} onChange={(e) => setCode(e.target.value)} required />
+        </div>
+        <div className="space-y-2">
+          <label className={ui.label}>Tipo</label>
+          <select className={ui.input} value={kind} onChange={(e) => setKind(e.target.value as "percent" | "fixed")}>
+            <option value="percent">Percentual (%)</option>
+            <option value="fixed">Valor fixo (centavos)</option>
+          </select>
+        </div>
+        <div className="space-y-2">
+          <label className={ui.label}>Valor</label>
+          <input className={ui.input} type="number" min="0" value={value} onChange={(e) => setValue(e.target.value)} />
+        </div>
+        <div className="flex items-end">
+          <button type="submit" className={ui.primary}>
+            <Plus className="size-3.5" /> Criar
+          </button>
+        </div>
+      </form>
+
+      <div className="space-y-3">
+        {dados.coupons.map((c) => (
+          <div key={c.id} className={ui.row}>
+            <div className="min-w-0 flex-1">
+              <p className="font-serif tracking-[0.15em] text-white">{c.code}</p>
+              <p className={`mt-2 ${ui.micro}`}>
+                {c.kind === "percent" ? `${c.value}%` : brl(c.value)} · {c.is_active ? "ativo" : "inativo"} · usado {c.used_count}x
+              </p>
+            </div>
+            <button
+              type="button"
+              aria-label="Excluir cupom"
+              className="text-white/40 hover:text-red-400"
+              onClick={async () => {
+                await apagar({ data: { tenantId, id: c.id } });
+                recarregar();
+              }}
+            >
+              <Trash2 className="size-4" />
+            </button>
+          </div>
+        ))}
+      </div>
+    </section>
   );
 }

@@ -2,9 +2,10 @@ import type { LojaPublica } from "./loja.functions";
 
 export function assetUrl(value: string | null | undefined): string | null {
   if (!value) return null;
-  if (/^https?:\/\//i.test(value) || value.startsWith("//")) return value;
+  if (/^https?:\/\//i.test(value) || value.startsWith("//") || value.startsWith("/")) return value;
   return `/api/public/img/${value.split("/").map(encodeURIComponent).join("/")}`;
 }
+
 
 function escapeHtml(v: string) {
   return v.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -36,20 +37,46 @@ export function renderLojaHtml(template: string, loja: LojaPublica): string {
     avisoCarrinho: loja.aviso_carrinho,
     heroTitulo: loja.hero_titulo,
     heroSubtitulo: loja.hero_subtitulo,
+    heroImagem: assetUrl(loja.hero_imagem),
     rodape: loja.rodape_texto,
+    tema: loja.tema,
+    contato: loja.contato,
+    redes: loja.social,
+    menus: loja.menus,
+    rodapeConfig: loja.rodape,
+    secoes: loja.secoes.map((s) => ({ ...s, data: s.data })),
+    categorias: loja.categorias.map((c) => ({
+      id: c.id,
+      slug: c.slug,
+      nome: c.nome,
+      imagem: assetUrl(c.imagem),
+    })),
+    colecoes: loja.colecoes.map((c) => ({
+      id: c.id,
+      slug: c.slug,
+      nome: c.nome,
+      imagem: assetUrl(c.imagem),
+    })),
     produtos: loja.produtos.map((p) => ({
       id: p.id,
+      slug: p.slug,
       titulo: p.titulo,
       descricao: p.descricao,
       preco: p.preco_centavos,
       precoAntigo: p.preco_antigo_centavos,
       imagem: assetUrl(p.imagem_url),
+      imagens: p.imagens.map((i) => ({ url: assetUrl(i.url), alt: i.alt })),
+      variantes: p.variantes,
+      categoriaId: p.categoria_id,
+      colecaoId: p.colecao_id,
+      destaque: p.destaque,
       estoque: p.estoque,
       controlarEstoque: p.controlar_estoque,
       esgotado: p.controlar_estoque && (p.estoque ?? 0) <= 0,
     })),
     banners: loja.banners.map((b) => ({ imagem: assetUrl(b.imagem_url), link: b.link })),
   };
+
 
   // Toda loja, existente ou futura, parte exclusivamente do mesmo template global.
   let html = prepararTemplateGlobal(template);
@@ -77,7 +104,7 @@ export function renderLojaHtml(template: string, loja: LojaPublica): string {
 
   // 4. Dados + runtime de personalização
   const inject = `<script>window.__LOJA__=${JSON.stringify(dados).replace(/</g, "\\u003c")};</script>
-<script src="/tenant-runtime.js?v=vitrine-vazia-v1" defer></script>`;
+<script src="/tenant-runtime.js?v=canonico-v1" defer></script>`;
   html = html.includes("</body>")
     ? html.replace("</body>", `${inject}\n</body>`)
     : html + inject;
