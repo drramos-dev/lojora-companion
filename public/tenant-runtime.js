@@ -363,39 +363,43 @@
       if (!alvo) return;
       atualizarBolha();
 
+      estilos();
+
       if (!itens.length) {
         alvo.innerHTML =
-          '<div style="padding:32px 18px;text-align:center"><p>Sua sacola de compras está vazia</p></div>';
+          '<div class="lc-vazio"><p>Sua sacola de compras está vazia</p></div>';
         return;
       }
 
       alvo.innerHTML =
-        '<div data-lc-itens style="flex:1;overflow:auto;padding:12px 18px"></div>' +
-        '<div data-lc-rodape style="border-top:1px solid #e6e6e6;padding:16px 18px;display:grid;gap:10px">' +
-        '<div style="display:flex;justify-content:space-between;font-size:14px;font-weight:600">' +
-        "<span>Total</span><span data-total></span></div>" +
-        '<input data-nome placeholder="Seu nome" style="width:100%;padding:10px;border:1px solid #ddd;font:inherit;font-size:13px" />' +
-        '<input data-telefone placeholder="Seu WhatsApp (DDD + número)" style="width:100%;padding:10px;border:1px solid #ddd;font:inherit;font-size:13px" />' +
-        '<select data-pagamento style="width:100%;padding:10px;border:1px solid #ddd;font:inherit;font-size:13px">' +
+        '<div class="lc-linhas" data-lc-itens></div>' +
+        '<div class="lc-rodape drawer__footer">' +
+        '<div class="lc-total"><span>Total</span><span data-total class="lc-total__valor"></span></div>' +
+        '<input data-nome class="lc-campo" placeholder="Seu nome" />' +
+        '<input data-telefone class="lc-campo" placeholder="Seu WhatsApp (DDD + número)" />' +
+        '<select data-pagamento class="lc-campo">' +
         '<option value="pix">Pix</option><option value="cartao">Cartão de crédito</option>' +
         '<option value="boleto">Boleto</option><option value="whatsapp">Combinar no WhatsApp</option></select>' +
-        '<button type="button" class="button button--primary lc-finalizar">Finalizar pedido</button>' +
-        '<div class="lc-msg" style="font-size:12px;color:#666;text-align:center"></div></div>';
+        '<button type="button" class="lc-finalizar">GARANTIR MEU PEDIDO</button>' +
+        '<div class="lc-msg"></div></div>';
 
       var lista = alvo.querySelector("[data-lc-itens]");
       itens.forEach(function (i) {
         var el = document.createElement("div");
-        el.style.cssText = "display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #f0f0f0";
+        el.className = "lc-item";
         el.innerHTML =
-          '<img src="' + (i.imagem || "") + '" alt="" style="width:64px;height:64px;object-fit:cover;background:#f4f4f4" />' +
-          "<div style='flex:1'><b style='display:block;font-size:13px;font-weight:500;margin-bottom:4px'></b>" +
-          "<span style='font-size:13px'>" + brl(i.preco) + "</span>" +
-          '<div style="display:flex;align-items:center;gap:10px;margin-top:6px">' +
-          '<button type="button" data-menos style="width:26px;height:26px;border:1px solid #ddd;background:#fff">-</button>' +
-          "<span>" + i.quantidade + "</span>" +
-          '<button type="button" data-mais style="width:26px;height:26px;border:1px solid #ddd;background:#fff">+</button>' +
+          '<div class="lc-item__foto"><img src="' + (i.imagem || "") + '" alt="" /></div>' +
+          '<div class="lc-item__info">' +
+          '<span class="lc-item__titulo"></span>' +
+          '<div class="lc-item__linha">' +
+          '<div class="lc-qty">' +
+          '<button type="button" data-menos aria-label="Diminuir">−</button>' +
+          '<span class="lc-qty__valor">' + i.quantidade + "</span>" +
+          '<button type="button" data-mais aria-label="Aumentar">+</button>' +
+          "</div>" +
+          '<span class="lc-item__preco">' + brl(i.preco * i.quantidade) + "</span>" +
           "</div></div>";
-        el.querySelector("b").textContent = i.titulo;
+        el.querySelector(".lc-item__titulo").textContent = i.titulo;
         el.querySelector("[data-menos]").addEventListener("click", function () {
           alterar(i.id, -1);
         });
@@ -407,6 +411,34 @@
 
       alvo.querySelector("[data-total]").textContent = brl(total());
       alvo.querySelector(".lc-finalizar").addEventListener("click", finalizar);
+    }
+
+    function estilos() {
+      if (document.getElementById("lojora-cart-css")) return;
+      var s = document.createElement("style");
+      s.id = "lojora-cart-css";
+      s.textContent =
+        "#mini-cart .lc-vazio{padding:40px 20px;text-align:center;font-size:14px;color:#111}" +
+        "#mini-cart .lc-linhas{flex:1;overflow:auto;padding:0 20px}" +
+        "#mini-cart .lc-item{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid #ececec;align-items:flex-start}" +
+        "#mini-cart .lc-item__foto{width:80px;min-width:80px;height:80px;background:#f6f6f6;overflow:hidden}" +
+        "#mini-cart .lc-item__foto img{width:100%;height:100%;object-fit:cover;display:block}" +
+        "#mini-cart .lc-item__info{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px}" +
+        "#mini-cart .lc-item__titulo{font-family:Montserrat,sans-serif;font-size:13px;font-weight:700;color:#111;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}" +
+        "#mini-cart .lc-item__linha{display:flex;align-items:center;justify-content:space-between;gap:12px}" +
+        "#mini-cart .lc-qty{display:flex;align-items:center;border:1px solid #dcdcdc;height:34px}" +
+        "#mini-cart .lc-qty button{width:34px;height:32px;border:0;background:#fff;font-size:15px;line-height:1;color:#111;cursor:pointer}" +
+        "#mini-cart .lc-qty__valor{min-width:28px;text-align:center;font-size:13px;font-weight:600;color:#111}" +
+        "#mini-cart .lc-item__preco{font-family:Montserrat,sans-serif;font-size:14px;font-weight:700;color:var(--accent,#111);white-space:nowrap}" +
+        "#mini-cart .lc-rodape{border-top:1px solid #e6e6e6;padding:16px 20px 20px;display:grid;gap:10px;background:#fff}" +
+        "#mini-cart .lc-total{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:2px}" +
+        "#mini-cart .lc-total span:first-child{font-family:Montserrat,sans-serif;font-size:18px;font-weight:700;color:#111}" +
+        "#mini-cart .lc-total__valor{font-family:Montserrat,sans-serif;font-size:18px;font-weight:700;color:var(--accent,#111)}" +
+        "#mini-cart .lc-campo{width:100%;height:42px;padding:0 12px;border:1px solid #dcdcdc;border-radius:0;background:#fff;font:inherit;font-size:13px;color:#111}" +
+        "#mini-cart .lc-finalizar{width:100%;height:56px;border:0;background:#000;color:#fff;font-family:Montserrat,sans-serif;font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}" +
+        "#mini-cart .lc-finalizar[disabled]{opacity:.6;cursor:default}" +
+        "#mini-cart .lc-msg{font-size:11px;color:#666;text-align:center;letter-spacing:.04em}";
+      document.head.appendChild(s);
     }
 
     function atualizarBolha() {
