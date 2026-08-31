@@ -85,18 +85,18 @@
       "#shopify-section-announcement-bar .announcement-bar__message p{" +
       "display:block!important;width:100%!important;max-width:100%!important;" +
       "white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;" +
-      "font-size:12px!important;line-height:20px!important;letter-spacing:0!important;" +
+      "font-size:14px!important;line-height:48px!important;letter-spacing:.02em!important;" +
       "padding:0!important;margin:0!important;text-align:center!important}" +
       "#shopify-section-announcement-bar .announcement-bar__item{" +
       "min-width:0!important;overflow:hidden!important;padding:0!important}" +
-      "@media screen and (max-width:400px){" +
+      "@media screen and (max-width:740px){" +
       "#shopify-section-announcement-bar .announcement-bar__message," +
-      "#shopify-section-announcement-bar .announcement-bar__message p{font-size:10px!important}}" +
+      "#shopify-section-announcement-bar .announcement-bar__message p{font-size:12px!important;line-height:40px!important}}" +
   "#shopify-section-header .header__logo-image{" +
       "display:block!important;width:auto!important;height:auto!important;" +
-      "max-width:125px!important;object-fit:contain!important}" +
+      "max-width:125px!important;max-height:40px!important;object-fit:contain!important}" +
       "@media screen and (min-width:741px){#shopify-section-header .header__logo-image{" +
-      "max-width:180px!important}}";
+      "max-width:180px!important;max-height:56px!important}}";
     document.head.appendChild(layout);
 
     if (L.cor) {
