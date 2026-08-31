@@ -34,6 +34,9 @@ export function renderLojaHtml(template: string, loja: LojaPublica): string {
       preco: p.preco_centavos,
       precoAntigo: p.preco_antigo_centavos,
       imagem: assetUrl(p.imagem_url),
+      estoque: p.estoque,
+      controlarEstoque: p.controlar_estoque,
+      esgotado: p.controlar_estoque && (p.estoque ?? 0) <= 0,
     })),
     banners: loja.banners.map((b) => ({ imagem: assetUrl(b.imagem_url), link: b.link })),
   };
