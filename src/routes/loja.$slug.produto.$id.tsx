@@ -8,7 +8,9 @@ export const Route = createFileRoute("/loja/$slug/produto/$id")({
         const { renderProdutoHtml } = await import("@/lib/tenant-html");
 
         const loja = await carregarLojaPublica(params.slug);
-        const produto = loja?.produtos.find((item) => item.id === params.id);
+        const produto = loja?.produtos.find(
+          (item) => item.id === params.id || item.slug === params.id,
+        );
         if (!loja || !produto) {
           return new Response("Produto não encontrado", {
             status: 404,
