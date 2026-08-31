@@ -43,6 +43,7 @@ type Form = {
   instagram: string | null;
   facebook: string | null;
   anuncio_topo: string | null;
+  aviso_carrinho: string | null;
   hero_titulo: string | null;
   hero_subtitulo: string | null;
   rodape_texto: string | null;
@@ -58,6 +59,7 @@ const vazio: Form = {
   instagram: null,
   facebook: null,
   anuncio_topo: null,
+  aviso_carrinho: null,
   hero_titulo: null,
   hero_subtitulo: null,
   rodape_texto: null,
@@ -339,6 +341,15 @@ function Painel() {
                     value={form.anuncio_topo ?? ""}
                     onChange={(e) => set("anuncio_topo", e.target.value)}
                     placeholder="FRETE GRÁTIS ACIMA DE R$ 199"
+                  />
+                </div>
+                <div className="space-y-2 md:col-span-2">
+                  <label className={ui.label}>Aviso no carrinho (opcional)</label>
+                  <input
+                    className={ui.input}
+                    value={form.aviso_carrinho ?? ""}
+                    onChange={(e) => set("aviso_carrinho", e.target.value)}
+                    placeholder="Deixe vazio para não exibir nenhuma faixa no carrinho"
                   />
                 </div>
                 <div className="space-y-2">
