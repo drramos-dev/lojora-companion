@@ -1226,8 +1226,11 @@
       img.alt = "";
       img.style.background = "#f0f0f0";
       img.style.objectFit = "cover";
-      if (!img.getAttribute("width") && !img.style.minHeight) img.style.minHeight = "120px";
-      img.style.width = img.style.width || "100%";
+      img.style.width = "100%";
+      img.style.height = "100%";
+      img.style.minHeight = "160px";
+      img.style.aspectRatio = "1 / 1";
+      img.style.maxHeight = "420px";
     }
     function ligar(img) {
       if (img.complete && img.naturalWidth === 0 && img.currentSrc) tratar(img);
