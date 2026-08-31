@@ -1,9 +1,26 @@
 import { createServerFn } from "@tanstack/react-start";
 import { createClient } from "@supabase/supabase-js";
-import { z } from "zod";
 
-import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import type { Database } from "@/integrations/supabase/types";
+
+type Json = Record<string, unknown>;
+
+export type ProdutoPublico = {
+  id: string;
+  slug: string;
+  titulo: string;
+  descricao: string | null;
+  preco_centavos: number;
+  preco_antigo_centavos: number | null;
+  imagem_url: string | null;
+  imagens: Array<{ url: string; alt: string | null }>;
+  variantes: Array<{ id: string; titulo: string; preco_centavos: number | null }>;
+  estoque: number;
+  controlar_estoque: boolean;
+  categoria_id: string | null;
+  colecao_id: string | null;
+  destaque: boolean;
+};
 
 export type LojaPublica = {
   id: string;
@@ -18,17 +35,17 @@ export type LojaPublica = {
   aviso_carrinho: string | null;
   hero_titulo: string | null;
   hero_subtitulo: string | null;
+  hero_imagem: string | null;
   rodape_texto: string | null;
-  produtos: Array<{
-    id: string;
-    titulo: string;
-    descricao: string | null;
-    preco_centavos: number;
-    preco_antigo_centavos: number | null;
-    imagem_url: string | null;
-    estoque: number;
-    controlar_estoque: boolean;
-  }>;
+  tema: Json;
+  contato: Json;
+  social: Json;
+  menus: Json;
+  rodape: Json;
+  secoes: Array<{ kind: string; position: number; enabled: boolean; data: Json }>;
+  categorias: Array<{ id: string; slug: string; nome: string; imagem: string | null }>;
+  colecoes: Array<{ id: string; slug: string; nome: string; imagem: string | null }>;
+  produtos: ProdutoPublico[];
   banners: Array<{ id: string; imagem_url: string; link: string | null }>;
 };
 
@@ -50,240 +67,184 @@ export function createPublicClient() {
   });
 }
 
-export async function carregarLojaPublica(slug: string): Promise<LojaPublica | null> {
+function obj(value: unknown): Json {
+  return value && typeof value === "object" && !Array.isArray(value) ? (value as Json) : {};
+}
+
+function str(value: unknown): string | null {
+  return typeof value === "string" && value.trim() ? value : null;
+}
+
+/** Resolve o slug pedido (ou um alias antigo) para o tenant canônico. */
+export async function carregarLojaPublica(slugPedido: string): Promise<LojaPublica | null> {
   const supabase = createPublicClient();
-  const { data: loja } = await supabase
-    .from("lojas")
-    .select(
-      "id, slug, nome, logo_url, cor_principal, whatsapp, instagram, facebook, anuncio_topo, aviso_carrinho, hero_titulo, hero_subtitulo, rodape_texto",
-    )
-    .eq("slug", slug)
-    .eq("publicada", true)
+
+  const colunas = "id, slug, name, logo_url, description, status";
+  let tenant: {
+    id: string;
+    slug: string;
+    name: string;
+    logo_url: string | null;
+    description: string | null;
+    status: string;
+  } | null = null;
+
+  const direto = await supabase
+    .from("tenants")
+    .select(colunas)
+    .eq("slug", slugPedido)
+    .eq("status", "active")
     .maybeSingle();
+  tenant = direto.data as typeof tenant;
 
-  if (!loja) return null;
+  if (!tenant) {
+    const { data: alias } = await supabase
+      .from("tenant_slug_aliases")
+      .select("tenant_id")
+      .eq("slug", slugPedido)
+      .maybeSingle();
+    if (!alias) return null;
+    const viaAlias = await supabase
+      .from("tenants")
+      .select(colunas)
+      .eq("id", alias.tenant_id)
+      .eq("status", "active")
+      .maybeSingle();
+    tenant = viaAlias.data as typeof tenant;
+  }
 
-  const [{ data: produtos }, { data: banners }] = await Promise.all([
-    supabase
-      .from("produtos")
-      .select(
-        "id, titulo, descricao, preco_centavos, preco_antigo_centavos, imagem_url, estoque, controlar_estoque",
-      )
-      .eq("loja_id", loja.id)
-      .eq("ativo", true)
-      .order("posicao", { ascending: true }),
-    supabase
-      .from("banners")
-      .select("id, imagem_url, link")
-      .eq("loja_id", loja.id)
-      .order("posicao", { ascending: true }),
-  ]);
+  if (!tenant) return null;
 
-  return { ...loja, produtos: produtos ?? [], banners: banners ?? [] } as LojaPublica;
+  const [{ data: settings }, { data: sections }, { data: categorias }, { data: colecoes }, { data: produtos }] =
+    await Promise.all([
+      supabase
+        .from("tenant_settings")
+        .select("theme, contact, social, menus, footer, checkout")
+        .eq("tenant_id", tenant.id)
+        .maybeSingle(),
+      supabase
+        .from("tenant_sections")
+        .select("kind, position, enabled, data")
+        .eq("tenant_id", tenant.id)
+        .order("position", { ascending: true }),
+      supabase
+        .from("categories")
+        .select("id, slug, name, image_url, position")
+        .eq("tenant_id", tenant.id)
+        .eq("is_active", true)
+        .order("position", { ascending: true }),
+      supabase
+        .from("collections")
+        .select("id, slug, name, image_url, position")
+        .eq("tenant_id", tenant.id)
+        .eq("is_active", true)
+        .order("position", { ascending: true }),
+      supabase
+        .from("products")
+        .select(
+          "id, slug, title, description, price_cents, compare_at_cents, image_url, is_featured, position, category_id, collection_id, product_images(url, alt, position), product_variants(id, title, price_cents, position), inventory(quantity, track)",
+        )
+        .eq("tenant_id", tenant.id)
+        .eq("is_active", true)
+        .order("position", { ascending: true }),
+    ]);
+
+  const theme = obj(settings?.theme);
+  const contact = obj(settings?.contact);
+  const social = obj(settings?.social);
+  const checkout = obj(settings?.checkout);
+  const footer = obj(settings?.footer);
+
+  const secoes = (sections ?? []).map((s) => ({
+    kind: s.kind,
+    position: s.position,
+    enabled: s.enabled,
+    data: obj(s.data),
+  }));
+  const secao = (kind: string) => secoes.find((s) => s.kind === kind && s.enabled) ?? null;
+
+  const announcement = secao("announcement");
+  const hero = secao("hero");
+  const editorial = secao("editorial");
+
+  const banners: LojaPublica["banners"] = [];
+  const heroImg = str(hero?.data["image"]);
+  if (heroImg) banners.push({ id: "hero", imagem_url: heroImg, link: null });
+  const editorialImg = str(editorial?.data["image"]);
+  if (editorialImg) banners.push({ id: "editorial", imagem_url: editorialImg, link: null });
+
+  const listaProdutos: ProdutoPublico[] = (produtos ?? []).map((p) => {
+    const imagens = (p.product_images ?? [])
+      .slice()
+      .sort((a, b) => (a.position ?? 0) - (b.position ?? 0))
+      .map((i) => ({ url: i.url, alt: i.alt }));
+    const inv = Array.isArray(p.inventory) ? p.inventory[0] : p.inventory;
+    return {
+      id: p.id,
+      slug: p.slug,
+      titulo: p.title,
+      descricao: p.description,
+      preco_centavos: p.price_cents,
+      preco_antigo_centavos: p.compare_at_cents,
+      imagem_url: p.image_url ?? imagens[0]?.url ?? null,
+      imagens,
+      variantes: (p.product_variants ?? [])
+        .slice()
+        .sort((a, b) => (a.position ?? 0) - (b.position ?? 0))
+        .map((v) => ({ id: v.id, titulo: v.title, preco_centavos: v.price_cents })),
+      estoque: inv?.quantity ?? 0,
+      controlar_estoque: inv?.track ?? false,
+      categoria_id: p.category_id,
+      colecao_id: p.collection_id,
+      destaque: p.is_featured,
+    };
+  });
+
+  return {
+    id: tenant.id,
+    slug: tenant.slug,
+    nome: tenant.name,
+    logo_url: tenant.logo_url,
+    cor_principal: str(theme["primary"]) ?? str(theme["accent"]) ?? "#111111",
+    whatsapp: str(contact["whatsapp"]),
+    instagram: str(social["instagram"]),
+    facebook: str(social["facebook"]),
+    anuncio_topo: str(announcement?.data["text"]),
+    aviso_carrinho: str(checkout["cartNotice"]),
+    hero_titulo: str(hero?.data["title"]),
+    hero_subtitulo: str(hero?.data["subtitle"]),
+    hero_imagem: heroImg,
+    rodape_texto: str(footer["note"]),
+    tema: theme,
+    contato: contact,
+    social,
+    menus: obj(settings?.menus),
+    rodape: footer,
+    secoes,
+    categorias: (categorias ?? []).map((c) => ({
+      id: c.id,
+      slug: c.slug,
+      nome: c.name,
+      imagem: c.image_url,
+    })),
+    colecoes: (colecoes ?? []).map((c) => ({
+      id: c.id,
+      slug: c.slug,
+      nome: c.name,
+      imagem: c.image_url,
+    })),
+    produtos: listaProdutos,
+    banners,
+  };
 }
 
 export const listarLojas = createServerFn({ method: "GET" }).handler(async () => {
   const supabase = createPublicClient();
   const { data } = await supabase
-    .from("lojas")
-    .select("slug, nome, logo_url")
-    .eq("publicada", true)
+    .from("tenants")
+    .select("slug, name, logo_url")
+    .eq("status", "active")
     .order("created_at", { ascending: false })
     .limit(24);
-  return data ?? [];
+  return (data ?? []).map((t) => ({ slug: t.slug, nome: t.name, logo_url: t.logo_url }));
 });
-
-/* ---------------- Área do lojista ---------------- */
-
-export const minhaLoja = createServerFn({ method: "GET" })
-  .middleware([requireSupabaseAuth])
-  .handler(async ({ context }) => {
-    const { data: loja } = await context.supabase
-      .from("lojas")
-      .select("*")
-      .eq("owner_id", context.userId)
-      .maybeSingle();
-    if (!loja) return { loja: null, produtos: [], banners: [] };
-
-    const [{ data: produtos }, { data: banners }] = await Promise.all([
-      context.supabase
-        .from("produtos")
-        .select("*")
-        .eq("loja_id", loja.id)
-        .order("posicao", { ascending: true }),
-      context.supabase
-        .from("banners")
-        .select("*")
-        .eq("loja_id", loja.id)
-        .order("posicao", { ascending: true }),
-    ]);
-    return { loja, produtos: produtos ?? [], banners: banners ?? [] };
-  });
-
-const lojaInput = z.object({
-  slug: z.string().regex(/^[a-z0-9][a-z0-9-]{1,40}$/, "Endereço inválido (use letras minúsculas e hífen)"),
-  nome: z.string().min(1),
-  logo_url: z.string().nullable().default(null),
-  cor_principal: z.string().min(3),
-  whatsapp: z.string().nullable().default(null),
-  instagram: z.string().nullable().default(null),
-  facebook: z.string().nullable().default(null),
-  anuncio_topo: z.string().nullable().default(null),
-  aviso_carrinho: z.string().nullable().default(null),
-  hero_titulo: z.string().nullable().default(null),
-  hero_subtitulo: z.string().nullable().default(null),
-  rodape_texto: z.string().nullable().default(null),
-  publicada: z.boolean().default(true),
-});
-
-export const salvarLoja = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
-  .inputValidator((d: unknown) => lojaInput.parse(d))
-  .handler(async ({ data, context }) => {
-    const { data: existente } = await context.supabase
-      .from("lojas")
-      .select("id")
-      .eq("owner_id", context.userId)
-      .maybeSingle();
-
-    if (existente) {
-      const { error } = await context.supabase.from("lojas").update(data).eq("id", existente.id);
-      if (error) throw new Error(error.message);
-      return { id: existente.id };
-    }
-    const { data: criada, error } = await context.supabase
-      .from("lojas")
-      .insert({ ...data, owner_id: context.userId })
-      .select("id")
-      .single();
-    if (error) throw new Error(error.message);
-    return { id: criada.id };
-  });
-
-const produtoInput = z.object({
-  id: z.string().uuid().optional(),
-  titulo: z.string().min(1),
-  descricao: z.string().nullable().default(null),
-  preco_centavos: z.number().int().min(0),
-  preco_antigo_centavos: z.number().int().min(0).nullable().default(null),
-  imagem_url: z.string().nullable().default(null),
-  posicao: z.number().int().default(0),
-  ativo: z.boolean().default(true),
-  estoque: z.number().int().min(0).default(0),
-  controlar_estoque: z.boolean().default(false),
-});
-
-export const salvarProduto = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
-  .inputValidator((d: unknown) => produtoInput.parse(d))
-  .handler(async ({ data, context }) => {
-    const { data: loja } = await context.supabase
-      .from("lojas")
-      .select("id")
-      .eq("owner_id", context.userId)
-      .maybeSingle();
-    if (!loja) throw new Error("Crie sua loja antes de cadastrar produtos.");
-
-    const { id, ...campos } = data;
-    if (id) {
-      const { error } = await context.supabase.from("produtos").update(campos).eq("id", id);
-      if (error) throw new Error(error.message);
-      return { id };
-    }
-    const { data: criado, error } = await context.supabase
-      .from("produtos")
-      .insert({ ...campos, loja_id: loja.id })
-      .select("id")
-      .single();
-    if (error) throw new Error(error.message);
-    return { id: criado.id };
-  });
-
-export const apagarProduto = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
-  .inputValidator((d: unknown) => z.object({ id: z.string().uuid() }).parse(d))
-  .handler(async ({ data, context }) => {
-    const { error } = await context.supabase.from("produtos").delete().eq("id", data.id);
-    if (error) throw new Error(error.message);
-    return { ok: true };
-  });
-
-export const salvarBanner = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
-  .inputValidator((d: unknown) =>
-    z
-      .object({
-        imagem_url: z.string().min(1),
-        link: z.string().nullable().default(null),
-        posicao: z.number().int().default(0),
-      })
-      .parse(d),
-  )
-  .handler(async ({ data, context }) => {
-    const { data: loja } = await context.supabase
-      .from("lojas")
-      .select("id")
-      .eq("owner_id", context.userId)
-      .maybeSingle();
-    if (!loja) throw new Error("Crie sua loja antes de adicionar banners.");
-    const { error } = await context.supabase.from("banners").insert({ ...data, loja_id: loja.id });
-    if (error) throw new Error(error.message);
-    return { ok: true };
-  });
-
-export const apagarBanner = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
-  .inputValidator((d: unknown) => z.object({ id: z.string().uuid() }).parse(d))
-  .handler(async ({ data, context }) => {
-    const { error } = await context.supabase.from("banners").delete().eq("id", data.id);
-    if (error) throw new Error(error.message);
-    return { ok: true };
-  });
-
-/* ---------------- Pedidos ---------------- */
-
-export type PedidoItem = {
-  produto_id: string;
-  titulo: string;
-  quantidade: number;
-  preco_centavos: number;
-  subtotal_centavos: number;
-};
-
-export const listarPedidos = createServerFn({ method: "GET" })
-  .middleware([requireSupabaseAuth])
-  .handler(async ({ context }) => {
-    const { data: loja } = await context.supabase
-      .from("lojas")
-      .select("id")
-      .eq("owner_id", context.userId)
-      .maybeSingle();
-    if (!loja) return [];
-
-    const { data } = await context.supabase
-      .from("pedidos")
-      .select("*")
-      .eq("loja_id", loja.id)
-      .order("created_at", { ascending: false })
-      .limit(100);
-    return data ?? [];
-  });
-
-export const atualizarStatusPedido = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
-  .inputValidator((d: unknown) =>
-    z
-      .object({
-        id: z.string().uuid(),
-        status: z.enum(["pendente", "pago", "enviado", "concluido", "cancelado"]),
-      })
-      .parse(d),
-  )
-  .handler(async ({ data, context }) => {
-    const { error } = await context.supabase
-      .from("pedidos")
-      .update({ status: data.status })
-      .eq("id", data.id);
-    if (error) throw new Error(error.message);
-    return { ok: true };
-  });
