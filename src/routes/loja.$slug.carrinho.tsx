@@ -6,11 +6,9 @@ import { placeOrder } from "@/lib/storefront.functions";
 import { ProductThumb } from "@/components/storefront/parts";
 
 export const Route = createFileRoute("/loja/$slug/carrinho")({
-  head: ({ params }) => ({
+  head: () => ({
     meta: [
-      { title: `Sacola — ${params.slug}` },
-      { name: "description", content: `Revise os itens da sua sacola na loja ${params.slug} e finalize o pedido.` },
-      { property: "og:title", content: `Sacola — ${params.slug}` },
+      { name: "description", content: "Revise os itens da sua sacola e finalize o pedido." },
       { property: "og:description", content: "Revise sua sacola e finalize o pedido." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
