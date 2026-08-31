@@ -257,84 +257,35 @@ function Painel() {
         </CardHeader>
         <CardContent className="space-y-4">
           {!data?.loja && <p className="text-sm text-muted-foreground">Salve sua loja primeiro.</p>}
+
           {produtos.map((p) => (
-            <div key={p.id} className="flex items-center gap-3 rounded-lg border border-border p-3">
-              {preview(p.imagem_url) && (
-                <img src={preview(p.imagem_url)!} alt={p.titulo} className="h-14 w-14 rounded object-cover" />
-              )}
-              <div className="flex-1">
-                <p className="font-medium">{p.titulo}</p>
-                <p className="text-sm text-muted-foreground">
-                  R$ {(p.preco_centavos / 100).toFixed(2).replace(".", ",")}
-                </p>
-              </div>
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={async () => {
-                  await delProduto({ data: { id: p.id } });
-                  qc.invalidateQueries({ queryKey: ["minha-loja"] });
-                }}
-              >
-                Remover
-              </Button>
-            </div>
+            <ProdutoLinha
+              key={p.id}
+              produto={p as unknown as Produto}
+              upload={upload}
+              onSalvar={async (valores) => {
+                await saveProduto({ data: { ...valores, id: p.id } });
+                toast.success("Produto atualizado!");
+                qc.invalidateQueries({ queryKey: ["minha-loja"] });
+              }}
+              onRemover={async () => {
+                await delProduto({ data: { id: p.id } });
+                qc.invalidateQueries({ queryKey: ["minha-loja"] });
+              }}
+            />
           ))}
 
           {data?.loja && (
-            <form
-              className="grid gap-3 rounded-lg border border-dashed border-border p-4 sm:grid-cols-2"
-              onSubmit={async (e) => {
-                e.preventDefault();
-                const fd = new FormData(e.currentTarget as HTMLFormElement);
-                const file = fd.get("imagem") as File | null;
-                try {
-                  const imagem_url = file && file.size > 0 ? await upload(file) : null;
-                  await saveProduto({
-                    data: {
-                      titulo: String(fd.get("titulo") ?? ""),
-                      descricao: String(fd.get("descricao") ?? "") || null,
-                      preco_centavos: Math.round(Number(fd.get("preco") ?? 0) * 100),
-                      preco_antigo_centavos: fd.get("preco_antigo")
-                        ? Math.round(Number(fd.get("preco_antigo")) * 100)
-                        : null,
-                      imagem_url,
-                      posicao: produtos.length,
-                      ativo: true,
-                    },
-                  });
-                  (e.target as HTMLFormElement).reset();
-                  toast.success("Produto adicionado!");
-                  qc.invalidateQueries({ queryKey: ["minha-loja"] });
-                } catch (err) {
-                  toast.error(err instanceof Error ? err.message : "Erro ao salvar produto");
-                }
+            <ProdutoForm
+              key={`novo-${produtos.length}`}
+              posicao={produtos.length}
+              upload={upload}
+              onSalvar={async (valores) => {
+                await saveProduto({ data: valores });
+                toast.success("Produto adicionado!");
+                qc.invalidateQueries({ queryKey: ["minha-loja"] });
               }}
-            >
-              <div className="space-y-2">
-                <Label>Título</Label>
-                <Input name="titulo" required />
-              </div>
-              <div className="space-y-2">
-                <Label>Preço (R$)</Label>
-                <Input name="preco" type="number" step="0.01" min="0" required />
-              </div>
-              <div className="space-y-2">
-                <Label>Preço antigo (opcional)</Label>
-                <Input name="preco_antigo" type="number" step="0.01" min="0" />
-              </div>
-              <div className="space-y-2">
-                <Label>Foto</Label>
-                <Input name="imagem" type="file" accept="image/*" />
-              </div>
-              <div className="space-y-2 sm:col-span-2">
-                <Label>Descrição</Label>
-                <Textarea name="descricao" />
-              </div>
-              <div className="sm:col-span-2">
-                <Button type="submit">Adicionar produto</Button>
-              </div>
-            </form>
+            />
           )}
         </CardContent>
       </Card>
