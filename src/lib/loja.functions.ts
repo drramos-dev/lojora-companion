@@ -25,6 +25,8 @@ export type LojaPublica = {
     preco_centavos: number;
     preco_antigo_centavos: number | null;
     imagem_url: string | null;
+    estoque: number;
+    controlar_estoque: boolean;
   }>;
   banners: Array<{ id: string; imagem_url: string; link: string | null }>;
 };
@@ -63,7 +65,9 @@ export async function carregarLojaPublica(slug: string): Promise<LojaPublica | n
   const [{ data: produtos }, { data: banners }] = await Promise.all([
     supabase
       .from("produtos")
-      .select("id, titulo, descricao, preco_centavos, preco_antigo_centavos, imagem_url")
+      .select(
+        "id, titulo, descricao, preco_centavos, preco_antigo_centavos, imagem_url, estoque, controlar_estoque",
+      )
       .eq("loja_id", loja.id)
       .eq("ativo", true)
       .order("posicao", { ascending: true }),
@@ -163,6 +167,8 @@ const produtoInput = z.object({
   imagem_url: z.string().nullable().default(null),
   posicao: z.number().int().default(0),
   ativo: z.boolean().default(true),
+  estoque: z.number().int().min(0).default(0),
+  controlar_estoque: z.boolean().default(false),
 });
 
 export const salvarProduto = createServerFn({ method: "POST" })
