@@ -423,23 +423,32 @@ function AbaProdutos({
           const inv = estoquePorProduto.get(p.id);
           if (editando === p.id) {
             return (
-              <ProdutoForm
-                key={p.id}
-                dados={dados}
-                tenantId={tenantId}
-                upload={upload}
-                produto={p}
-                estoque={inv?.quantity ?? 0}
-                controlar={inv?.track ?? false}
-                posicao={p.position}
-                onCancelar={() => setEditando(null)}
-                onSalvar={async (v) => {
-                  await salvar({ data: { ...v, id: p.id, tenantId } });
-                  toast.success("Produto atualizado!");
-                  setEditando(null);
-                  recarregar();
-                }}
-              />
+              <div key={p.id} className="space-y-4">
+                <ProdutoForm
+                  dados={dados}
+                  tenantId={tenantId}
+                  upload={upload}
+                  produto={p}
+                  estoque={inv?.quantity ?? 0}
+                  controlar={inv?.track ?? false}
+                  posicao={p.position}
+                  onCancelar={() => setEditando(null)}
+                  onSalvar={async (v) => {
+                    await salvar({ data: { ...v, id: p.id, tenantId } });
+                    toast.success("Produto atualizado!");
+                    setEditando(null);
+                    recarregar();
+                  }}
+                />
+                <GaleriaProduto
+                  dados={dados}
+                  tenantId={tenantId}
+                  produtoId={p.id}
+                  upload={upload}
+                  recarregar={recarregar}
+                />
+                <VariantesProduto dados={dados} tenantId={tenantId} produtoId={p.id} recarregar={recarregar} />
+              </div>
             );
           }
           return (
