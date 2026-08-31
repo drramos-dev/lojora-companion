@@ -43,6 +43,12 @@ export function renderLojaHtml(template: string, loja: LojaPublica): string {
 
   let html = template;
 
+  // O cronômetro promocional não faz parte do modelo global das lojas.
+  html = html.replace(
+    /<div id="shopify-section-barra-topo-vision"[\s\S]*?(?=<div id="shopify-section-announcement-bar")/i,
+    "",
+  );
+
   // 1. Todos os caminhos relativos do espelho precisam resolver a partir da raiz.
   html = html.replace(/<head(\s[^>]*)?>/i, (m) => `${m}\n<base href="/">`);
 
