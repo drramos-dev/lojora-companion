@@ -4,12 +4,9 @@ import { ProductCard } from "@/components/storefront/parts";
 const storeApi = getRouteApi("/loja/$slug");
 
 export const Route = createFileRoute("/loja/$slug/")({
-  head: ({ params }) => ({
+  head: () => ({
+    // Título, descrição e og:* vêm do layout da loja, com os dados do tenant.
     meta: [
-      { title: `${params.slug} — loja online` },
-      { name: "description", content: `Compre online na loja ${params.slug}. Produtos selecionados e entrega para todo o Brasil.` },
-      { property: "og:title", content: `${params.slug} — loja online` },
-      { property: "og:description", content: `Compre online na loja ${params.slug}.` },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
