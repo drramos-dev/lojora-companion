@@ -14,7 +14,7 @@ export function StoreHeader({
 }: {
   tenant: StoreTenant;
   categories: StoreCategory[];
-  menu?: MenuLink[];
+  menu?: MenuLink[] | undefined;
 }) {
   const cart = useCart();
   const { openCart, toggleSearch, searchOpen, closeSearch, store } = useStore();
