@@ -106,10 +106,30 @@ export function renderLojaHtml(template: string, loja: LojaPublica): string {
 @media screen and (max-width:400px){#shopify-section-announcement-bar .announcement-bar__message,#shopify-section-announcement-bar .announcement-bar__message p{font-size:10px!important}}
 </style>`;
 
-  // 0. Marca o HTML como render de tenant (o guard do template estático usa isto).
+  // 0. Substitui, ainda no servidor, qualquer logo do template espelhado pela logo
+  // da loja (ou um pixel transparente). Sem isso a logo antiga aparece por um
+  // instante a cada recarregamento, antes do runtime rodar.
+  const PIXEL =
+    "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+  const BAG_ICON =
+    "data:image/svg+xml;utf8," +
+    encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 7h12l1 14H5L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>',
+    );
+  const logoServidor = dados.logo || PIXEL;
+
+  html = html
+    .replace(/(?:\/)?cdn\/shop\/t\/106\/assets\/logo-icon-cart[^"'\s)]*/gi, BAG_ICON)
+    .replace(
+      /(?:\/)?cdn\/shop\/(?:files|t\/106\/assets)\/(?:Logotipo[^"'\s)]*|logo-karina[^"'\s)]*|logo-menu[^"'\s)]*)/gi,
+      logoServidor,
+    );
+
+  // 1. Marca o HTML como render de tenant (o guard do template estático usa isto).
   html = html.replace(/<html(\s[^>]*)?>/i, (m) =>
     m.replace(/<html/i, `<html data-lojora-tenant="${escapeHtml(loja.slug)}"`),
   );
+
 
   // 1. Todos os caminhos relativos do espelho precisam resolver a partir da raiz.
   html = html.replace(
