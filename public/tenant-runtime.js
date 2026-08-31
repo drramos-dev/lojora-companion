@@ -1137,64 +1137,21 @@
     });
   }
 
-  /** Vitrine neutra quando a loja ainda não tem conteúdo cadastrado. */
+  /**
+   * A loja mantém o template padrão completo (categorias, seções, rodapé).
+   * Apenas a vitrine de produtos fica vazia até o lojista cadastrar itens.
+   */
   function estadoVazio() {
-    var temConteudo =
-      (L.produtos || []).length ||
-      (L.categorias || []).length ||
-      (L.colecoes || []).length ||
-      (L.secoes || []).some(function (s) {
-        return s && s.enabled;
-      }) ||
-      (L.banners || []).length;
-    if (temConteudo) return;
-
-    var neutro = document.createElement("section");
-    neutro.setAttribute("data-lojora-vazio", "");
-    neutro.style.cssText = "padding:80px 20px;text-align:center";
-    neutro.innerHTML =
-      '<h1 style="font-size:24px;margin:0 0 12px"></h1><p style="opacity:.7;margin:0">Nenhum produto cadastrado</p>';
-    neutro.querySelector("h1").textContent = L.nome || "";
-
-    var main = document.querySelector("main") || document.querySelector("#MainContent");
-    if (main) {
-      main.innerHTML = "";
-      main.appendChild(neutro);
-    } else {
-      var header = document.querySelector("#shopify-section-header");
-      if (header && header.parentNode) header.parentNode.insertBefore(neutro, header.nextSibling);
-      else document.body.appendChild(neutro);
+    if ((L.produtos || []).length) return;
+    var grades = document.querySelectorAll(".product-grid, .grid--products, .collection__products");
+    for (var i = 0; i < grades.length; i++) {
+      var g = grades[i];
+      if (g.querySelector("[data-lojora-vazio]")) continue;
+      g.innerHTML =
+        '<p data-lojora-vazio style="grid-column:1/-1;padding:40px 0;text-align:center;opacity:.7">Nenhum produto cadastrado</p>';
     }
-    // Nenhuma mídia herdada de outra loja pode permanecer no DOM da vitrine vazia.
-    MODO_VAZIO = true;
-    limparMidiaExterna(document.documentElement);
-    var passes = 0;
-    var timer = setInterval(function () {
-      limparMidiaExterna(document.documentElement);
-      if (++passes > 10) clearInterval(timer);
-    }, 400);
-    if (!L.anuncio) {
-      each(document, "#shopify-section-announcement-bar", function (el) {
-        el.remove();
-      });
-    }
-    // Qualquer seção herdada fora do <main> também some.
-    each(document, '[id^="shopify-section"]', function (sec) {
-      if (/header|announcement/i.test(sec.id)) return;
-      if (main && main.contains(sec)) return;
-      sec.remove();
-    });
-    // Rodapé: sem dados de contato/rodapé configurados, nada herdado permanece.
-    each(document, "footer", function (footer) {
-      each(footer, ".footer__item, .footer__item-list, .footer__blocks", function (el) {
-        el.remove();
-      });
-      each(footer, ".footer__aside-item, .footer__payment-methods, .footer__copyright", function (el) {
-        el.remove();
-      });
-    });
-
   }
+
 
   function aplicarRodape() {
     var cfg = L.rodapeConfig || {};
