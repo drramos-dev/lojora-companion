@@ -615,10 +615,11 @@
     nos.forEach(function (textNode) {
       var parent = textNode.parentElement;
       if (!parent || parent.closest("script, style")) return;
-      if (!/karina/i.test(textNode.nodeValue || "")) return;
+      if (!/karina|lojora/i.test(textNode.nodeValue || "")) return;
       textNode.nodeValue = textNode.nodeValue
         .replace(/karina\s+pratas(\s+comercio\s+de\s+joias\s+ltda)?/gi, L.nome)
-        .replace(/karina/gi, L.nome);
+        .replace(/karina/gi, L.nome)
+        .replace(/lojora/gi, L.nome);
     });
     // JSON-LD e metadados não podem apontar para o domínio de referência.
     each(document, 'script[type="application/ld+json"]', function (sc) {
