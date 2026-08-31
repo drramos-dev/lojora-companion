@@ -2,9 +2,10 @@ import type { LojaPublica } from "./loja.functions";
 
 export function assetUrl(value: string | null | undefined): string | null {
   if (!value) return null;
-  if (/^https?:\/\//i.test(value) || value.startsWith("//")) return value;
+  if (/^https?:\/\//i.test(value) || value.startsWith("//") || value.startsWith("/")) return value;
   return `/api/public/img/${value.split("/").map(encodeURIComponent).join("/")}`;
 }
+
 
 function escapeHtml(v: string) {
   return v.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
