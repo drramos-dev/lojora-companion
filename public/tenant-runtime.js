@@ -51,6 +51,23 @@
     });
   }
 
+  function logoFallback(classeExtra) {
+    var span = document.createElement("span");
+    span.className = "lojora-logo-fallback" + (classeExtra ? " " + classeExtra : "");
+    span.setAttribute("role", "img");
+    span.setAttribute("aria-label", L.nome);
+    span.textContent = L.nome;
+    return span;
+  }
+
+  function logoInicial() {
+    var span = document.createElement("span");
+    span.className = "lojora-logo-inicial";
+    span.setAttribute("aria-label", L.nome);
+    span.textContent = (L.nome || "L").trim().charAt(0).toUpperCase() || "L";
+    return span;
+  }
+
   function aplicarMarca() {
     var layout = document.createElement("style");
     layout.textContent =
