@@ -17,11 +17,6 @@ export default defineConfig({
       // O espelho estático em public/ não inclui os assets de CDN; faz proxy
       // desses prefixos para os hosts originais durante o preview.
       proxy: {
-        "/cdn": {
-          target: "https://www.karinapratas.com.br",
-          changeOrigin: true,
-          secure: true,
-        },
         "/cdn.shopify.com": {
           target: "https://cdn.shopify.com",
           changeOrigin: true,
