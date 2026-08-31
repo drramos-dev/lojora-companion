@@ -1377,6 +1377,18 @@ export type Database = {
         Args: { _name: string; _plan_code?: string; _slug: string }
         Returns: string
       }
+      criar_pedido_atomico: {
+        Args: {
+          _cliente_email?: string
+          _cliente_nome?: string
+          _cliente_telefone?: string
+          _forma_pagamento: string
+          _itens: Json
+          _observacao?: string
+          _tenant_id: string
+        }
+        Returns: Json
+      }
       current_tenant_role: {
         Args: { _tenant_id: string; _user_id?: string }
         Returns: Database["public"]["Enums"]["tenant_role"]
