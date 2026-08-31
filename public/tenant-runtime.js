@@ -711,10 +711,17 @@
       return contatoConfigurado(url.href) ? url.href : HOME;
     }
     var caminho = url.pathname.replace(/\/+$/, "");
+    // Categorias do template (/collections/aneis.html) viram filtro da vitrine.
+    var mCol = caminho.match(/\/collections\/([^/]+?)(?:\.html)?$/i);
+    if (mCol) {
+      return mCol[1].toLowerCase() === "all" ? HOME : HOME + "?categoria=" + encodeURIComponent(mCol[1]);
+    }
     if (caminho === HOME) return HOME + url.search + url.hash;
     if (caminho.indexOf(HOME + "/produto/") === 0) return caminho + url.search + url.hash;
     return HOME;
   }
+
+  var BANNER_PADRAO = "/banners/banner-padrao.jpg";
 
   var MODO_VAZIO = false;
 
@@ -926,12 +933,9 @@
   function aplicarHero() {
     var bloco = document.querySelector(SEC.hero);
     if (!bloco) return;
-    var d = dadosSecao("hero");
-    var imagem = (d && d.image) || L.heroImagem;
-    if (!d || !imagem) {
-      ocultar(bloco);
-      return;
-    }
+    var d = dadosSecao("hero") || {};
+    // Sem banner próprio, a loja usa o banner genérico da Lojora.
+    var imagem = d.image || L.heroImagem || BANNER_PADRAO;
     var slides = ajustarItens(bloco, "slide-show-item, .slideshow__slide", 1);
     slides.forEach(function (slide) {
       each(slide, "img", function (img) {
@@ -1139,6 +1143,42 @@
    * A loja mantém o template padrão completo (categorias, seções, rodapé).
    * Apenas a vitrine de produtos fica vazia até o lojista cadastrar itens.
    */
+  /** Categoria selecionada via ?categoria= (menu fixo ou categorias da loja). */
+  function categoriaAtual() {
+    var p = null;
+    try {
+      p = new URLSearchParams(window.location.search).get("categoria");
+    } catch (e) {}
+    if (!p) return null;
+    var achada = null;
+    (L.categorias || []).forEach(function (c) {
+      if (c.slug === p) achada = c;
+    });
+    return {
+      slug: p,
+      id: achada ? achada.id : null,
+      nome: achada ? achada.nome : p.replace(/-/g, " "),
+    };
+  }
+
+  var CATEGORIA = null;
+
+  function aplicarCategoriaAtual() {
+    CATEGORIA = categoriaAtual();
+    if (!CATEGORIA) return;
+    L.produtos = (L.produtos || []).filter(function (prod) {
+      return CATEGORIA.id && prod.categoriaId === CATEGORIA.id;
+    });
+    var alvo = document.querySelector("main") || document.body;
+    var faixa = document.createElement("section");
+    faixa.setAttribute("data-lojora-categoria", "");
+    faixa.style.cssText = "padding:28px 20px 8px;text-align:center";
+    faixa.innerHTML =
+      '<h1 style="margin:0;font-size:26px;letter-spacing:.06em;text-transform:uppercase"></h1>';
+    faixa.querySelector("h1").textContent = CATEGORIA.nome;
+    alvo.insertBefore(faixa, alvo.firstChild);
+  }
+
   function estadoVazio() {
     if ((L.produtos || []).length) return;
     var grades = document.querySelectorAll(".product-grid, .grid--products, .collection__products");
@@ -1146,7 +1186,7 @@
       var g = grades[i];
       if (g.querySelector("[data-lojora-vazio]")) continue;
       g.innerHTML =
-        '<p data-lojora-vazio style="grid-column:1/-1;padding:40px 0;text-align:center;opacity:.7">Nenhum produto cadastrado</p>';
+        '<p data-lojora-vazio style="grid-column:1/-1;padding:40px 0;text-align:center;opacity:.7">' + (CATEGORIA ? "Nenhum produto nesta categoria" : "Nenhum produto cadastrado") + '</p>';
     }
   }
 
@@ -1225,6 +1265,14 @@
       img.alt = "";
       // Sem a imagem original disponível localmente, o bloco inteiro sai da
       // vitrine — o lojista publica os próprios banners pelo painel.
+      // O banner do topo nunca some: recebe o banner genérico da Lojora.
+      if (img.closest('[id$="__slideshow"], slide-show, .slideshow')) {
+        img.removeAttribute("sizes");
+        img.src = BANNER_PADRAO;
+        img.style.objectFit = "cover";
+        img.style.width = "100%";
+        return;
+      }
       var bloco =
         img.closest("[data-lojora-secao], .banner-collage__item, .slideshow__slide, .banner, .image-with-text, .multicolumn-card, .card") ||
         img.closest("[id^='shopify-section']");
@@ -1259,6 +1307,7 @@
       aplicarBanners();
       if (L.produto) aplicarPaginaProduto();
       else {
+        aplicarCategoriaAtual();
         aplicarSecoes();
         aplicarProdutos();
         estadoVazio();
