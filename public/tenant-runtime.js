@@ -1212,7 +1212,43 @@
     aplicarRodape();
   }
 
+  /**
+   * O projeto não usa mais nenhuma imagem hospedada fora da Lojora.
+   * Toda imagem do template que não existir localmente vira um bloco neutro,
+   * preservando o layout até o lojista subir a própria foto.
+   */
+  function neutralizarImagensQuebradas() {
+    function tratar(img) {
+      if (img.getAttribute("data-lojora-placeholder") === "1") return;
+      img.setAttribute("data-lojora-placeholder", "1");
+      img.removeAttribute("srcset");
+      img.removeAttribute("src");
+      img.alt = "";
+      img.style.background = "#f0f0f0";
+      img.style.objectFit = "cover";
+      if (!img.getAttribute("width") && !img.style.minHeight) img.style.minHeight = "120px";
+      img.style.width = img.style.width || "100%";
+    }
+    function ligar(img) {
+      if (img.complete && img.naturalWidth === 0 && img.currentSrc) tratar(img);
+      img.addEventListener("error", function () {
+        tratar(img);
+      });
+    }
+    each(document, "img", ligar);
+    new MutationObserver(function (muts) {
+      muts.forEach(function (m) {
+        Array.prototype.forEach.call(m.addedNodes, function (n) {
+          if (n.nodeType !== 1) return;
+          if (n.tagName === "IMG") ligar(n);
+          else each(n, "img", ligar);
+        });
+      });
+    }).observe(document.documentElement, { childList: true, subtree: true });
+  }
+
   function run() {
+    neutralizarImagensQuebradas();
     try {
       each(document, "#shopify-section-barra-topo-vision", function (timer) { timer.remove(); });
       corrigirLinksHome();
