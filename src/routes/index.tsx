@@ -71,7 +71,7 @@ function Landing() {
             <h2 className="mb-4 text-xs font-semibold uppercase tracking-[0.25em] text-muted-foreground">Lojas na plataforma</h2>
             <div className="grid gap-3 md:grid-cols-3">
               {stores.map((s) => (
-                <Link key={s.slug} to="/loja/$slug" params={{ slug: s.slug }} className="rounded-lg border border-border p-5 hover:bg-muted/40">
+                <Link key={s.slug} to="/$slug" params={{ slug: s.slug }} className="rounded-lg border border-border p-5 hover:bg-muted/40">
                   <p className="font-medium">{s.name}</p>
                   <p className="mt-1 text-xs text-muted-foreground">{s.description ?? `/${s.slug}`}</p>
                 </Link>
