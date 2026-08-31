@@ -149,6 +149,13 @@
     each2(card, "button", function (b) {
       b.type = "button";
       b.removeAttribute("aria-controls");
+      if (p.esgotado) {
+        b.textContent = "ESGOTADO";
+        b.disabled = true;
+        b.style.opacity = "0.6";
+        b.style.cursor = "not-allowed";
+        return;
+      }
       b.onclick = function () {
         var l = waLink("Olá! Quero comprar: " + p.titulo + " (" + brl(p.preco) + ")");
         if (l) window.open(l, "_blank");
