@@ -76,18 +76,20 @@ function str(value: unknown): string | null {
 }
 
 /** Resolve o slug pedido (ou um alias antigo) para o tenant canônico. */
+type TenantBase = {
+  id: string;
+  slug: string;
+  name: string;
+  logo_url: string | null;
+  description: string | null;
+  status: string;
+};
+
 export async function carregarLojaPublica(slugPedido: string): Promise<LojaPublica | null> {
   const supabase = createPublicClient();
 
   const colunas = "id, slug, name, logo_url, description, status";
-  let tenant: {
-    id: string;
-    slug: string;
-    name: string;
-    logo_url: string | null;
-    description: string | null;
-    status: string;
-  } | null = null;
+  let tenant: TenantBase | null = null;
 
   const direto = await supabase
     .from("tenants")
@@ -95,7 +97,7 @@ export async function carregarLojaPublica(slugPedido: string): Promise<LojaPubli
     .eq("slug", slugPedido)
     .eq("status", "active")
     .maybeSingle();
-  tenant = direto.data as typeof tenant;
+  tenant = (direto.data as TenantBase | null) ?? null;
 
   if (!tenant) {
     const { data: alias } = await supabase
@@ -110,7 +112,7 @@ export async function carregarLojaPublica(slugPedido: string): Promise<LojaPubli
       .eq("id", alias.tenant_id)
       .eq("status", "active")
       .maybeSingle();
-    tenant = viaAlias.data as typeof tenant;
+    tenant = (viaAlias.data as TenantBase | null) ?? null;
   }
 
   if (!tenant) return null;
