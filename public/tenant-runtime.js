@@ -1097,6 +1097,15 @@
     if (main) {
       main.innerHTML = "";
       main.appendChild(neutro);
+    } else {
+      var header = document.querySelector("#shopify-section-header");
+      if (header && header.parentNode) header.parentNode.insertBefore(neutro, header.nextSibling);
+      else document.body.appendChild(neutro);
+    }
+    if (!L.anuncio) {
+      each(document, "#shopify-section-announcement-bar", function (el) {
+        el.remove();
+      });
     }
     // Qualquer seção herdada fora do <main> também some.
     each(document, '[id^="shopify-section"]', function (sec) {
