@@ -59,97 +59,44 @@ export const Route = createFileRoute("/api/public/pedidos")({
         }
         if (!tenant) return Response.json({ error: "Loja não encontrada" }, { status: 404 });
 
-        const [{ data: settings }, { data: produtos }] = await Promise.all([
-          supabaseAdmin.from("tenant_settings").select("contact").eq("tenant_id", tenant.id).maybeSingle(),
-          supabaseAdmin
-            .from("products")
-            .select("id, title, price_cents, is_active, inventory(quantity, track)")
-            .eq("tenant_id", tenant.id)
-            .in(
-              "id",
-              input.itens.map((i) => i.id),
-            ),
-        ]);
+        const { data: settings } = await supabaseAdmin
+          .from("tenant_settings")
+          .select("contact")
+          .eq("tenant_id", tenant.id)
+          .maybeSingle();
 
-        const encontrados = produtos ?? [];
-        const itens: Array<{
-          product_id: string;
-          title: string;
-          quantity: number;
-          unit_price_cents: number;
-        }> = [];
+        // Pedido + itens + baixa de estoque em uma única transação com bloqueio de linha.
+        const args: Record<string, unknown> = {
+          _tenant_id: tenant.id,
+          _itens: input.itens,
+          _forma_pagamento: input.forma_pagamento,
+        };
+        if (input.cliente_nome) args["_cliente_nome"] = input.cliente_nome;
+        if (input.cliente_telefone) args["_cliente_telefone"] = input.cliente_telefone;
+        if (input.cliente_email) args["_cliente_email"] = input.cliente_email;
+        if (input.observacao) args["_observacao"] = input.observacao;
 
-        for (const item of input.itens) {
-          const p = encontrados.find((x) => x.id === item.id);
-          if (!p || !p.is_active) continue;
-          const inv = Array.isArray(p.inventory) ? p.inventory[0] : p.inventory;
-          const controla = inv?.track ?? false;
-          const disponivel = inv?.quantity ?? 0;
-          if (controla && disponivel <= 0) continue;
-          const quantity = controla && disponivel < item.quantidade ? disponivel : item.quantidade;
-          if (quantity < 1) continue;
-          // Preço sempre calculado no servidor.
-          itens.push({ product_id: p.id, title: p.title, quantity, unit_price_cents: p.price_cents });
-        }
+        const { data: resultado, error } = await supabaseAdmin.rpc(
+          "criar_pedido_atomico",
+          args as never,
+        );
 
-        if (!itens.length) {
-          return Response.json({ error: "Nenhum item disponível para compra" }, { status: 400 });
-        }
-
-        const total = itens.reduce((s, i) => s + i.unit_price_cents * i.quantity, 0);
-        const numero = `#${Date.now().toString().slice(-8)}`;
-
-        const { data: pedido, error } = await supabaseAdmin
-          .from("orders")
-          .insert({
-            tenant_id: tenant.id,
-            number: numero,
-            status: "pendente",
-            total_cents: total,
-            contact_email: input.cliente_email ?? null,
-            shipping: {
-              nome: input.cliente_nome ?? null,
-              telefone: input.cliente_telefone ?? null,
-              observacao: input.observacao ?? null,
-              forma_pagamento: input.forma_pagamento,
-            },
-          })
-          .select("id, number, total_cents")
-          .single();
+        const pedido = resultado as {
+          number: string;
+          total_cents: number;
+          itens: Array<{ title: string; quantity: number; unit_price_cents: number }>;
+        } | null;
 
         if (error || !pedido) {
-          return Response.json({ error: "Não foi possível registrar o pedido" }, { status: 500 });
+          const semEstoque = String(error?.message ?? "").includes("nenhum item disponível");
+          return Response.json(
+            { error: semEstoque ? "Nenhum item disponível para compra" : "Não foi possível registrar o pedido" },
+            { status: semEstoque ? 400 : 500 },
+          );
         }
 
-        const { error: erroItens } = await supabaseAdmin.from("order_items").insert(
-          itens.map((i) => ({
-            tenant_id: tenant!.id,
-            order_id: pedido.id,
-            product_id: i.product_id,
-            title: i.title,
-            quantity: i.quantity,
-            unit_price_cents: i.unit_price_cents,
-          })),
-        );
-        if (erroItens) {
-          return Response.json({ error: "Não foi possível registrar os itens" }, { status: 500 });
-        }
-
-        // Baixa de estoque somente para itens controlados
-        await Promise.all(
-          itens.map(async (i) => {
-            const p = encontrados.find((x) => x.id === i.product_id);
-            const inv = p && (Array.isArray(p.inventory) ? p.inventory[0] : p.inventory);
-            if (!inv?.track) return;
-            await supabaseAdmin
-              .from("inventory")
-              .update({ quantity: Math.max(0, (inv.quantity ?? 0) - i.quantity) })
-              .eq("product_id", i.product_id)
-              .eq("tenant_id", tenant!.id);
-          }),
-        );
-
-        const linhas = itens
+        const total = pedido.total_cents;
+        const linhas = pedido.itens
           .map(
             (i) =>
               `• ${i.quantity}x ${i.title} — R$ ${((i.unit_price_cents * i.quantity) / 100)

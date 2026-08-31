@@ -16,9 +16,25 @@ type Supa = SupabaseClient<Database>;
 const uuid = z.string().uuid();
 const slugRe = /^[a-z0-9][a-z0-9-]{1,60}$/;
 
+const PAPEIS_GESTAO = ["owner", "admin", "manager", "editor"] as const;
+
+/**
+ * Permissão via tenant_members + RLS (o usuário só enxerga as próprias filiações).
+ * Não depende de RPC, que exige EXECUTE explícito e bloqueava o salvamento.
+ */
 async function assertManage(supabase: Supa, tenantId: string) {
-  const { data, error } = await supabase.rpc("can_manage_tenant", { _tenant_id: tenantId });
-  if (error || data !== true) throw new Error("Sem permissão para administrar esta loja.");
+  const { data: auth } = await supabase.auth.getUser();
+  const userId = auth?.user?.id;
+  if (!userId) throw new Error("Sessão expirada. Entre novamente.");
+  const { data, error } = await supabase
+    .from("tenant_members")
+    .select("role")
+    .eq("tenant_id", tenantId)
+    .eq("user_id", userId)
+    .maybeSingle();
+  if (error || !data || !(PAPEIS_GESTAO as readonly string[]).includes(data.role)) {
+    throw new Error("Sem permissão para administrar esta loja.");
+  }
 }
 
 const jsonRecord = z.record(z.string(), z.unknown());

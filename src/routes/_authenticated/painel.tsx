@@ -7,6 +7,8 @@ import { Edit2, ExternalLink, Loader2, Plus, Trash2 } from "lucide-react";
 
 import {
   apagarCategoria,
+  apagarImagemProduto,
+  apagarVariante,
   apagarColecao,
   apagarCupom,
   apagarProdutoTenant,
@@ -21,7 +23,9 @@ import {
   salvarConfiguracoes,
   salvarCupom,
   salvarIdentidade,
+  salvarImagemProduto,
   salvarProdutoTenant,
+  salvarVariante,
   salvarSecao,
 } from "@/lib/painel.functions";
 
@@ -423,23 +427,32 @@ function AbaProdutos({
           const inv = estoquePorProduto.get(p.id);
           if (editando === p.id) {
             return (
-              <ProdutoForm
-                key={p.id}
-                dados={dados}
-                tenantId={tenantId}
-                upload={upload}
-                produto={p}
-                estoque={inv?.quantity ?? 0}
-                controlar={inv?.track ?? false}
-                posicao={p.position}
-                onCancelar={() => setEditando(null)}
-                onSalvar={async (v) => {
-                  await salvar({ data: { ...v, id: p.id, tenantId } });
-                  toast.success("Produto atualizado!");
-                  setEditando(null);
-                  recarregar();
-                }}
-              />
+              <div key={p.id} className="space-y-4">
+                <ProdutoForm
+                  dados={dados}
+                  tenantId={tenantId}
+                  upload={upload}
+                  produto={p}
+                  estoque={inv?.quantity ?? 0}
+                  controlar={inv?.track ?? false}
+                  posicao={p.position}
+                  onCancelar={() => setEditando(null)}
+                  onSalvar={async (v) => {
+                    await salvar({ data: { ...v, id: p.id, tenantId } });
+                    toast.success("Produto atualizado!");
+                    setEditando(null);
+                    recarregar();
+                  }}
+                />
+                <GaleriaProduto
+                  dados={dados}
+                  tenantId={tenantId}
+                  produtoId={p.id}
+                  upload={upload}
+                  recarregar={recarregar}
+                />
+                <VariantesProduto dados={dados} tenantId={tenantId} produtoId={p.id} recarregar={recarregar} />
+              </div>
             );
           }
           return (
@@ -650,6 +663,172 @@ function ProdutoForm({
         </button>
       </div>
     </form>
+  );
+}
+
+function GaleriaProduto({
+  dados,
+  tenantId,
+  produtoId,
+  upload,
+  recarregar,
+}: {
+  dados: Dados;
+  tenantId: string;
+  produtoId: string;
+  upload: Upload;
+  recarregar: () => void;
+}) {
+  const salvarImagem = useServerFn(salvarImagemProduto);
+  const apagarImagem = useServerFn(apagarImagemProduto);
+  const [enviando, setEnviando] = useState(false);
+  const imagens = dados.images.filter((i) => i.product_id === produtoId);
+
+  return (
+    <div className={`${ui.panel} space-y-4`}>
+      <h3 className="font-serif text-xs uppercase tracking-[0.3em] text-white">Galeria de fotos</h3>
+      <div className="flex flex-wrap gap-3">
+        {imagens.map((img) => (
+          <div key={img.id} className="relative">
+            {midia(img.url) && <img src={midia(img.url)!} alt={img.alt ?? ""} className="h-20 w-20 object-cover" />}
+            <button
+              type="button"
+              aria-label="Remover foto"
+              className="absolute -right-2 -top-2 bg-black p-1 text-white/60 hover:text-red-400"
+              onClick={async () => {
+                await apagarImagem({ data: { tenantId, id: img.id } });
+                recarregar();
+              }}
+            >
+              <Trash2 className="size-3.5" />
+            </button>
+          </div>
+        ))}
+        {!imagens.length && <p className={ui.micro}>Nenhuma foto adicional.</p>}
+      </div>
+      <label className={`${ui.secondary} inline-flex cursor-pointer`}>
+        {enviando ? "Enviando..." : "Adicionar foto"}
+        <input
+          type="file"
+          accept="image/*"
+          className="hidden"
+          onChange={async (e) => {
+            const f = e.target.files?.[0];
+            if (!f) return;
+            setEnviando(true);
+            try {
+              const url = await upload(f);
+              if (url) {
+                await salvarImagem({
+                  data: { tenantId, product_id: produtoId, url, alt: null, position: imagens.length },
+                });
+                toast.success("Foto adicionada!");
+                recarregar();
+              }
+            } catch (err) {
+              toast.error(err instanceof Error ? err.message : "Falha no envio");
+            } finally {
+              setEnviando(false);
+            }
+          }}
+        />
+      </label>
+    </div>
+  );
+}
+
+function VariantesProduto({
+  dados,
+  tenantId,
+  produtoId,
+  recarregar,
+}: {
+  dados: Dados;
+  tenantId: string;
+  produtoId: string;
+  recarregar: () => void;
+}) {
+  const salvar = useServerFn(salvarVariante);
+  const apagar = useServerFn(apagarVariante);
+  const variantes = dados.variants.filter((v) => v.product_id === produtoId);
+  const [titulo, setTitulo] = useState("");
+  const [sku, setSku] = useState("");
+  const [preco, setPreco] = useState("");
+  const [salvando, setSalvando] = useState(false);
+
+  return (
+    <div className={`${ui.panel} space-y-4`}>
+      <h3 className="font-serif text-xs uppercase tracking-[0.3em] text-white">Variantes</h3>
+      <div className="space-y-2">
+        {variantes.map((v) => (
+          <div key={v.id} className={ui.row}>
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-sm text-white">{v.title}</p>
+              <p className={`mt-1 ${ui.micro}`}>
+                {v.sku ? `${v.sku} · ` : ""}
+                {v.price_cents != null ? brl(v.price_cents) : "preço do produto"}
+              </p>
+            </div>
+            <button
+              type="button"
+              aria-label="Excluir variante"
+              className="text-white/40 hover:text-red-400"
+              onClick={async () => {
+                await apagar({ data: { tenantId, id: v.id } });
+                recarregar();
+              }}
+            >
+              <Trash2 className="size-4" />
+            </button>
+          </div>
+        ))}
+        {!variantes.length && <p className={ui.micro}>Nenhuma variante cadastrada.</p>}
+      </div>
+      <div className="grid gap-3 md:grid-cols-4">
+        <input className={ui.input} placeholder="Nome (ex.: Aro 18)" value={titulo} onChange={(e) => setTitulo(e.target.value)} />
+        <input className={ui.input} placeholder="SKU" value={sku} onChange={(e) => setSku(e.target.value)} />
+        <input
+          className={ui.input}
+          type="number"
+          step="0.01"
+          min="0"
+          placeholder="Preço (opcional)"
+          value={preco}
+          onChange={(e) => setPreco(e.target.value)}
+        />
+        <button
+          type="button"
+          className={ui.primary}
+          disabled={salvando || !titulo.trim()}
+          onClick={async () => {
+            setSalvando(true);
+            try {
+              await salvar({
+                data: {
+                  tenantId,
+                  product_id: produtoId,
+                  title: titulo.trim(),
+                  sku: sku.trim() || null,
+                  price_cents: preco ? Math.round(Number(preco) * 100) : null,
+                  position: variantes.length,
+                },
+              });
+              setTitulo("");
+              setSku("");
+              setPreco("");
+              toast.success("Variante adicionada!");
+              recarregar();
+            } catch (err) {
+              toast.error(err instanceof Error ? err.message : "Erro ao salvar variante");
+            } finally {
+              setSalvando(false);
+            }
+          }}
+        >
+          <Plus className="size-3.5" /> Adicionar
+        </button>
+      </div>
+    </div>
   );
 }
 
