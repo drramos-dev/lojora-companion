@@ -17,12 +17,20 @@ export const Route = createFileRoute("/loja/$slug/produto/$id")({
         }
 
         const origin = new URL(request.url).origin;
-        const template = await fetch(
+        const templateResponse = await fetch(
           `${origin}/products/alianca-reta-chanfrada-anatomica-2mm-prata-950.html`,
-        ).then((response) => response.text());
+        );
+        if (!templateResponse.ok) {
+          return new Response("Modelo de produto indisponível", { status: 503 });
+        }
+        const template = await templateResponse.text();
 
         return new Response(renderProdutoHtml(template, loja, produto), {
-          headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" },
+          headers: {
+            "content-type": "text/html; charset=utf-8",
+            "cache-control": "no-store",
+            "x-lojora-template": "global-product-v1",
+          },
         });
       },
     },

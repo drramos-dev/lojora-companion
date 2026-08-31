@@ -16,10 +16,18 @@ export const Route = createFileRoute("/loja/$slug")({
         }
 
         const origin = new URL(request.url).origin;
-        const template = await fetch(`${origin}/index.html`).then((r) => r.text());
+        const templateResponse = await fetch(`${origin}/index.html`);
+        if (!templateResponse.ok) {
+          return new Response("Modelo global indisponível", { status: 503 });
+        }
+        const template = await templateResponse.text();
 
         return new Response(renderLojaHtml(template, loja), {
-          headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" },
+          headers: {
+            "content-type": "text/html; charset=utf-8",
+            "cache-control": "no-store",
+            "x-lojora-template": "global-index-v1",
+          },
         });
       },
     },
