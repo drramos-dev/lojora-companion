@@ -1169,14 +1169,20 @@
     L.produtos = (L.produtos || []).filter(function (prod) {
       return CATEGORIA.id && prod.categoriaId === CATEGORIA.id;
     });
-    var alvo = document.querySelector("main") || document.body;
+    var hero = document.querySelector(SEC.hero);
     var faixa = document.createElement("section");
     faixa.setAttribute("data-lojora-categoria", "");
-    faixa.style.cssText = "padding:28px 20px 8px;text-align:center";
+    faixa.style.cssText = "padding:40px 20px;text-align:center";
     faixa.innerHTML =
-      '<h1 style="margin:0;font-size:26px;letter-spacing:.06em;text-transform:uppercase"></h1>';
+      '<h1 style="margin:0;font-size:26px;letter-spacing:.06em;text-transform:uppercase"></h1>' +
+      '<p data-lojora-cat-vazio style="margin:16px 0 0;opacity:.7"></p>';
     faixa.querySelector("h1").textContent = CATEGORIA.nome;
-    alvo.insertBefore(faixa, alvo.firstChild);
+    faixa.querySelector("p").textContent = L.produtos.length ? "" : "Nenhum produto nesta categoria";
+    if (hero && hero.parentNode) hero.parentNode.insertBefore(faixa, hero.nextSibling);
+    else {
+      var main = document.querySelector("main") || document.body;
+      main.insertBefore(faixa, main.firstChild);
+    }
   }
 
   function estadoVazio() {
