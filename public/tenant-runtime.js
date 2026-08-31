@@ -43,8 +43,10 @@
         if (L.logo) {
           img.removeAttribute("srcset");
           img.src = L.logo;
+          img.alt = L.nome;
+        } else {
+          img.replaceWith(logoFallback("lojora-logo-fallback--rodape"));
         }
-        img.alt = L.nome;
       }
     });
   }
