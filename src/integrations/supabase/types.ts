@@ -912,8 +912,10 @@ export type Database = {
       produtos: {
         Row: {
           ativo: boolean
+          controlar_estoque: boolean
           created_at: string
           descricao: string | null
+          estoque: number
           id: string
           imagem_url: string | null
           loja_id: string
@@ -925,8 +927,10 @@ export type Database = {
         }
         Insert: {
           ativo?: boolean
+          controlar_estoque?: boolean
           created_at?: string
           descricao?: string | null
+          estoque?: number
           id?: string
           imagem_url?: string | null
           loja_id: string
@@ -938,8 +942,10 @@ export type Database = {
         }
         Update: {
           ativo?: boolean
+          controlar_estoque?: boolean
           created_at?: string
           descricao?: string | null
+          estoque?: number
           id?: string
           imagem_url?: string | null
           loja_id?: string
