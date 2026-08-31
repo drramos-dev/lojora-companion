@@ -111,17 +111,24 @@ function Painel() {
 
   const [tenantId, setTenantId] = useState<string | null>(null);
   useEffect(() => {
-    if (!tenantId && lojas?.length) setTenantId(lojas[0]!.id);
+    if (!lojas?.length) return;
+    // garante que o tenant selecionado ainda pertence ao usuário logado
+    if (!tenantId || !lojas.some((l) => l.id === tenantId)) setTenantId(lojas[0]!.id);
   }, [lojas, tenantId]);
 
-  const { data, isLoading } = useQuery({
+  const tenantValido = !!tenantId && !!lojas?.some((l) => l.id === tenantId);
+
+  const { data, isLoading, error, refetch } = useQuery({
     queryKey: ["painel", tenantId],
     queryFn: () => buscarPainel({ data: { tenantId: tenantId! } }),
-    enabled: !!tenantId,
+    enabled: tenantValido,
+    retry: false,
+    throwOnError: false,
   });
 
   const [aba, setAba] = useState<Aba>("produtos");
   const recarregar = () => qc.invalidateQueries({ queryKey: ["painel", tenantId] });
+
 
   async function upload(file: File) {
     if (!tenantId) throw new Error("Selecione uma loja");
