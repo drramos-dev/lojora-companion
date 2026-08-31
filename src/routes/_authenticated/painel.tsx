@@ -341,9 +341,6 @@ function NovaLojaForm({ onCriar }: { onCriar: (nome: string, slug: string) => Pr
       </button>
     </form>
   );
-
-    </form>
-  );
 }
 
 /* ------------------------------- Upload --------------------------------- */
