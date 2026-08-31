@@ -114,8 +114,45 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
+function useLegacyCacheCleanup() {
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const done = "lojora:legacy-cache-cleared";
+    try {
+      if (window.localStorage.getItem(done)) return;
+      window.localStorage.setItem(done, "1");
+    } catch {
+      return;
+    }
+    void (async () => {
+      try {
+        const regs = await navigator.serviceWorker?.getRegistrations?.();
+        await Promise.all((regs ?? []).map((r) => r.unregister()));
+      } catch {
+        /* noop */
+      }
+      try {
+        const keys = await window.caches?.keys?.();
+        await Promise.all((keys ?? []).map((k) => window.caches.delete(k)));
+      } catch {
+        /* noop */
+      }
+      for (const storage of [window.localStorage, window.sessionStorage]) {
+        try {
+          Object.keys(storage)
+            .filter((k) => k !== done && !k.startsWith("lojora:") && !k.startsWith("sb-"))
+            .forEach((k) => storage.removeItem(k));
+        } catch {
+          /* noop */
+        }
+      }
+    })();
+  }, []);
+}
+
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  useLegacyCacheCleanup();
 
   return (
     <QueryClientProvider client={queryClient}>
