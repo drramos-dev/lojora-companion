@@ -86,6 +86,10 @@ function Painel() {
   const delBanner = useServerFn(apagarBanner);
 
   const { data } = useQuery({ queryKey: ["minha-loja"], queryFn: () => fetchLoja() });
+  const fetchPedidos = useServerFn(listarPedidos);
+  const setStatusPedido = useServerFn(atualizarStatusPedido);
+  const { data: pedidos } = useQuery({ queryKey: ["meus-pedidos"], queryFn: () => fetchPedidos() });
+
   const [form, setForm] = useState<Form>(vazio);
   const [salvando, setSalvando] = useState(false);
 
