@@ -495,6 +495,7 @@ export type Database = {
       lojas: {
         Row: {
           anuncio_topo: string | null
+          aviso_carrinho: string | null
           cor_principal: string
           created_at: string
           facebook: string | null
@@ -513,6 +514,7 @@ export type Database = {
         }
         Insert: {
           anuncio_topo?: string | null
+          aviso_carrinho?: string | null
           cor_principal?: string
           created_at?: string
           facebook?: string | null
@@ -531,6 +533,7 @@ export type Database = {
         }
         Update: {
           anuncio_topo?: string | null
+          aviso_carrinho?: string | null
           cor_principal?: string
           created_at?: string
           facebook?: string | null
