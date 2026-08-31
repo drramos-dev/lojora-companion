@@ -72,7 +72,7 @@ function Home() {
               <div className="h-full overflow-hidden rounded-sm bg-background shadow-md">
                 <div className="flex h-10 items-center justify-center bg-brand-ink text-[10px] uppercase text-primary-foreground">Frete grátis acima de R$ 199</div>
                 <div className="border-b border-brand-line py-5 text-center font-display text-lg font-bold">SUA MARCA</div>
-                <img src="/cdn/shop/files/Design_sem_nome_73_330x.png" alt="Exemplo de produto em uma loja Lojora" className="aspect-square w-full object-cover" />
+                <img src="/cdn/shop/files/Design_sem_nome_73_330x27ce.png" alt="Exemplo de produto em uma loja Lojora" className="aspect-square w-full object-cover" />
                 <div className="space-y-2 p-5 text-center"><p className="text-xs uppercase text-muted-foreground">Coleção destaque</p><p className="font-display text-lg font-bold">Sua joia aqui</p><p className="text-sm">R$ 149,90</p></div>
               </div>
             </div>
