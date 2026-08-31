@@ -119,11 +119,26 @@ function Painel() {
   const banners = data?.banners ?? [];
 
   return (
-    <main className="mx-auto max-w-4xl space-y-8 px-6 py-10">
-      <header className="flex flex-wrap items-center justify-between gap-3">
+    <LojaShell
+      aviso={form.anuncio_topo?.trim() || "PAINEL DO LOJISTA · EDITE SUA LOJA"}
+      acao={
+        <button
+          type="button"
+          className="uppercase tracking-[0.18em]"
+          onClick={async () => {
+            await supabase.auth.signOut();
+            window.location.href = "/";
+          }}
+        >
+          Sair
+        </button>
+      }
+    >
+      <div className="mx-auto max-w-4xl space-y-8">
+      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e4e4e4] pb-5">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight">Painel da loja</h1>
-          <p className="text-sm text-muted-foreground">
+          <h1 className="text-[15px] font-medium uppercase tracking-[0.18em]">Painel da loja</h1>
+          <p className="mt-1 text-sm text-[#666]">
             {data?.loja ? (
               <a className="underline" href={`/loja/${data.loja.slug}`} target="_blank" rel="noreferrer">
                 Ver minha loja: /loja/{data.loja.slug}
@@ -133,24 +148,13 @@ function Painel() {
             )}
           </p>
         </div>
-        <div className="flex gap-2">
-          <Link to="/">
-            <Button variant="ghost" size="sm">
-              Início
-            </Button>
-          </Link>
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={async () => {
-              await supabase.auth.signOut();
-              window.location.href = "/";
-            }}
-          >
-            Sair
+        <Link to="/">
+          <Button variant="outline" size="sm">
+            Ver site
           </Button>
-        </div>
+        </Link>
       </header>
+
 
       <Card>
         <CardHeader>
