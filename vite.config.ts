@@ -12,4 +12,35 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
+  vite: {
+    server: {
+      // O espelho estático em public/ não inclui os assets de CDN; faz proxy
+      // desses prefixos para os hosts originais durante o preview.
+      proxy: {
+        "/cdn": {
+          target: "https://www.karinapratas.com.br",
+          changeOrigin: true,
+          secure: true,
+        },
+        "/cdn.shopify.com": {
+          target: "https://cdn.shopify.com",
+          changeOrigin: true,
+          secure: true,
+          rewrite: (p: string) => p.replace(/^\/cdn\.shopify\.com/, ""),
+        },
+        "/code.jquery.com": {
+          target: "https://code.jquery.com",
+          changeOrigin: true,
+          secure: true,
+          rewrite: (p: string) => p.replace(/^\/code\.jquery\.com/, ""),
+        },
+        "/cdnjs.cloudflare.com": {
+          target: "https://cdnjs.cloudflare.com",
+          changeOrigin: true,
+          secure: true,
+          rewrite: (p: string) => p.replace(/^\/cdnjs\.cloudflare\.com/, ""),
+        },
+      },
+    },
+  },
 });
