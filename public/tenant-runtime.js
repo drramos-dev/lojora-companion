@@ -123,7 +123,9 @@
     if (parcela) parcela.innerHTML = "Ou 10x de <b>" + brl(Math.round(p.preco / 10)) + "</b> sem juros";
     var label = card.querySelector(".product-item__label-list");
     if (label) {
-      if (p.precoAntigo && p.precoAntigo > p.preco) {
+      if (p.esgotado) {
+        label.innerHTML = '<span class="label">ESGOTADO</span>';
+      } else if (p.precoAntigo && p.precoAntigo > p.preco) {
         label.innerHTML =
           '<span class="label label--highlight">' +
           Math.round(((p.precoAntigo - p.preco) / p.precoAntigo) * 100) +
@@ -131,6 +133,13 @@
       } else {
         label.remove();
       }
+    }
+    if (p.controlarEstoque && !p.esgotado && p.estoque <= 5) {
+      var aviso = document.createElement("p");
+      aviso.textContent = "Últimas " + p.estoque + " unidades";
+      aviso.style.cssText = "font-size:12px;color:#b12704;margin:4px 0 0";
+      var meta = card.querySelector(".product-item-meta") || card;
+      meta.appendChild(aviso);
     }
     each2(card, "a[href]", function (a) {
       if (a.classList.contains("product-item-meta__title")) return;
