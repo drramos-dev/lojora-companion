@@ -102,6 +102,17 @@
       });
     }
 
+    // Faixa promocional do carrinho: só aparece se o lojista escrever um texto.
+    each(document, ".kp-berloque-progress", function (el) {
+      var titulo = el.querySelector(".kp-berloque-progress__title");
+      if (L.avisoCarrinho) {
+        el.style.display = "";
+        if (titulo) titulo.textContent = L.avisoCarrinho;
+      } else {
+        el.style.display = "none";
+      }
+    });
+
     if (L.heroTitulo) {
       var t = document.querySelector(".hero__title, .section-header__title");
       if (t) t.textContent = L.heroTitulo;
