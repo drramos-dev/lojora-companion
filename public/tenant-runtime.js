@@ -775,6 +775,8 @@
           return;
         }
         if (/^(mailto:|tel:)/i.test(destino)) return;
+        // Âncora dentro da própria vitrine: deixa o tema tratar (drawers, abas).
+        if (destino.indexOf(HOME + "#") === 0) return;
         var atualCompleta;
         try {
           atualCompleta = new URL(destino, window.location.origin).href;
