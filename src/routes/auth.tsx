@@ -1,9 +1,10 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
+import { Check, LockKeyhole, Store } from "lucide-react";
 
 import { supabase } from "@/integrations/supabase/client";
-import { LojaShell } from "@/components/loja-shell";
+import { PlatformShell } from "@/components/platform-shell";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -67,16 +68,26 @@ function AuthPage() {
   }
 
   return (
-    <LojaShell>
-      <div className="flex justify-center py-6">
+    <PlatformShell area="Área do lojista" action={<Button asChild variant="ghost" size="sm"><a href="/loja/lumen-semi-joias">Ver loja exemplo</a></Button>}>
+      <div className="grid min-h-[640px] overflow-hidden rounded-md border border-brand-line bg-background md:grid-cols-[.9fr_1.1fr]">
+        <aside className="hidden bg-brand-ink p-10 text-primary-foreground md:flex md:flex-col md:justify-between">
+          <div><span className="flex size-11 items-center justify-center rounded-md bg-brand-mint text-brand-ink"><Store /></span><h2 className="mt-8 font-display text-3xl font-bold">Sua loja começa no painel.</h2><p className="mt-4 leading-7 text-primary-foreground/70">Entre para editar sua marca, catálogo, estoque e banners em um só lugar.</p></div>
+          <div className="space-y-4 text-sm">{['Layout profissional pronto', 'Produtos e estoque editáveis', 'Loja otimizada para celular'].map((item) => <p key={item} className="flex items-center gap-3"><Check className="size-4 text-brand-mint" />{item}</p>)}</div>
+        </aside>
+        <div className="flex items-center justify-center p-6 sm:p-10">
         <form
           onSubmit={enviar}
-          className="w-full max-w-sm space-y-5 rounded-[8px] border border-[#e4e4e4] bg-white p-8 shadow-[0_1px_2px_rgba(0,0,0,0.04)]"
+          className="w-full max-w-sm space-y-5"
         >
-
+        <div className="flex size-10 items-center justify-center rounded-md bg-brand-mint-soft md:hidden"><LockKeyhole className="size-5" /></div>
         <div>
-          <h1 className="text-xl font-semibold">{modo === "entrar" ? "Entrar" : "Criar conta"}</h1>
-          <p className="mt-1 text-sm text-muted-foreground">Gerencie a sua loja Lojora.</p>
+          <p className="text-xs font-bold uppercase text-muted-foreground">Área do lojista</p>
+          <h1 className="mt-2 font-display text-3xl font-bold">{modo === "entrar" ? "Entre na sua conta" : "Crie sua conta"}</h1>
+          <p className="mt-2 text-sm text-muted-foreground">{modo === "entrar" ? "Acesse o dashboard para gerenciar sua loja." : "Cadastre-se para publicar sua própria loja."}</p>
+        </div>
+        <div className="grid grid-cols-2 rounded-md bg-muted p-1" aria-label="Escolha entre entrar e criar conta">
+          <Button type="button" variant={modo === "entrar" ? "default" : "ghost"} size="sm" onClick={() => setModo("entrar")}>Entrar</Button>
+          <Button type="button" variant={modo === "criar" ? "default" : "ghost"} size="sm" onClick={() => setModo("criar")}>Criar conta</Button>
         </div>
         <div className="space-y-2">
           <Label htmlFor="email">E-mail</Label>
@@ -96,17 +107,19 @@ function AuthPage() {
         <Button type="submit" className="w-full" disabled={carregando}>
           {carregando ? "Aguarde..." : modo === "entrar" ? "Entrar" : "Criar conta"}
         </Button>
-        <button
+        <Button
           type="button"
-          className="w-full text-sm text-muted-foreground underline"
+          variant="link"
+          className="w-full text-sm text-muted-foreground"
           onClick={() => setModo(modo === "entrar" ? "criar" : "entrar")}
         >
           {modo === "entrar" ? "Não tenho conta" : "Já tenho conta"}
-        </button>
+        </Button>
         {modo === "entrar" && (
-          <button
+          <Button
             type="button"
-            className="w-full text-xs text-muted-foreground underline"
+            variant="link"
+            className="w-full text-xs text-muted-foreground"
             onClick={async () => {
               if (!email) {
                 toast.error("Digite seu e-mail primeiro");
@@ -120,11 +133,12 @@ function AuthPage() {
             }}
           >
             Esqueci minha senha
-          </button>
+          </Button>
         )}
         </form>
+        </div>
       </div>
-    </LojaShell>
+    </PlatformShell>
 
   );
 }
