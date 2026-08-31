@@ -78,7 +78,7 @@ export const Route = createFileRoute("/api/public/pedidos")({
 
         const { data: resultado, error } = await supabaseAdmin.rpc(
           "criar_pedido_atomico",
-          args as Parameters<typeof supabaseAdmin.rpc<"criar_pedido_atomico">>[1],
+          args as never,
         );
 
         const pedido = resultado as {

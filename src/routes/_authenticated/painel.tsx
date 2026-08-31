@@ -7,6 +7,8 @@ import { Edit2, ExternalLink, Loader2, Plus, Trash2 } from "lucide-react";
 
 import {
   apagarCategoria,
+  apagarImagemProduto,
+  apagarVariante,
   apagarColecao,
   apagarCupom,
   apagarProdutoTenant,
@@ -21,7 +23,9 @@ import {
   salvarConfiguracoes,
   salvarCupom,
   salvarIdentidade,
+  salvarImagemProduto,
   salvarProdutoTenant,
+  salvarVariante,
   salvarSecao,
 } from "@/lib/painel.functions";
 
