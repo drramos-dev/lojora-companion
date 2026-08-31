@@ -237,3 +237,51 @@ export const apagarBanner = createServerFn({ method: "POST" })
     if (error) throw new Error(error.message);
     return { ok: true };
   });
+
+/* ---------------- Pedidos ---------------- */
+
+export type PedidoItem = {
+  produto_id: string;
+  titulo: string;
+  quantidade: number;
+  preco_centavos: number;
+  subtotal_centavos: number;
+};
+
+export const listarPedidos = createServerFn({ method: "GET" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+    const { data: loja } = await context.supabase
+      .from("lojas")
+      .select("id")
+      .eq("owner_id", context.userId)
+      .maybeSingle();
+    if (!loja) return [];
+
+    const { data } = await context.supabase
+      .from("pedidos")
+      .select("*")
+      .eq("loja_id", loja.id)
+      .order("created_at", { ascending: false })
+      .limit(100);
+    return data ?? [];
+  });
+
+export const atualizarStatusPedido = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) =>
+    z
+      .object({
+        id: z.string().uuid(),
+        status: z.enum(["pendente", "pago", "enviado", "concluido", "cancelado"]),
+      })
+      .parse(d),
+  )
+  .handler(async ({ data, context }) => {
+    const { error } = await context.supabase
+      .from("pedidos")
+      .update({ status: data.status })
+      .eq("id", data.id);
+    if (error) throw new Error(error.message);
+    return { ok: true };
+  });
