@@ -53,10 +53,19 @@ export function renderLojaHtml(template: string, loja: LojaPublica): string {
   // Toda loja, existente ou futura, parte exclusivamente do mesmo template global.
   let html = prepararTemplateGlobal(template);
 
+  const announcementGuard = `<style id="lojora-announcement-guard">
+#shopify-section-announcement-bar,#shopify-section-announcement-bar section,#shopify-section-announcement-bar .announcement-bar{height:38px!important;min-height:38px!important;max-height:38px!important;overflow:hidden!important}
+#shopify-section-announcement-bar .announcement-bar{display:flex!important;align-items:center!important;padding:0 20px!important}
+#shopify-section-announcement-bar .announcement-bar__list{width:100%!important;max-width:100%!important;height:38px!important;padding:0!important;display:grid!important;align-items:center!important;overflow:hidden!important}
+#shopify-section-announcement-bar announcement-bar-item{grid-area:1/1!important;width:100%!important;min-width:0!important;max-width:100%!important;padding:0!important;overflow:hidden!important}
+#shopify-section-announcement-bar .announcement-bar__message,#shopify-section-announcement-bar .announcement-bar__message p{display:block!important;width:100%!important;max-width:100%!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;font-size:12px!important;line-height:20px!important;letter-spacing:0!important;padding:0!important;margin:0!important;text-align:center!important}
+@media screen and (max-width:400px){#shopify-section-announcement-bar .announcement-bar__message,#shopify-section-announcement-bar .announcement-bar__message p{font-size:10px!important}}
+</style>`;
+
   // 1. Todos os caminhos relativos do espelho precisam resolver a partir da raiz.
   html = html.replace(
     /<head(\s[^>]*)?>/i,
-    (m) => `${m}\n<base href="/">\n<meta name="lojora-template" content="global-index-v1">`,
+    (m) => `${m}\n<base href="/">\n<meta name="lojora-template" content="global-index-v1">\n${announcementGuard}`,
   );
 
   // 2. Marca textual
@@ -67,7 +76,7 @@ export function renderLojaHtml(template: string, loja: LojaPublica): string {
 
   // 4. Dados + runtime de personalização
   const inject = `<script>window.__LOJA__=${JSON.stringify(dados).replace(/</g, "\\u003c")};</script>
-<script src="/tenant-runtime.js" defer></script>`;
+<script src="/tenant-runtime.js?v=header-v3" defer></script>`;
   html = html.includes("</body>")
     ? html.replace("</body>", `${inject}\n</body>`)
     : html + inject;

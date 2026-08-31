@@ -52,13 +52,27 @@
   function aplicarMarca() {
     var layout = document.createElement("style");
     layout.textContent =
+      "#shopify-section-announcement-bar,#shopify-section-announcement-bar section," +
+      "#shopify-section-announcement-bar .announcement-bar{" +
+      "height:38px!important;min-height:38px!important;max-height:38px!important;overflow:hidden!important}" +
+      "#shopify-section-announcement-bar .announcement-bar{" +
+      "display:flex!important;align-items:center!important;padding:0 20px!important}" +
+      "#shopify-section-announcement-bar .announcement-bar__list{" +
+      "width:100%!important;max-width:100%!important;height:38px!important;padding:0!important;" +
+      "display:grid!important;align-items:center!important;overflow:hidden!important}" +
+      "#shopify-section-announcement-bar announcement-bar-item{" +
+      "grid-area:1/1!important;width:100%!important;min-width:0!important;max-width:100%!important}" +
       "#shopify-section-announcement-bar .announcement-bar__message," +
       "#shopify-section-announcement-bar .announcement-bar__message p{" +
       "display:block!important;width:100%!important;max-width:100%!important;" +
       "white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;" +
-      "line-height:1.2!important;margin:0!important}" +
+      "font-size:12px!important;line-height:20px!important;letter-spacing:0!important;" +
+      "padding:0!important;margin:0!important;text-align:center!important}" +
       "#shopify-section-announcement-bar .announcement-bar__item{" +
-      "min-width:0!important;overflow:hidden!important;padding-inline:16px!important}" +
+      "min-width:0!important;overflow:hidden!important;padding:0!important}" +
+      "@media screen and (max-width:400px){" +
+      "#shopify-section-announcement-bar .announcement-bar__message," +
+      "#shopify-section-announcement-bar .announcement-bar__message p{font-size:10px!important}}" +
       "#shopify-section-header .header__logo-image{" +
       "display:block!important;width:125px!important;height:69.859375px!important;" +
       "max-width:125px!important;object-fit:contain!important}" +
