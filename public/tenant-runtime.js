@@ -1296,7 +1296,41 @@
     img.style.visibility = "visible";
   }
 
+  // Nenhuma foto do espelho original pode aparecer numa loja Lojora:
+  // toda mídia herdada do template vira uma foto genérica da plataforma.
+  function trocarMidiaTemplate() {
+    function herdada(img) {
+      var refs = (img.getAttribute("src") || "") + " " + (img.getAttribute("srcset") || "");
+      return /\/cdn\/shop\/|\/_https_\//i.test(refs);
+    }
+    function processar(img) {
+      if (img.getAttribute("data-lojora-generica") === "1") return;
+      if (!herdada(img) || ehLogo(img)) return;
+      img.setAttribute("data-lojora-generica", "1");
+      if (img.closest('[id$="__slideshow"], slide-show, .slideshow')) {
+        img.removeAttribute("srcset");
+        img.removeAttribute("sizes");
+        img.src = BANNER_PADRAO;
+        img.style.objectFit = "cover";
+        img.style.width = "100%";
+        return;
+      }
+      aplicarGenerica(img);
+    }
+    each(document, "img", processar);
+    new MutationObserver(function (muts) {
+      muts.forEach(function (m) {
+        Array.prototype.forEach.call(m.addedNodes, function (n) {
+          if (n.nodeType !== 1) return;
+          if (n.tagName === "IMG") processar(n);
+          else each(n, "img", processar);
+        });
+      });
+    }).observe(document.documentElement, { childList: true, subtree: true });
+  }
+
   function neutralizarImagensQuebradas() {
+
     function tratar(img) {
       if (img.getAttribute("data-lojora-placeholder") === "1") return;
       img.setAttribute("data-lojora-placeholder", "1");
@@ -1336,6 +1370,8 @@
 
   function run() {
     neutralizarImagensQuebradas();
+    trocarMidiaTemplate();
+
     try {
       each(document, "#shopify-section-barra-topo-vision", function (timer) { timer.remove(); });
       corrigirLinksHome();
