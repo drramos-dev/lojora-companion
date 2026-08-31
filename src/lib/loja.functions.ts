@@ -167,6 +167,8 @@ const produtoInput = z.object({
   imagem_url: z.string().nullable().default(null),
   posicao: z.number().int().default(0),
   ativo: z.boolean().default(true),
+  estoque: z.number().int().min(0).default(0),
+  controlar_estoque: z.boolean().default(false),
 });
 
 export const salvarProduto = createServerFn({ method: "POST" })
