@@ -1,0 +1,2 @@
+DELETE FROM public.produtos WHERE loja_id IN (SELECT id FROM public.lojas WHERE slug = 'lumen-semi-joias');
+DELETE FROM public.banners WHERE loja_id IN (SELECT id FROM public.lojas WHERE slug = 'lumen-semi-joias');
