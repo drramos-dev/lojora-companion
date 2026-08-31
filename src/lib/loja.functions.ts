@@ -65,7 +65,9 @@ export async function carregarLojaPublica(slug: string): Promise<LojaPublica | n
   const [{ data: produtos }, { data: banners }] = await Promise.all([
     supabase
       .from("produtos")
-      .select("id, titulo, descricao, preco_centavos, preco_antigo_centavos, imagem_url")
+      .select(
+        "id, titulo, descricao, preco_centavos, preco_antigo_centavos, imagem_url, estoque, controlar_estoque",
+      )
       .eq("loja_id", loja.id)
       .eq("ativo", true)
       .order("posicao", { ascending: true }),
