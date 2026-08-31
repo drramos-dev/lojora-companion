@@ -18,6 +18,7 @@ import { Route as LojaSlugRouteImport } from './routes/loja.$slug'
 import { Route as AuthenticatedAppSlugRouteImport } from './routes/_authenticated/app.$slug'
 import { Route as LojaSlugIndexRouteImport } from './routes/loja.$slug.index'
 import { Route as LojaSlugCarrinhoRouteImport } from './routes/loja.$slug.carrinho'
+import { Route as ApiPublicMediaSplatRouteImport } from './routes/api/public/media.$'
 import { Route as LojaSlugCategoriaCategoryRouteImport } from './routes/loja.$slug.categoria.$category'
 import { Route as LojaSlugProdutoProductRouteImport } from './routes/loja.$slug.produto.$product'
 
@@ -65,6 +66,11 @@ const LojaSlugCarrinhoRoute = LojaSlugCarrinhoRouteImport.update({
   path: '/carrinho',
   getParentRoute: () => LojaSlugRoute,
 } as any)
+const ApiPublicMediaSplatRoute = ApiPublicMediaSplatRouteImport.update({
+  id: '/api/public/media/$',
+  path: '/api/public/media/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LojaSlugCategoriaCategoryRoute =
   LojaSlugCategoriaCategoryRouteImport.update({
     id: '/categoria/$category',
@@ -86,6 +92,7 @@ export interface FileRoutesByFullPath {
   '/app/$slug': typeof AuthenticatedAppSlugRoute
   '/loja/$slug/carrinho': typeof LojaSlugCarrinhoRoute
   '/loja/$slug/': typeof LojaSlugIndexRoute
+  '/api/public/media/$': typeof ApiPublicMediaSplatRoute
   '/loja/$slug/categoria/$category': typeof LojaSlugCategoriaCategoryRoute
   '/loja/$slug/produto/$product': typeof LojaSlugProdutoProductRoute
 }
@@ -97,6 +104,7 @@ export interface FileRoutesByTo {
   '/app/$slug': typeof AuthenticatedAppSlugRoute
   '/loja/$slug/carrinho': typeof LojaSlugCarrinhoRoute
   '/loja/$slug': typeof LojaSlugIndexRoute
+  '/api/public/media/$': typeof ApiPublicMediaSplatRoute
   '/loja/$slug/categoria/$category': typeof LojaSlugCategoriaCategoryRoute
   '/loja/$slug/produto/$product': typeof LojaSlugProdutoProductRoute
 }
@@ -111,6 +119,7 @@ export interface FileRoutesById {
   '/_authenticated/app/$slug': typeof AuthenticatedAppSlugRoute
   '/loja/$slug/carrinho': typeof LojaSlugCarrinhoRoute
   '/loja/$slug/': typeof LojaSlugIndexRoute
+  '/api/public/media/$': typeof ApiPublicMediaSplatRoute
   '/loja/$slug/categoria/$category': typeof LojaSlugCategoriaCategoryRoute
   '/loja/$slug/produto/$product': typeof LojaSlugProdutoProductRoute
 }
@@ -125,6 +134,7 @@ export interface FileRouteTypes {
     | '/app/$slug'
     | '/loja/$slug/carrinho'
     | '/loja/$slug/'
+    | '/api/public/media/$'
     | '/loja/$slug/categoria/$category'
     | '/loja/$slug/produto/$product'
   fileRoutesByTo: FileRoutesByTo
@@ -136,6 +146,7 @@ export interface FileRouteTypes {
     | '/app/$slug'
     | '/loja/$slug/carrinho'
     | '/loja/$slug'
+    | '/api/public/media/$'
     | '/loja/$slug/categoria/$category'
     | '/loja/$slug/produto/$product'
   id:
@@ -149,6 +160,7 @@ export interface FileRouteTypes {
     | '/_authenticated/app/$slug'
     | '/loja/$slug/carrinho'
     | '/loja/$slug/'
+    | '/api/public/media/$'
     | '/loja/$slug/categoria/$category'
     | '/loja/$slug/produto/$product'
   fileRoutesById: FileRoutesById
@@ -158,6 +170,7 @@ export interface RootRouteChildren {
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
   LojaSlugRoute: typeof LojaSlugRouteWithChildren
+  ApiPublicMediaSplatRoute: typeof ApiPublicMediaSplatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -225,6 +238,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LojaSlugCarrinhoRouteImport
       parentRoute: typeof LojaSlugRoute
     }
+    '/api/public/media/$': {
+      id: '/api/public/media/$'
+      path: '/api/public/media/$'
+      fullPath: '/api/public/media/$'
+      preLoaderRoute: typeof ApiPublicMediaSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/loja/$slug/categoria/$category': {
       id: '/loja/$slug/categoria/$category'
       path: '/categoria/$category'
@@ -280,6 +300,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
   LojaSlugRoute: LojaSlugRouteWithChildren,
+  ApiPublicMediaSplatRoute: ApiPublicMediaSplatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
