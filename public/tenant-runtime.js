@@ -1049,9 +1049,20 @@
   function aplicarMenus() {
     var menus = L.menus || {};
     var principal = menus.main || menus.principal;
-    if (!principal || !principal.length) return;
-    each(document, ".header__linklist", function (ul) {
-      ajustarItens(ul, ".header__linklist-item", principal.length).forEach(function (li, i) {
+    var seletoresNav =
+      ".header__linklist, .mobile-menu__linklist, .mobile-menu__nav, .header__menu, nav.header__inline-navigation, .mobile-menu__panel-list";
+    if (!principal || !principal.length) {
+      // Loja sem menu configurado: o menu herdado do template não pode aparecer.
+      each(document, seletoresNav, function (nav) {
+        nav.remove();
+      });
+      each(document, '[aria-controls="menu-drawer"], .header__icon--menu, mobile-menu-toggle', function (el) {
+        el.remove();
+      });
+      return;
+    }
+    each(document, ".header__linklist, .mobile-menu__linklist", function (ul) {
+      ajustarItens(ul, ".header__linklist-item, li", principal.length).forEach(function (li, i) {
         var item = principal[i];
         var a = li.querySelector("a");
         if (!a) return;
@@ -1060,6 +1071,30 @@
         var alvo = a.querySelector("span") || a;
         alvo.textContent = item.label;
       });
+    });
+  }
+
+  /** Vitrine neutra quando a loja ainda não tem conteúdo cadastrado. */
+  function estadoVazio() {
+    var temConteudo =
+      (L.produtos || []).length ||
+      (L.categorias || []).length ||
+      (L.colecoes || []).length ||
+      (L.secoes || []).some(function (s) {
+        return s && s.enabled;
+      }) ||
+      (L.banners || []).length;
+    if (temConteudo) return;
+
+    var main = document.querySelector("main") || document.querySelector("#MainContent");
+    if (main) {
+      main.innerHTML =
+        '<section style="padding:80px 20px;text-align:center"><h1 style="font-size:24px;margin:0 0 12px">' +
+        (L.nome || "") +
+        '</h1><p style="opacity:.7;margin:0">Nenhum produto cadastrado</p></section>';
+    }
+    each(document, "footer .footer__item--links, footer .footer__item--image, .shopify-section--footer .footer__item--links", function (el) {
+      el.remove();
     });
   }
 
