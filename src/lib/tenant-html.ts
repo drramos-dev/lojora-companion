@@ -117,15 +117,13 @@ export function renderLojaHtml(template: string, loja: LojaPublica): string {
     (m) => `${m}\n<base href="/">\n<meta name="lojora-template" content="global-index-v1">\n${announcementGuard}`,
   );
 
-  // 2. Marca textual
-  html = html.split("Lojora").join(escapeHtml(loja.nome));
-
-  // 3. Título da página
+  // 2. Título da página. A marca visível é substituída pelo runtime no DOM;
+  // nunca alteramos o HTML inteiro, pois nomes também aparecem em JavaScript.
   html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(loja.nome)}</title>`);
 
-  // 4. Dados + runtime de personalização
+  // 3. Dados + runtime de personalização
   const inject = `<script>window.__LOJA__=${JSON.stringify(dados).replace(/</g, "\\u003c")};</script>
-<script src="/tenant-runtime.js?v=categorias-banner-v12" defer></script>`;
+<script src="/tenant-runtime.js?v=template-restaurado-v13" defer></script>`;
   html = html.includes("</body>")
     ? html.replace("</body>", `${inject}\n</body>`)
     : html + inject;
