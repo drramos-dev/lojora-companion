@@ -642,43 +642,130 @@
     });
   }
 
-  function corrigirLinksHome() {
-    var home = "/loja/" + encodeURIComponent(L.slug);
-    each(document, "a[href]", function (a) {
-      var href = a.getAttribute("href") || "";
-      var url;
-      try {
-        url = new URL(href, window.location.origin);
-      } catch (e) {
-        return;
-      }
-      var caminho = url.pathname.replace(/\/+$/, "");
-      // Qualquer link externo para a loja de referência vira link interno da loja atual
-      if (url.hostname.indexOf("karinapratas") !== -1) {
-        var hashRef = href.indexOf("#") !== -1 ? href.slice(href.indexOf("#")) : "";
-        a.setAttribute("href", home + hashRef);
-        return;
-      }
-      var ehHome =
-        caminho === "" ||
-        /(^|\/)index\.html$/.test(url.pathname) ||
-        (url.hostname.indexOf("karinapratas") !== -1 && caminho === "");
-      // Links de apps/rotas do tema que não existem no SaaS voltam para a home da loja
-      if (!ehHome) {
-        if (/^\/(apps|account|cart|collections|pages|products|blogs|policies)(\/|$)/.test(caminho)) {
-          a.setAttribute("href", home);
-        }
-        return;
-      }
-      // Mantém âncoras internas (ex.: index.html#secao)
-      var hash = href.indexOf("#") !== -1 ? href.slice(href.indexOf("#")) : "";
-      a.setAttribute("href", home + hash);
+  /* =====================================================================
+   * Isolamento absoluto de navegação: nada pode sair de /loja/{slug}
+   * ===================================================================== */
+  var HOME = "/loja/" + encodeURIComponent(L.slug);
 
+  function contatosPermitidos() {
+    var lista = [];
+    var redes = L.redes || {};
+    Object.keys(redes).forEach(function (k) {
+      if (redes[k]) lista.push(String(redes[k]));
     });
+    var c = L.contato || {};
+    Object.keys(c).forEach(function (k) {
+      if (typeof c[k] === "string" && /^https?:|^mailto:|^tel:/i.test(c[k])) lista.push(c[k]);
+    });
+    if (L.instagram) lista.push(L.instagram);
+    if (L.facebook) lista.push(L.facebook);
+    if (L.whatsapp) lista.push("https://wa.me/" + L.whatsapp);
+    return lista;
+  }
+
+  /** Retorna a URL permitida (tenant-scoped) ou null quando o link deve sumir. */
+  function urlPermitida(valor) {
+    if (!valor) return HOME;
+    var bruto = String(valor).trim();
+    if (/^(mailto:|tel:|javascript:|#)/i.test(bruto)) return bruto;
+    var url;
+    try {
+      url = new URL(bruto, window.location.origin);
+    } catch (e) {
+      return HOME;
+    }
+    if (url.origin !== window.location.origin) {
+      var ok = contatosPermitidos().some(function (p) {
+        try {
+          return new URL(p, window.location.origin).hostname === url.hostname;
+        } catch (e) {
+          return false;
+        }
+      });
+      return ok ? url.href : HOME;
+    }
+    var caminho = url.pathname.replace(/\/+$/, "");
+    if (caminho === HOME) return HOME + url.search + url.hash;
+    if (caminho.indexOf(HOME + "/produto/") === 0) return caminho + url.search + url.hash;
+    return HOME;
+  }
+
+  var ATTRS = ["href", "action", "data-url", "data-href"];
+
+  function sanitizarElemento(el) {
+    if (!el || el.nodeType !== 1) return;
+    ATTRS.forEach(function (attr) {
+      if (!el.hasAttribute || !el.hasAttribute(attr)) return;
+      var atual = el.getAttribute(attr);
+      var novo = urlPermitida(atual);
+      if (novo !== atual) el.setAttribute(attr, novo);
+      if (novo.charAt(0) === "/" || novo.charAt(0) === "#") el.removeAttribute("target");
+    });
+  }
+
+  function sanitizarArvore(raiz) {
+    if (!raiz || raiz.nodeType !== 1) return;
+    sanitizarElemento(raiz);
+    each(raiz, "a[href], form[action], [data-url], [data-href]", sanitizarElemento);
+  }
+
+  function corrigirLinksHome() {
+    sanitizarArvore(document.documentElement);
 
     each(document, ".header__logo-link .visually-hidden", function (el) {
       el.textContent = L.nome + " ";
     });
+
+    var obs = new MutationObserver(function (muts) {
+      muts.forEach(function (m) {
+        if (m.type === "attributes") sanitizarElemento(m.target);
+        Array.prototype.forEach.call(m.addedNodes || [], function (n) {
+          sanitizarArvore(n);
+        });
+      });
+    });
+    obs.observe(document.documentElement, {
+      subtree: true,
+      childList: true,
+      attributes: true,
+      attributeFilter: ATTRS,
+    });
+
+    document.addEventListener(
+      "click",
+      function (e) {
+        var a = e.target && e.target.closest && e.target.closest("a[href]");
+        if (!a) return;
+        var destino = urlPermitida(a.getAttribute("href"));
+        if (/^(mailto:|tel:|javascript:|#)/i.test(destino)) return;
+        var atualCompleta;
+        try {
+          atualCompleta = new URL(destino, window.location.origin).href;
+        } catch (err) {
+          atualCompleta = window.location.origin + HOME;
+        }
+        var ehExterno = new URL(atualCompleta).origin !== window.location.origin;
+        if (ehExterno) return;
+        e.preventDefault();
+        e.stopPropagation();
+        if (atualCompleta !== window.location.href) window.location.assign(atualCompleta);
+      },
+      true,
+    );
+
+    document.addEventListener(
+      "submit",
+      function (e) {
+        var f = e.target;
+        if (!f || f.tagName !== "FORM") return;
+        var destino = urlPermitida(f.getAttribute("action"));
+        if (destino === HOME) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      },
+      true,
+    );
   }
 
   /* =====================================================================
