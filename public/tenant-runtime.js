@@ -171,7 +171,7 @@
       f.addEventListener("submit", function (e) {
         e.preventDefault();
         e.stopPropagation();
-        window.location.href = link;
+        Carrinho.adicionar(p, 1);
       });
     });
 
@@ -181,12 +181,14 @@
         function (e) {
           e.preventDefault();
           e.stopPropagation();
-          window.location.href = link;
+          if (p.esgotado) return;
+          Carrinho.adicionar(p, 1);
         },
         true,
       );
     });
   }
+
 
   function aplicarProdutos() {
     if (!L.produtos || !L.produtos.length) return;
