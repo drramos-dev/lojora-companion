@@ -153,6 +153,8 @@ function Painel() {
           <a href="#visao-geral" className="flex items-center gap-3 rounded-md bg-brand-mint-soft px-3 py-2.5 text-sm font-medium"><LayoutDashboard className="size-4" />Visão geral</a>
           <a href="#identidade" className="flex items-center gap-3 rounded-md px-3 py-2.5 text-sm text-muted-foreground hover:bg-muted"><Store className="size-4" />Minha loja</a>
           <a href="#produtos" className="flex items-center gap-3 rounded-md px-3 py-2.5 text-sm text-muted-foreground hover:bg-muted"><Package className="size-4" />Produtos</a>
+          <a href="#pedidos" className="flex items-center gap-3 rounded-md px-3 py-2.5 text-sm text-muted-foreground hover:bg-muted"><ShoppingBag className="size-4" />Pedidos</a>
+
         </nav>
       </aside>
       <div className="min-w-0 space-y-8">
