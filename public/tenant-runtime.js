@@ -571,10 +571,17 @@
         caminho === "" ||
         /(^|\/)index\.html$/.test(url.pathname) ||
         (url.hostname.indexOf("karinapratas") !== -1 && caminho === "");
-      if (!ehHome) return;
+      // Links de apps/rotas do tema que não existem no SaaS voltam para a home da loja
+      if (!ehHome) {
+        if (/^\/(apps|account|cart|collections|pages|products|blogs|policies)(\/|$)/.test(caminho)) {
+          a.setAttribute("href", home);
+        }
+        return;
+      }
       // Mantém âncoras internas (ex.: index.html#secao)
       var hash = href.indexOf("#") !== -1 ? href.slice(href.indexOf("#")) : "";
       a.setAttribute("href", home + hash);
+
     });
 
     each(document, ".header__logo-link .visually-hidden", function (el) {
