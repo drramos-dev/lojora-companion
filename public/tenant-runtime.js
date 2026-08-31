@@ -202,15 +202,37 @@
 
 
   function aplicarProdutos() {
-    if (!L.produtos || !L.produtos.length) return;
+    var produtos = L.produtos || [];
 
     each(document, ".product-list", function (lista) {
       var cards = lista.querySelectorAll("product-item");
       if (!cards.length) return;
 
+      // Nenhum produto cadastrado: a vitrine fica vazia (sem produtos de exemplo).
+      if (!produtos.length) {
+        Array.prototype.forEach.call(cards, function (card) {
+          var item = card.closest("li, .product-list__item") || card;
+          item.remove();
+        });
+        if (!lista.querySelector("[data-lojora-vazio]")) {
+          var aviso = document.createElement("div");
+          aviso.setAttribute("data-lojora-vazio", "");
+          aviso.style.cssText =
+            "grid-column:1/-1;width:100%;padding:48px 20px;text-align:center;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#777";
+          aviso.textContent = "Nenhum produto cadastrado ainda";
+          lista.appendChild(aviso);
+        }
+        return;
+      }
+
+      // Um card por produto real: cards excedentes são removidos (nada é repetido).
       Array.prototype.forEach.call(cards, function (card, i) {
-        var p = L.produtos[i % L.produtos.length];
-        preencherCard(card, p);
+        var item = card.closest("li, .product-list__item") || card;
+        if (i >= produtos.length) {
+          item.remove();
+          return;
+        }
+        preencherCard(card, produtos[i]);
       });
     });
   }
