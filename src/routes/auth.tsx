@@ -65,8 +65,13 @@ function AuthPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-background px-6">
-      <form onSubmit={enviar} className="w-full max-w-sm space-y-5 rounded-xl border border-border p-8">
+    <LojaShell>
+      <div className="flex justify-center py-6">
+        <form
+          onSubmit={enviar}
+          className="w-full max-w-sm space-y-5 rounded-[8px] border border-[#e4e4e4] bg-white p-8 shadow-[0_1px_2px_rgba(0,0,0,0.04)]"
+        >
+
         <div>
           <h1 className="text-xl font-semibold">{modo === "entrar" ? "Entrar" : "Criar conta"}</h1>
           <p className="mt-1 text-sm text-muted-foreground">Gerencie a sua loja Lojora.</p>
