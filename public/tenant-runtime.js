@@ -226,35 +226,32 @@
     var compra = waLink("Olá! Quero comprar agora: " + p.titulo + " (" + brl(p.preco) + ")");
 
     each(document, ".product-form__add-button", function (button) {
+      var comprarAgora = button.id === "StickyBuyNow";
       button.type = "button";
+      button.removeAttribute("onclick");
       button.disabled = !!p.esgotado;
       var label = button.querySelector(".loader-button__text") || button;
-      label.textContent = p.esgotado ? "ESGOTADO" : "ADICIONAR AO CARRINHO";
+      label.textContent = p.esgotado
+        ? "ESGOTADO"
+        : comprarAgora
+          ? "COMPRAR AGORA"
+          : "ADICIONAR AO CARRINHO";
       button.addEventListener(
         "click",
         function (event) {
           event.preventDefault();
           event.stopPropagation();
-          if (!p.esgotado) Carrinho.adicionar(p, 1);
+          if (p.esgotado) return;
+          if (comprarAgora) {
+            if (compra) window.open(compra, "_blank", "noopener");
+          } else {
+            Carrinho.adicionar(p, 1);
+          }
         },
         true,
       );
-
-      if (!p.esgotado && !button.parentElement.querySelector("[data-lojora-buy-now]")) {
-        var agora = document.createElement("button");
-        agora.type = "button";
-        agora.setAttribute("data-lojora-buy-now", "1");
-        agora.textContent = "COMPRAR AGORA";
-        agora.style.cssText =
-          "display:block;width:100%;margin-top:10px;padding:14px 16px;border:0;border-radius:4px;" +
-          "background:" + (L.cor || "#111") + ";color:#fff;font-size:13px;letter-spacing:.12em;" +
-          "text-transform:uppercase;cursor:pointer";
-        agora.addEventListener("click", function () {
-          if (compra) window.open(compra, "_blank", "noopener");
-        });
-        button.parentElement.appendChild(agora);
-      }
     });
+
 
     each(document, 'form[action*="cart/add"]', function (form) {
       form.addEventListener(
