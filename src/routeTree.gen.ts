@@ -16,6 +16,7 @@ import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as AuthenticatedPainelRouteImport } from './routes/_authenticated/painel'
 import { Route as LojaSlugRouteImport } from './routes/loja.$slug'
 import { Route as ApiPublicImgSplatRouteImport } from './routes/api/public/img.$'
+import { Route as LojaSlugProdutoIdRouteImport } from './routes/loja.$slug.produto.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -51,22 +52,29 @@ const ApiPublicImgSplatRoute = ApiPublicImgSplatRouteImport.update({
   path: '/api/public/img/$',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LojaSlugProdutoIdRoute = LojaSlugProdutoIdRouteImport.update({
+  id: '/produto/$id',
+  path: '/produto/$id',
+  getParentRoute: () => LojaSlugRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
   '/painel': typeof AuthenticatedPainelRoute
-  '/loja/$slug': typeof LojaSlugRoute
+  '/loja/$slug': typeof LojaSlugRouteWithChildren
   '/api/public/img/$': typeof ApiPublicImgSplatRoute
+  '/loja/$slug/produto/$id': typeof LojaSlugProdutoIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
   '/painel': typeof AuthenticatedPainelRoute
-  '/loja/$slug': typeof LojaSlugRoute
+  '/loja/$slug': typeof LojaSlugRouteWithChildren
   '/api/public/img/$': typeof ApiPublicImgSplatRoute
+  '/loja/$slug/produto/$id': typeof LojaSlugProdutoIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -75,8 +83,9 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
   '/_authenticated/painel': typeof AuthenticatedPainelRoute
-  '/loja/$slug': typeof LojaSlugRoute
+  '/loja/$slug': typeof LojaSlugRouteWithChildren
   '/api/public/img/$': typeof ApiPublicImgSplatRoute
+  '/loja/$slug/produto/$id': typeof LojaSlugProdutoIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -87,6 +96,7 @@ export interface FileRouteTypes {
     | '/painel'
     | '/loja/$slug'
     | '/api/public/img/$'
+    | '/loja/$slug/produto/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -95,6 +105,7 @@ export interface FileRouteTypes {
     | '/painel'
     | '/loja/$slug'
     | '/api/public/img/$'
+    | '/loja/$slug/produto/$id'
   id:
     | '__root__'
     | '/'
@@ -104,6 +115,7 @@ export interface FileRouteTypes {
     | '/_authenticated/painel'
     | '/loja/$slug'
     | '/api/public/img/$'
+    | '/loja/$slug/produto/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -111,7 +123,7 @@ export interface RootRouteChildren {
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
-  LojaSlugRoute: typeof LojaSlugRoute
+  LojaSlugRoute: typeof LojaSlugRouteWithChildren
   ApiPublicImgSplatRoute: typeof ApiPublicImgSplatRoute
 }
 
@@ -166,6 +178,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicImgSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/loja/$slug/produto/$id': {
+      id: '/loja/$slug/produto/$id'
+      path: '/produto/$id'
+      fullPath: '/loja/$slug/produto/$id'
+      preLoaderRoute: typeof LojaSlugProdutoIdRouteImport
+      parentRoute: typeof LojaSlugRoute
+    }
   }
 }
 
@@ -180,12 +199,24 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
 const AuthenticatedRouteRouteWithChildren =
   AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
+interface LojaSlugRouteChildren {
+  LojaSlugProdutoIdRoute: typeof LojaSlugProdutoIdRoute
+}
+
+const LojaSlugRouteChildren: LojaSlugRouteChildren = {
+  LojaSlugProdutoIdRoute: LojaSlugProdutoIdRoute,
+}
+
+const LojaSlugRouteWithChildren = LojaSlugRoute._addFileChildren(
+  LojaSlugRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
   ResetPasswordRoute: ResetPasswordRoute,
-  LojaSlugRoute: LojaSlugRoute,
+  LojaSlugRoute: LojaSlugRouteWithChildren,
   ApiPublicImgSplatRoute: ApiPublicImgSplatRoute,
 }
 export const routeTree = rootRouteImport
