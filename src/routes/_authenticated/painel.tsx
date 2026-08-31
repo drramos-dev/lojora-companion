@@ -111,17 +111,24 @@ function Painel() {
 
   const [tenantId, setTenantId] = useState<string | null>(null);
   useEffect(() => {
-    if (!tenantId && lojas?.length) setTenantId(lojas[0]!.id);
+    if (!lojas?.length) return;
+    // garante que o tenant selecionado ainda pertence ao usuário logado
+    if (!tenantId || !lojas.some((l) => l.id === tenantId)) setTenantId(lojas[0]!.id);
   }, [lojas, tenantId]);
 
-  const { data, isLoading } = useQuery({
+  const tenantValido = !!tenantId && !!lojas?.some((l) => l.id === tenantId);
+
+  const { data, isLoading, error, refetch } = useQuery({
     queryKey: ["painel", tenantId],
     queryFn: () => buscarPainel({ data: { tenantId: tenantId! } }),
-    enabled: !!tenantId,
+    enabled: tenantValido,
+    retry: false,
+    throwOnError: false,
   });
 
   const [aba, setAba] = useState<Aba>("produtos");
   const recarregar = () => qc.invalidateQueries({ queryKey: ["painel", tenantId] });
+
 
   async function upload(file: File) {
     if (!tenantId) throw new Error("Selecione uma loja");
@@ -194,11 +201,27 @@ function Painel() {
             )}
           </div>
 
-          {isLoading || !data ? (
+          {error ? (
+            <div className="space-y-4 py-16 text-center">
+              <p className="text-sm text-white/60">
+                Não foi possível carregar esta loja. Ela pode ter sido removida ou seu acesso mudou.
+              </p>
+              <button
+                className={ui.secondary}
+                onClick={() => {
+                  qc.invalidateQueries({ queryKey: ["meus-tenants"] });
+                  void refetch();
+                }}
+              >
+                Tentar novamente
+              </button>
+            </div>
+          ) : isLoading || !data ? (
             <div className="flex justify-center py-24">
               <Loader2 className="size-6 animate-spin text-white/20" />
             </div>
           ) : (
+
             <>
               {aba === "produtos" && (
                 <AbaProdutos dados={data} tenantId={tenantId!} upload={upload} recarregar={recarregar} />
