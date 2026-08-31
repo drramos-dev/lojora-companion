@@ -3,16 +3,19 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
-import { ExternalLink, LayoutDashboard, LogOut, Package, Store } from "lucide-react";
+import { ExternalLink, LayoutDashboard, LogOut, Package, ShoppingBag, Store } from "lucide-react";
 
 import {
   apagarBanner,
   apagarProduto,
+  atualizarStatusPedido,
+  listarPedidos,
   minhaLoja,
   salvarBanner,
   salvarLoja,
   salvarProduto,
 } from "@/lib/loja.functions";
+
 import { supabase } from "@/integrations/supabase/client";
 import { PlatformShell } from "@/components/platform-shell";
 
