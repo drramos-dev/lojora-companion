@@ -66,15 +66,20 @@ export const Route = createFileRoute("/api/public/pedidos")({
           .maybeSingle();
 
         // Pedido + itens + baixa de estoque em uma única transação com bloqueio de linha.
-        const { data: resultado, error } = await supabaseAdmin.rpc("criar_pedido_atomico", {
+        const args: Record<string, unknown> = {
           _tenant_id: tenant.id,
           _itens: input.itens,
           _forma_pagamento: input.forma_pagamento,
-          _cliente_nome: input.cliente_nome ?? undefined,
-          _cliente_telefone: input.cliente_telefone ?? undefined,
-          _cliente_email: input.cliente_email ?? undefined,
-          _observacao: input.observacao ?? undefined,
-        });
+        };
+        if (input.cliente_nome) args["_cliente_nome"] = input.cliente_nome;
+        if (input.cliente_telefone) args["_cliente_telefone"] = input.cliente_telefone;
+        if (input.cliente_email) args["_cliente_email"] = input.cliente_email;
+        if (input.observacao) args["_observacao"] = input.observacao;
+
+        const { data: resultado, error } = await supabaseAdmin.rpc(
+          "criar_pedido_atomico",
+          args as Parameters<typeof supabaseAdmin.rpc<"criar_pedido_atomico">>[1],
+        );
 
         const pedido = resultado as {
           number: string;
