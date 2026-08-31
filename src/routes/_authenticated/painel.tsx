@@ -156,34 +156,52 @@ function Painel() {
     { id: "cupons", nome: "Cupons" },
   ];
 
+  const semLoja = !carregandoLojas && !lojas?.length;
+
   return (
     <AdminShell
-      titulo={data?.tenant ? `Painel ${data.tenant.name}` : "Painel"}
+      titulo={data?.tenant ? `Painel ${data.tenant.name}` : semLoja ? "Criar sua loja" : "Painel"}
       onSair={async () => {
         await qc.cancelQueries();
         qc.clear();
         await supabase.auth.signOut();
         window.location.href = "/auth";
       }}
-      tabs={abas.map((a) => (
-        <TabButton key={a.id} ativo={aba === a.id} onClick={() => setAba(a.id)}>
-          {a.nome}
-        </TabButton>
-      ))}
+      tabs={
+        semLoja || carregandoLojas
+          ? []
+          : abas.map((a) => (
+              <TabButton key={a.id} ativo={aba === a.id} onClick={() => setAba(a.id)}>
+                {a.nome}
+              </TabButton>
+            ))
+      }
     >
       {carregandoLojas ? (
         <div className="flex justify-center py-24">
           <Loader2 className="size-6 animate-spin text-white/20" />
         </div>
-      ) : !lojas?.length ? (
+      ) : semLoja ? (
         <NovaLojaForm
           onCriar={async (nome, slug) => {
             const { id } = await novaLoja({ data: { nome, slug } });
+            // cache determinístico: já mostra o painel da nova loja sem esperar refetch
+            qc.setQueryData(["meus-tenants"], (antigo: unknown) => {
+              const atual = Array.isArray(antigo) ? antigo : [];
+              if (atual.some((l: { id: string }) => l.id === id)) return atual;
+              return [
+                ...atual,
+                { id, role: "owner", slug, nome, status: "active", logo_url: null },
+              ];
+            });
             setTenantId(id);
-            qc.invalidateQueries({ queryKey: ["meus-tenants"] });
+            setAba("identidade");
+            void qc.invalidateQueries({ queryKey: ["meus-tenants"] });
+            void qc.invalidateQueries({ queryKey: ["painel", id] });
           }}
         />
       ) : (
+
         <div className="space-y-8">
           <div className="flex flex-wrap items-center gap-4">
             {lojas.length > 1 && (
