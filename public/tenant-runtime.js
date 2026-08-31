@@ -117,7 +117,7 @@
       var fallbackCss = document.createElement("style");
       fallbackCss.textContent =
         ".lojora-logo-fallback{display:inline-flex!important;align-items:center!important;justify-content:center!important;" +
-        "width:170px!important;height:96px!important;max-width:170px!important;object-fit:contain!important;" +
+        "width:auto!important;height:auto!important;max-width:125px!important;object-fit:contain!important;" +
         "font-family:var(--heading-font-family,serif)!important;font-size:18px!important;font-weight:600!important;" +
         "letter-spacing:.04em!important;text-align:center!important;color:inherit!important;" +
         "white-space:normal!important;line-height:1.2!important;overflow:hidden!important}" +
