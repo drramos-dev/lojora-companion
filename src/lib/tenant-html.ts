@@ -10,6 +10,15 @@ function escapeHtml(v: string) {
   return v.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
+function prepararTemplateGlobal(template: string): string {
+  return template
+    .replace(
+      /<div id="shopify-section-barra-topo-vision"[\s\S]*?(?=<div id="shopify-section-announcement-bar")/i,
+      "",
+    )
+    .replaceAll("new URL(window.html)", "new URL(window.location.href)");
+}
+
 /**
  * Pega o layout espelhado (public/index.html) e injeta os dados da loja.
  * A personalização visual acontece no navegador via /tenant-runtime.js.
@@ -41,16 +50,14 @@ export function renderLojaHtml(template: string, loja: LojaPublica): string {
     banners: loja.banners.map((b) => ({ imagem: assetUrl(b.imagem_url), link: b.link })),
   };
 
-  let html = template;
-
-  // O cronômetro promocional não faz parte do modelo global das lojas.
-  html = html.replace(
-    /<div id="shopify-section-barra-topo-vision"[\s\S]*?(?=<div id="shopify-section-announcement-bar")/i,
-    "",
-  );
+  // Toda loja, existente ou futura, parte exclusivamente do mesmo template global.
+  let html = prepararTemplateGlobal(template);
 
   // 1. Todos os caminhos relativos do espelho precisam resolver a partir da raiz.
-  html = html.replace(/<head(\s[^>]*)?>/i, (m) => `${m}\n<base href="/">`);
+  html = html.replace(
+    /<head(\s[^>]*)?>/i,
+    (m) => `${m}\n<base href="/">\n<meta name="lojora-template" content="global-index-v1">`,
+  );
 
   // 2. Marca textual
   html = html.split("Karina Pratas").join(escapeHtml(loja.nome));
