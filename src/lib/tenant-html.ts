@@ -118,7 +118,7 @@ export function renderLojaHtml(template: string, loja: LojaPublica): string {
   );
 
   // 2. Marca textual
-  html = html.split("Karina Pratas").join(escapeHtml(loja.nome));
+  html = html.split("Lojora").join(escapeHtml(loja.nome));
 
   // 3. Título da página
   html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(loja.nome)}</title>`);
