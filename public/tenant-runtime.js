@@ -1118,8 +1118,6 @@
   function aplicarMenus() {
     var menus = L.menus || {};
     var principal = menus.main || menus.principal;
-    var seletoresNav =
-      ".header__linklist, .mobile-menu__linklist, .mobile-menu__nav, .header__menu, nav.header__inline-navigation, .mobile-menu__panel-list";
     if (!principal || !principal.length) {
       // Sem menu personalizado a loja mantém a navegação padrão do template.
       return;
