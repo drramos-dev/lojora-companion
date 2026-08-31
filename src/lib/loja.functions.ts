@@ -15,6 +15,7 @@ export type LojaPublica = {
   instagram: string | null;
   facebook: string | null;
   anuncio_topo: string | null;
+  aviso_carrinho: string | null;
   hero_titulo: string | null;
   hero_subtitulo: string | null;
   rodape_texto: string | null;
@@ -54,7 +55,7 @@ export async function carregarLojaPublica(slug: string): Promise<LojaPublica | n
   const { data: loja } = await supabase
     .from("lojas")
     .select(
-      "id, slug, nome, logo_url, cor_principal, whatsapp, instagram, facebook, anuncio_topo, hero_titulo, hero_subtitulo, rodape_texto",
+      "id, slug, nome, logo_url, cor_principal, whatsapp, instagram, facebook, anuncio_topo, aviso_carrinho, hero_titulo, hero_subtitulo, rodape_texto",
     )
     .eq("slug", slug)
     .eq("publicada", true)
@@ -128,6 +129,7 @@ const lojaInput = z.object({
   instagram: z.string().nullable().default(null),
   facebook: z.string().nullable().default(null),
   anuncio_topo: z.string().nullable().default(null),
+  aviso_carrinho: z.string().nullable().default(null),
   hero_titulo: z.string().nullable().default(null),
   hero_subtitulo: z.string().nullable().default(null),
   rodape_texto: z.string().nullable().default(null),

@@ -33,6 +33,7 @@ export function renderLojaHtml(template: string, loja: LojaPublica): string {
     instagram: loja.instagram,
     facebook: loja.facebook,
     anuncio: loja.anuncio_topo,
+    avisoCarrinho: loja.aviso_carrinho,
     heroTitulo: loja.hero_titulo,
     heroSubtitulo: loja.hero_subtitulo,
     rodape: loja.rodape_texto,
@@ -76,7 +77,7 @@ export function renderLojaHtml(template: string, loja: LojaPublica): string {
 
   // 4. Dados + runtime de personalização
   const inject = `<script>window.__LOJA__=${JSON.stringify(dados).replace(/</g, "\\u003c")};</script>
-<script src="/tenant-runtime.js?v=cart-nativo-v1" defer></script>`;
+<script src="/tenant-runtime.js?v=cart-visual-v2" defer></script>`;
   html = html.includes("</body>")
     ? html.replace("</body>", `${inject}\n</body>`)
     : html + inject;
