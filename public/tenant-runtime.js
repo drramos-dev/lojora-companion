@@ -716,6 +716,21 @@
     return HOME;
   }
 
+  var MODO_VAZIO = false;
+
+  function limparMidiaExterna(raiz) {
+    if (!MODO_VAZIO || !raiz || raiz.nodeType !== 1) return;
+    var alvos = raiz.matches && raiz.matches("img, source") ? [raiz] : [];
+    alvos = alvos.concat(Array.prototype.slice.call(raiz.querySelectorAll("img, source")));
+    alvos.forEach(function (el) {
+      var src = el.getAttribute("src") || el.getAttribute("srcset") || "";
+      if (!src) return;
+      if (/^https?:\/\//i.test(src) && src.indexOf(window.location.origin) !== 0) {
+        (el.closest("picture") || el).remove();
+      }
+    });
+  }
+
   var ATTRS = ["href", "action", "data-url", "data-href"];
 
   function sanitizarElemento(el) {
@@ -753,6 +768,7 @@
         if (m.type === "attributes") sanitizarElemento(m.target);
         Array.prototype.forEach.call(m.addedNodes || [], function (n) {
           sanitizarArvore(n);
+          limparMidiaExterna(n);
         });
       });
     });
@@ -1142,13 +1158,13 @@
       else document.body.appendChild(neutro);
     }
     // Nenhuma mídia herdada de outra loja pode permanecer no DOM da vitrine vazia.
-    each(document, "img, source", function (el) {
-      var src = el.getAttribute("src") || el.getAttribute("srcset") || "";
-      if (/karinapratas|^https?:\/\//i.test(src) && src.indexOf(window.location.origin) !== 0) {
-        var alvo = el.closest("picture") || el;
-        alvo.remove();
-      }
-    });
+    MODO_VAZIO = true;
+    limparMidiaExterna(document.documentElement);
+    var passes = 0;
+    var timer = setInterval(function () {
+      limparMidiaExterna(document.documentElement);
+      if (++passes > 10) clearInterval(timer);
+    }, 400);
     if (!L.anuncio) {
       each(document, "#shopify-section-announcement-bar", function (el) {
         el.remove();
