@@ -90,10 +90,41 @@
     }
 
     if (L.logo) {
-      each(document, ".header__logo-image, .header__logo img, .footer__logo img, .footer-logo img", function (img) {
+      each(document, ".header__logo-image, .header__logo img, .footer__logo img, .footer-logo img, .mobile-menu__logo img, .drawer__logo img", function (img) {
         img.removeAttribute("srcset");
         img.src = L.logo;
         img.alt = L.nome;
+      });
+    } else {
+      // Sem logo: remove as imagens de marca do template e mostra o nome da loja.
+      var fallbackCss = document.createElement("style");
+      fallbackCss.textContent =
+        ".lojora-logo-fallback{display:inline-flex!important;align-items:center!important;justify-content:center!important;" +
+        "width:125px!important;height:69.859375px!important;max-width:125px!important;object-fit:contain!important;" +
+        "font-family:var(--heading-font-family,serif)!important;font-size:18px!important;font-weight:600!important;" +
+        "letter-spacing:.04em!important;text-align:center!important;color:inherit!important;" +
+        "white-space:normal!important;line-height:1.2!important;overflow:hidden!important}" +
+        "@media screen and (min-width:741px){.lojora-logo-fallback{width:180px!important;max-width:180px!important;height:79.2px!important;font-size:22px!important}}" +
+        ".lojora-logo-fallback--rodape{width:180px!important;max-width:180px!important;height:auto!important;min-height:44px!important;font-size:20px!important}" +
+        ".lojora-logo-inicial{display:inline-flex!important;align-items:center!important;justify-content:center!important;" +
+        "width:36px!important;height:36px!important;border-radius:50%!important;" +
+        "font-size:16px!important;font-weight:700!important;color:inherit!important;border:1px solid currentColor!important}";
+      document.head.appendChild(fallbackCss);
+      each(document, ".header__logo-image, .header__logo img, .footer__logo img, .footer-logo img, .mobile-menu__logo img, .drawer__logo img", function (img) {
+        img.replaceWith(logoFallback());
+      });
+      // Última varredura: nenhuma imagem de marca de outra loja pode sobrar.
+      each(document, "img", function (img) {
+        if (/karina|logotipo/i.test((img.src || "") + " " + (img.alt || ""))) {
+          img.replaceWith(logoFallback());
+        }
+      });
+      // Botão/sacola com identidade da loja usa a inicial do nome.
+      each(document, ".header__cart-icon, .header__icon--cart, .cart-count-bubble, [data-lojora-marca]", function (el) {
+        if (el.querySelector("img")) {
+          el.textContent = "";
+          el.appendChild(logoInicial());
+        }
       });
     }
 
