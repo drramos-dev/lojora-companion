@@ -353,3 +353,228 @@ function Painel() {
     </main>
   );
 }
+
+type Produto = {
+  id: string;
+  titulo: string;
+  descricao: string | null;
+  preco_centavos: number;
+  preco_antigo_centavos: number | null;
+  imagem_url: string | null;
+  posicao: number;
+  ativo: boolean;
+  estoque: number;
+  controlar_estoque: boolean;
+};
+
+type ProdutoValores = {
+  titulo: string;
+  descricao: string | null;
+  preco_centavos: number;
+  preco_antigo_centavos: number | null;
+  imagem_url: string | null;
+  posicao: number;
+  ativo: boolean;
+  estoque: number;
+  controlar_estoque: boolean;
+};
+
+function reais(cents: number | null | undefined) {
+  return cents == null ? "" : (cents / 100).toFixed(2);
+}
+
+function ProdutoForm({
+  produto,
+  posicao,
+  upload,
+  onSalvar,
+  onCancelar,
+}: {
+  produto?: Produto;
+  posicao: number;
+  upload: (file: File) => Promise<string>;
+  onSalvar: (valores: ProdutoValores) => Promise<void>;
+  onCancelar?: () => void;
+}) {
+  const [titulo, setTitulo] = useState(produto?.titulo ?? "");
+  const [descricao, setDescricao] = useState(produto?.descricao ?? "");
+  const [preco, setPreco] = useState(reais(produto?.preco_centavos));
+  const [precoAntigo, setPrecoAntigo] = useState(reais(produto?.preco_antigo_centavos));
+  const [imagem, setImagem] = useState<string | null>(produto?.imagem_url ?? null);
+  const [estoque, setEstoque] = useState(String(produto?.estoque ?? 0));
+  const [controlar, setControlar] = useState(produto?.controlar_estoque ?? false);
+  const [ativo, setAtivo] = useState(produto?.ativo ?? true);
+  const [salvando, setSalvando] = useState(false);
+
+  return (
+    <form
+      className="grid gap-3 rounded-lg border border-dashed border-border p-4 sm:grid-cols-2"
+      onSubmit={async (e) => {
+        e.preventDefault();
+        setSalvando(true);
+        try {
+          await onSalvar({
+            titulo,
+            descricao: descricao || null,
+            preco_centavos: Math.round(Number(preco || 0) * 100),
+            preco_antigo_centavos: precoAntigo ? Math.round(Number(precoAntigo) * 100) : null,
+            imagem_url: imagem,
+            posicao: produto?.posicao ?? posicao,
+            ativo,
+            estoque: Math.max(0, Math.round(Number(estoque || 0))),
+            controlar_estoque: controlar,
+          });
+          if (!produto) {
+            setTitulo("");
+            setDescricao("");
+            setPreco("");
+            setPrecoAntigo("");
+            setImagem(null);
+            setEstoque("0");
+          }
+        } catch (err) {
+          toast.error(err instanceof Error ? err.message : "Erro ao salvar produto");
+        } finally {
+          setSalvando(false);
+        }
+      }}
+    >
+      <div className="space-y-2">
+        <Label>Título</Label>
+        <Input value={titulo} onChange={(e) => setTitulo(e.target.value)} required />
+      </div>
+      <div className="space-y-2">
+        <Label>Preço (R$)</Label>
+        <Input
+          type="number"
+          step="0.01"
+          min="0"
+          value={preco}
+          onChange={(e) => setPreco(e.target.value)}
+          required
+        />
+      </div>
+      <div className="space-y-2">
+        <Label>Preço antigo (opcional)</Label>
+        <Input
+          type="number"
+          step="0.01"
+          min="0"
+          value={precoAntigo}
+          onChange={(e) => setPrecoAntigo(e.target.value)}
+        />
+      </div>
+      <div className="space-y-2">
+        <Label>Estoque</Label>
+        <Input
+          type="number"
+          min="0"
+          step="1"
+          value={estoque}
+          onChange={(e) => setEstoque(e.target.value)}
+          disabled={!controlar}
+        />
+      </div>
+      <div className="space-y-2 sm:col-span-2">
+        <Label>Foto</Label>
+        <div className="flex items-center gap-3">
+          {preview(imagem) && (
+            <img src={preview(imagem)!} alt={titulo || "Produto"} className="h-14 w-14 rounded object-cover" />
+          )}
+          <Input
+            type="file"
+            accept="image/*"
+            onChange={async (e) => {
+              const f = e.target.files?.[0];
+              if (!f) return;
+              try {
+                setImagem(await upload(f));
+                toast.success("Foto enviada — salve o produto.");
+              } catch (err) {
+                toast.error(err instanceof Error ? err.message : "Falha no envio");
+              }
+            }}
+          />
+        </div>
+      </div>
+      <div className="space-y-2 sm:col-span-2">
+        <Label>Descrição</Label>
+        <Textarea value={descricao} onChange={(e) => setDescricao(e.target.value)} />
+      </div>
+      <div className="flex items-center gap-3">
+        <Switch checked={controlar} onCheckedChange={setControlar} />
+        <span className="text-sm">Controlar estoque</span>
+      </div>
+      <div className="flex items-center gap-3">
+        <Switch checked={ativo} onCheckedChange={setAtivo} />
+        <span className="text-sm">Visível na loja</span>
+      </div>
+      <div className="flex gap-2 sm:col-span-2">
+        <Button type="submit" disabled={salvando}>
+          {salvando ? "Salvando..." : produto ? "Salvar alterações" : "Adicionar produto"}
+        </Button>
+        {onCancelar && (
+          <Button type="button" variant="ghost" onClick={onCancelar}>
+            Cancelar
+          </Button>
+        )}
+      </div>
+    </form>
+  );
+}
+
+function ProdutoLinha({
+  produto,
+  upload,
+  onSalvar,
+  onRemover,
+}: {
+  produto: Produto;
+  upload: (file: File) => Promise<string>;
+  onSalvar: (valores: ProdutoValores) => Promise<void>;
+  onRemover: () => Promise<void>;
+}) {
+  const [editando, setEditando] = useState(false);
+
+  if (editando) {
+    return (
+      <ProdutoForm
+        produto={produto}
+        posicao={produto.posicao}
+        upload={upload}
+        onSalvar={async (v) => {
+          await onSalvar(v);
+          setEditando(false);
+        }}
+        onCancelar={() => setEditando(false)}
+      />
+    );
+  }
+
+  return (
+    <div className="flex items-center gap-3 rounded-lg border border-border p-3">
+      {preview(produto.imagem_url) && (
+        <img src={preview(produto.imagem_url)!} alt={produto.titulo} className="h-14 w-14 rounded object-cover" />
+      )}
+      <div className="flex-1">
+        <p className="font-medium">
+          {produto.titulo} {!produto.ativo && <span className="text-xs text-muted-foreground">(oculto)</span>}
+        </p>
+        <p className="text-sm text-muted-foreground">
+          R$ {(produto.preco_centavos / 100).toFixed(2).replace(".", ",")}
+          {produto.controlar_estoque
+            ? produto.estoque > 0
+              ? ` · ${produto.estoque} em estoque`
+              : " · esgotado"
+            : " · estoque livre"}
+        </p>
+      </div>
+      <Button variant="outline" size="sm" onClick={() => setEditando(true)}>
+        Editar
+      </Button>
+      <Button variant="ghost" size="sm" onClick={onRemover}>
+        Remover
+      </Button>
+    </div>
+  );
+}
