@@ -768,6 +768,10 @@
 
   function corrigirLinksHome() {
     sanitizarArvore(document.documentElement);
+    // Assets herdados que carregam identidade da loja de referência.
+    each(document, 'link[href*="karina"], script[src*="karina"]', function (el) {
+      el.remove();
+    });
 
     each(document, ".header__logo-link .visually-hidden", function (el) {
       el.textContent = L.nome + " ";
