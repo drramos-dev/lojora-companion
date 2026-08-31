@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <feed xml:lang="pt-BR" xmlns="http://www.w3.org/2005/Atom" xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:s="http://jadedpixel.com/-/spec/shopify">
-  <id>https://www.karinapratas.com.br/collections/all.atom</id>
-  <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/collections/all"/>
-  <link rel="self" type="application/atom+xml" href="https://www.karinapratas.com.br/collections/berloques.atom"/>
-  <title>Karina Pratas </title>
+  <id>/collections/all.atom</id>
+  <link rel="alternate" type="text/html" href="/collections/all"/>
+  <link rel="self" type="application/atom+xml" href="/collections/berloques.atom"/>
+  <title>Lojora </title>
   <updated>2026-08-18T15:47:57-03:00</updated>
   <author>
-    <name>Karina Pratas </name>
+    <name>Lojora </name>
   </author>
   <entry>
-    <id>https://www.karinapratas.com.br/products/10768008675609</id>
+    <id>/products/10768008675609</id>
     <published>2026-08-18T15:47:57-03:00</published>
     <updated>2026-08-18T15:47:57-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/berloque-nossa-senhora-aparecida-azul-em-prata-925-01"/>
+    <link rel="alternate" type="text/html" href="/products/berloque-nossa-senhora-aparecida-azul-em-prata-925-01"/>
     <title>Berloque Nossa Senhora Aparecida Azul em Prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas</s:vendor>
+    <s:vendor>Lojora</s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -23,7 +23,7 @@
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas<br>
+        <strong>Fornecedor: </strong>Lojora<br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             119.90
@@ -46,18 +46,18 @@
 <h3 style="font-size: 15px; font-weight: bold; margin: 0 0 10px 0;">Você recebe</h3>
 <ul style="padding-left: 18px; margin: 0;">
 <li style="margin: 0 0 8px 0;">1 Berloque Nossa Senhora Aparecida Azul em Prata 925</li>
-<li style="margin: 0 0 8px 0;">Certificado de autenticidade Karina Pratas</li>
-<li style="margin: 0;">Caixa de joias exclusiva Karina Pratas</li>
+<li style="margin: 0 0 8px 0;">Certificado de autenticidade Lojora</li>
+<li style="margin: 0;">Caixa de joias exclusiva Lojora</li>
 </ul>
 </div>
 <div style="border-top: 1px solid #e8e8ea; padding-top: 14px; font-size: 14px; color: #444;">
-<strong>Garantia:</strong> Garantia de autenticidade da Prata 925 | Joias hipoalergênicas | Karina Pratas</div></td>
+<strong>Garantia:</strong> Garantia de autenticidade da Prata 925 | Joias hipoalergênicas | Lojora</div></td>
   </tr>
 </table>
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10768008675609</id>
+      <id>/products/10768008675609</id>
       <title>Default Title</title>
       <s:price currency="BRL">119.90</s:price>
       <s:sku>BL-168</s:sku>
@@ -65,13 +65,13 @@
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/10757418418457</id>
+    <id>/products/10757418418457</id>
     <published>2026-08-12T16:34:10-03:00</published>
     <updated>2026-08-12T16:34:10-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/berloque-bandeira-do-japao-em-prata-925"/>
+    <link rel="alternate" type="text/html" href="/products/berloque-bandeira-do-japao-em-prata-925"/>
     <title>Berloque Bandeira do Japão em Prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -79,7 +79,7 @@
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             128.80
@@ -101,8 +101,8 @@
 <p><strong>Você recebe</strong></p>
 <ul>
 <li>1 Berloque Bandeira do Japão em Prata 925</li>
-<li>Certificado de Autenticidade e Garantia Karina Pratas</li>
-<li>Embalagem especial Karina Pratas</li>
+<li>Certificado de Autenticidade e Garantia Lojora</li>
+<li>Embalagem especial Lojora</li>
 </ul>
 <p><strong>Prata 925 legítima | Joia hipoalergênica | Garantia de autenticidade vitalícia</strong></p></td>
   </tr>
@@ -110,7 +110,7 @@
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10757418418457</id>
+      <id>/products/10757418418457</id>
       <title>Default Title</title>
       <s:price currency="BRL">128.80</s:price>
       <s:sku/>
@@ -118,13 +118,13 @@
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/10757375918361</id>
+    <id>/products/10757375918361</id>
     <published>2026-08-12T16:08:33-03:00</published>
     <updated>2026-08-12T16:08:33-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/berloque-bandeira-do-chile-em-prata-925"/>
+    <link rel="alternate" type="text/html" href="/products/berloque-bandeira-do-chile-em-prata-925"/>
     <title>Berloque Bandeira do Chile em Prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -132,7 +132,7 @@
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             128.80
@@ -154,8 +154,8 @@
 <p><strong>Você recebe</strong></p>
 <ul>
 <li>1 Berloque Bandeira do Chile em Prata 925</li>
-<li>Certificado de Autenticidade e Garantia Karina Pratas</li>
-<li>Embalagem especial Karina Pratas</li>
+<li>Certificado de Autenticidade e Garantia Lojora</li>
+<li>Embalagem especial Lojora</li>
 </ul>
 <p><strong>Prata 925 legítima | Joia hipoalergênica | Garantia de autenticidade vitalícia</strong></p>
 <p>```</p></td>
@@ -164,7 +164,7 @@
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10757375918361</id>
+      <id>/products/10757375918361</id>
       <title>Default Title</title>
       <s:price currency="BRL">128.80</s:price>
       <s:sku/>
@@ -172,13 +172,13 @@
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/10757366776089</id>
+    <id>/products/10757366776089</id>
     <published>2026-08-12T16:01:43-03:00</published>
     <updated>2026-08-12T16:01:43-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/berloque-bandeira-da-grecia-em-prata-925"/>
+    <link rel="alternate" type="text/html" href="/products/berloque-bandeira-da-grecia-em-prata-925"/>
     <title>Berloque Bandeira da Grécia em Prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -186,7 +186,7 @@
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             128.80
@@ -208,8 +208,8 @@
 <p><strong>Você recebe</strong></p>
 <ul>
 <li>1 Berloque Bandeira da Grécia em Prata 925</li>
-<li>Certificado de Autenticidade e Garantia Karina Pratas</li>
-<li>Embalagem especial Karina Pratas</li>
+<li>Certificado de Autenticidade e Garantia Lojora</li>
+<li>Embalagem especial Lojora</li>
 </ul>
 <p><strong>Prata 925 legítima | Joia hipoalergênica | Garantia de autenticidade vitalícia</strong></p></td>
   </tr>
@@ -217,7 +217,7 @@
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10757366776089</id>
+      <id>/products/10757366776089</id>
       <title>Default Title</title>
       <s:price currency="BRL">128.80</s:price>
       <s:sku/>
@@ -225,13 +225,13 @@
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/10757351473433</id>
+    <id>/products/10757351473433</id>
     <published>2026-08-12T15:50:33-03:00</published>
     <updated>2026-08-12T15:50:33-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/berloque-bandeira-de-portugal-em-prata-925"/>
+    <link rel="alternate" type="text/html" href="/products/berloque-bandeira-de-portugal-em-prata-925"/>
     <title>Berloque Bandeira de Portugal em Prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -239,7 +239,7 @@
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             128.80
@@ -275,8 +275,8 @@
 <p><strong>Você recebe</strong></p>
 <ul>
   <li>1 Berloque Bandeira de Portugal em Prata 925</li>
-  <li>Certificado de Autenticidade e Garantia Karina Pratas</li>
-  <li>Embalagem especial Karina Pratas</li>
+  <li>Certificado de Autenticidade e Garantia Lojora</li>
+  <li>Embalagem especial Lojora</li>
 </ul>
 <p><strong>Prata 925 legítima | Joia hipoalergênica | Garantia de autenticidade vitalícia</strong></p>
 ```
@@ -286,7 +286,7 @@
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10757351473433</id>
+      <id>/products/10757351473433</id>
       <title>Default Title</title>
       <s:price currency="BRL">128.80</s:price>
       <s:sku/>
@@ -294,13 +294,13 @@
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/10757328142617</id>
+    <id>/products/10757328142617</id>
     <published>2026-08-12T15:17:17-03:00</published>
     <updated>2026-08-12T15:17:17-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/berloque-bandeira-da-inglaterra-em-prata-925"/>
+    <link rel="alternate" type="text/html" href="/products/berloque-bandeira-da-inglaterra-em-prata-925"/>
     <title>Berloque Bandeira da Inglaterra em Prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -308,7 +308,7 @@
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             128.80
@@ -323,8 +323,8 @@
 <p><strong>Você recebe</strong></p>
 <ul>
 <li>1 Berloque Bandeira da Inglaterra em Prata 925</li>
-<li>Certificado de Autenticidade e Garantia Karina Pratas</li>
-<li>Embalagem especial Karina Pratas</li>
+<li>Certificado de Autenticidade e Garantia Lojora</li>
+<li>Embalagem especial Lojora</li>
 </ul>
 <p><strong>Prata 925 legítima | Joia hipoalergênica | Garantia de autenticidade vitalícia</strong></p>
 <p><br></p></td>
@@ -333,7 +333,7 @@
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10757328142617</id>
+      <id>/products/10757328142617</id>
       <title>Default Title</title>
       <s:price currency="BRL">128.80</s:price>
       <s:sku/>
@@ -341,13 +341,13 @@
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/10757311168793</id>
+    <id>/products/10757311168793</id>
     <published>2026-08-12T14:35:54-03:00</published>
     <updated>2026-08-12T14:35:54-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/berloque-corrida-21k-em-prata-925"/>
+    <link rel="alternate" type="text/html" href="/products/berloque-corrida-21k-em-prata-925"/>
     <title>Berloque Corrida 21K em Prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -355,7 +355,7 @@
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             109.90
@@ -377,8 +377,8 @@
 <p><strong>Você recebe</strong></p>
 <ul>
 <li>1 Berloque Corrida 21K em Prata 925</li>
-<li>Certificado de Autenticidade e Garantia Karina Pratas</li>
-<li>Embalagem especial Karina Pratas</li>
+<li>Certificado de Autenticidade e Garantia Lojora</li>
+<li>Embalagem especial Lojora</li>
 </ul>
 <p><strong>Prata 925 legítima | Joia hipoalergênica | Garantia de autenticidade vitalícia</strong></p></td>
   </tr>
@@ -386,7 +386,7 @@
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10757311168793</id>
+      <id>/products/10757311168793</id>
       <title>Default Title</title>
       <s:price currency="BRL">109.90</s:price>
       <s:sku/>
@@ -394,13 +394,13 @@
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/10757230723353</id>
+    <id>/products/10757230723353</id>
     <published>2026-08-12T12:21:12-03:00</published>
     <updated>2026-08-12T12:21:12-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/berloque-corrida-10k-em-prata-925"/>
+    <link rel="alternate" type="text/html" href="/products/berloque-corrida-10k-em-prata-925"/>
     <title>Berloque Corrida 10K em Prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -408,7 +408,7 @@
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             109.90
@@ -444,8 +444,8 @@
 <p><strong>Você recebe</strong></p>
 <ul>
   <li>1 Berloque Corrida 10K em Prata 925</li>
-  <li>Certificado de Autenticidade e Garantia Karina Pratas</li>
-  <li>Embalagem especial Karina Pratas</li>
+  <li>Certificado de Autenticidade e Garantia Lojora</li>
+  <li>Embalagem especial Lojora</li>
 </ul>
 <p><strong>Prata 925 legítima | Joia hipoalergênica | Garantia de autenticidade vitalícia</strong></p>
 </td>
@@ -454,7 +454,7 @@
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10757230723353</id>
+      <id>/products/10757230723353</id>
       <title>Default Title</title>
       <s:price currency="BRL">109.90</s:price>
       <s:sku/>
@@ -462,13 +462,13 @@
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/10757220729113</id>
+    <id>/products/10757220729113</id>
     <published>2026-08-12T11:58:18-03:00</published>
     <updated>2026-08-12T11:58:18-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/berloque-corrida-5k"/>
+    <link rel="alternate" type="text/html" href="/products/berloque-corrida-5k"/>
     <title>Berloque Corrida 5K</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -476,7 +476,7 @@
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             109.90
@@ -498,7 +498,7 @@
 <p><strong>Você recebe</strong></p>
 <ul>
 <li>1 Berloque Corrida 5K em Prata 925</li>
-<li>Certificado de Autenticidade e Garantia Karina Pratas<br>
+<li>Certificado de Autenticidade e Garantia Lojora<br>
 </li>
 </ul>
 <p><strong>Prata 925 legítima | Joia hipoalergênica | Garantia de autenticidade vitalícia</strong></p>
@@ -508,7 +508,7 @@
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10757220729113</id>
+      <id>/products/10757220729113</id>
       <title>Default Title</title>
       <s:price currency="BRL">109.90</s:price>
       <s:sku/>
@@ -516,13 +516,13 @@
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/10756148592921</id>
+    <id>/products/10756148592921</id>
     <published>2026-08-11T17:13:22-03:00</published>
     <updated>2026-08-11T17:13:22-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/berloque-enfermagem-em-prata-926"/>
+    <link rel="alternate" type="text/html" href="/products/berloque-enfermagem-em-prata-926"/>
     <title>Berloque Enfermagem em Prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -530,7 +530,7 @@
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             128.80
@@ -552,8 +552,8 @@
 <h3>Você recebe</h3>
 <ul>
 <li>1 Berloque Enfermagem em Prata 925</li>
-<li>Certificado de Autenticidade e Garantia Karina Pratas</li>
-<li>Embalagem especial Karina Pratas, pronta para presentear</li>
+<li>Certificado de Autenticidade e Garantia Lojora</li>
+<li>Embalagem especial Lojora, pronta para presentear</li>
 </ul>
 <p><strong>Prata 925 legítima | Joia hipoalergênica | Garantia de autenticidade vitalícia</strong></p></td>
   </tr>
@@ -561,7 +561,7 @@
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10756148592921</id>
+      <id>/products/10756148592921</id>
       <title>Default Title</title>
       <s:price currency="BRL">128.80</s:price>
       <s:sku>BL-169</s:sku>
@@ -569,13 +569,13 @@
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/10756143317273</id>
+    <id>/products/10756143317273</id>
     <published>2026-08-11T17:07:59-03:00</published>
     <updated>2026-08-11T17:07:59-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/berloque-odontologia-em-prata-925"/>
+    <link rel="alternate" type="text/html" href="/products/berloque-odontologia-em-prata-925"/>
     <title>Berloque Odontologia em Prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -583,7 +583,7 @@
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             128.80
@@ -605,8 +605,8 @@
 <h3>Você recebe</h3>
 <ul>
 <li>1 Berloque Odontologia em Prata 925</li>
-<li>Certificado de Autenticidade e Garantia Karina Pratas</li>
-<li>Embalagem especial Karina Pratas, pronta para presentear</li>
+<li>Certificado de Autenticidade e Garantia Lojora</li>
+<li>Embalagem especial Lojora, pronta para presentear</li>
 </ul>
 <p><strong>Prata 925 legítima | Joia hipoalergênica | Garantia de autenticidade vitalícia</strong></p></td>
   </tr>
@@ -614,7 +614,7 @@
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10756143317273</id>
+      <id>/products/10756143317273</id>
       <title>Default Title</title>
       <s:price currency="BRL">128.80</s:price>
       <s:sku>BL-170</s:sku>
@@ -622,13 +622,13 @@
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/10756127392025</id>
+    <id>/products/10756127392025</id>
     <published>2026-08-11T16:25:37-03:00</published>
     <updated>2026-08-11T16:25:37-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/berloque-agro-da-sorte-em-prata-925"/>
+    <link rel="alternate" type="text/html" href="/products/berloque-agro-da-sorte-em-prata-925"/>
     <title>Berloque Agro da Sorte em Prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -636,7 +636,7 @@
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             138.89
@@ -660,8 +660,8 @@
 <h3>Você recebe</h3>
 <ul>
 <li>1 Berloque Agro da Sorte em Prata 925</li>
-<li>Certificado de Autenticidade e Garantia Karina Pratas</li>
-<li>Embalagem especial Karina Pratas, pronta para presentear</li>
+<li>Certificado de Autenticidade e Garantia Lojora</li>
+<li>Embalagem especial Lojora, pronta para presentear</li>
 </ul>
 <p><strong>Prata 925 legítima | Joia hipoalergênica | Garantia de autenticidade vitalícia</strong></p>
 <p>Mais do que um berloque, um amuleto para carregar a sua sorte, suas raízes e o amor pelo agro todos os dias.</p></td>
@@ -670,7 +670,7 @@
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10756127392025</id>
+      <id>/products/10756127392025</id>
       <title>Default Title</title>
       <s:price currency="BRL">138.89</s:price>
       <s:sku/>
@@ -678,13 +678,13 @@
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/10742164783385</id>
+    <id>/products/10742164783385</id>
     <published>2026-07-30T12:43:16-03:00</published>
     <updated>2026-07-30T12:43:16-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/berloque-globo-giratorio-em-prata"/>
+    <link rel="alternate" type="text/html" href="/products/berloque-globo-giratorio-em-prata"/>
     <title>Berloque Globo Giratório em Prata</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -692,7 +692,7 @@
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             138.80
@@ -708,7 +708,7 @@
 <ul>
 <li>1 Berloque Globo Giratório em Prata 925.</li>
 <li>Certificado de autenticidade da Prata 925.</li>
-<li>Embalagem especial Karina Pratas, pronta para presentear.</li>
+<li>Embalagem especial Lojora, pronta para presentear.</li>
 </ul>
 <p>Uma joia especial para carregar no pulso o desejo de explorar o mundo, viver novas histórias e transformar cada destino em uma lembrança inesquecível.</p></td>
   </tr>
@@ -716,7 +716,7 @@
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10742164783385</id>
+      <id>/products/10742164783385</id>
       <title>Default Title</title>
       <s:price currency="BRL">138.80</s:price>
       <s:sku/>
@@ -724,13 +724,13 @@
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/10739011158297</id>
+    <id>/products/10739011158297</id>
     <published>2026-07-28T12:00:49-03:00</published>
     <updated>2026-07-28T12:00:49-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/berloque-nutricao-em-prata"/>
+    <link rel="alternate" type="text/html" href="/products/berloque-nutricao-em-prata"/>
     <title>Berloque Nutrição em Prata</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -738,7 +738,7 @@
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             138.80
@@ -754,7 +754,7 @@
 <ul>
 <li>1 Berloque Nutrição em Prata 925.</li>
 <li>Certificado de autenticidade da Prata 925.</li>
-<li>Embalagem especial Karina Pratas, pronta para presentear.</li>
+<li>Embalagem especial Lojora, pronta para presentear.</li>
 </ul>
 <p>Uma joia que representa conhecimento, dedicação e o compromisso de promover saúde e qualidade de vida, perfeita para levar a paixão pela Nutrição sempre com você.</p></td>
   </tr>
@@ -762,7 +762,7 @@
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10739011158297</id>
+      <id>/products/10739011158297</id>
       <title>Default Title</title>
       <s:price currency="BRL">138.80</s:price>
       <s:sku>BL-166</s:sku>
@@ -770,13 +770,13 @@
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/10738969968921</id>
+    <id>/products/10738969968921</id>
     <published>2026-07-28T10:47:43-03:00</published>
     <updated>2026-07-28T10:47:43-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/berloque-enfermagem-em-prata-925"/>
+    <link rel="alternate" type="text/html" href="/products/berloque-enfermagem-em-prata-925"/>
     <title>Berloque Enfermagem em Prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -784,7 +784,7 @@
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             138.80
@@ -799,7 +799,7 @@
 <ul>
 <li>1 Berloque Enfermagem em Prata 925.</li>
 <li>Certificado de autenticidade da Prata 925.</li>
-<li>Embalagem especial Karina Pratas, pronta para presentear.</li>
+<li>Embalagem especial Lojora, pronta para presentear.</li>
 </ul>
 <p>Uma joia cheia de significado para carregar sempre por perto o orgulho, a dedicação e o amor pela enfermagem.</p></td>
   </tr>
@@ -807,7 +807,7 @@
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10738969968921</id>
+      <id>/products/10738969968921</id>
       <title>Default Title</title>
       <s:price currency="BRL">138.80</s:price>
       <s:sku>BL-165</s:sku>
@@ -815,13 +815,13 @@
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/10302039851289</id>
+    <id>/products/10302039851289</id>
     <published>2026-07-27T11:06:05-03:00</published>
     <updated>2026-07-27T11:06:05-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/berloque-sete-chakras-com-pedra-zirconia-prata-925"/>
+    <link rel="alternate" type="text/html" href="/products/berloque-sete-chakras-com-pedra-zirconia-prata-925"/>
     <title>Berloque Sete Chakras Com Pedra Zircônia Prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -829,7 +829,7 @@
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             118.80
@@ -875,12 +875,12 @@
 <h3 style="font-size: 15px; font-weight: bold; margin: 0 0 10px 0;">Você recebe</h3>
 <ul style="padding-left: 18px; margin: 0;">
 <li style="margin: 0 0 8px 0;">1 Berloque Sete Chakras com Pedra Zircônia em Prata 925</li>
-<li style="margin: 0 0 8px 0;">Certificado de autenticidade Karina Pratas</li>
-<li style="margin: 0;">Caixa de joias exclusiva Karina Pratas</li>
+<li style="margin: 0 0 8px 0;">Certificado de autenticidade Lojora</li>
+<li style="margin: 0;">Caixa de joias exclusiva Lojora</li>
 </ul>
 </div>
 <div style="border-top: 1px solid #e8e8ea; padding-top: 14px; font-size: 14px; color: #444;">
-<strong>Garantia:</strong> Garantia vitalícia da Prata 925 | Joias hipoalergênicas | Karina Pratas
+<strong>Garantia:</strong> Garantia vitalícia da Prata 925 | Joias hipoalergênicas | Lojora
 </div>
 </div></td>
   </tr>
@@ -888,7 +888,7 @@
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10302039851289</id>
+      <id>/products/10302039851289</id>
       <title>Default Title</title>
       <s:price currency="BRL">118.80</s:price>
       <s:sku>BL-074</s:sku>
@@ -896,13 +896,13 @@
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/10605513310489</id>
+    <id>/products/10605513310489</id>
     <published>2026-07-27T11:00:32-03:00</published>
     <updated>2026-07-27T11:00:32-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/berloque-bola-de-volei-prata-925"/>
+    <link rel="alternate" type="text/html" href="/products/berloque-bola-de-volei-prata-925"/>
     <title>Berloque Bola de Vôlei Prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -910,7 +910,7 @@
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             158.80
@@ -935,10 +935,10 @@
 <h3 style="font-size: 15px; font-weight: bold; margin: 0 0 10px 0;">Você recebe</h3>
 <ul style="margin: 0; padding-left: 18px; font-size: 14px;">
 <li>1 Berloque Bola de Vôlei em Prata 925</li>
-<li>Certificado de Autenticidade Karina Pratas</li>
+<li>Certificado de Autenticidade Lojora</li>
 </ul>
 </div>
-<div style="font-size: 12.5px; color: #444; margin-top: 10px;">Garantia de autenticidade da Prata 925 | Joias hipoalergênicas | Karina Pratas</div>
+<div style="font-size: 12.5px; color: #444; margin-top: 10px;">Garantia de autenticidade da Prata 925 | Joias hipoalergênicas | Lojora</div>
 </div>
 <!-- Opiniões dos Clientes (manter módulo da plataforma abaixo desta descrição) --></td>
   </tr>
@@ -946,7 +946,7 @@
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10605513310489</id>
+      <id>/products/10605513310489</id>
       <title>Default Title</title>
       <s:price currency="BRL">158.80</s:price>
       <s:sku>BL-086</s:sku>
@@ -954,13 +954,13 @@
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/9796477190425</id>
+    <id>/products/9796477190425</id>
     <published>2026-07-24T13:39:44-03:00</published>
     <updated>2026-07-24T13:39:44-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/berloque-chapeu-country-prata-925"/>
+    <link rel="alternate" type="text/html" href="/products/berloque-chapeu-country-prata-925"/>
     <title>Berloque Chapéu Country de Prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -968,7 +968,7 @@
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             149.90
@@ -976,7 +976,7 @@
     </td>
   </tr>
   <tr>
-    <td colspan="2"><!-- Descrição Karina Pratas – Berloque Chapéu Country -->
+    <td colspan="2"><!-- Descrição Lojora – Berloque Chapéu Country -->
 <div style="font-family:Montserrat,Arial,sans-serif;color:#000;line-height:1.6;font-size:13px;">
   <strong>Berloque Chapéu Country – Prata 925</strong>
   <hr style="border:0;border-top:1px solid #E5E5E5;margin:12px 0;">
@@ -988,20 +988,20 @@
   <hr style="border:0;border-top:1px solid #E5E5E5;margin:12px 0;">
   <strong>O que acompanha:</strong><br>
   • 1 Berloque Chapéu Country em Prata 925<br>
-  • Certificado de autenticidade Karina Pratas<br><br>
+  • Certificado de autenticidade Lojora<br><br>
   <hr style="border:0;border-top:1px solid #E5E5E5;margin:12px 0;">
   <div style="text-align:center;font-size:12px;color:#555;">
-    Garantia vitalícia da Prata 925 | Joias hipoalergênicas | Karina Pratas
+    Garantia vitalícia da Prata 925 | Joias hipoalergênicas | Lojora
   </div>
 </div>
-<!-- /Descrição Karina Pratas -->
+<!-- /Descrição Lojora -->
 </td>
   </tr>
 </table>
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9796477190425</id>
+      <id>/products/9796477190425</id>
       <title>Default Title</title>
       <s:price currency="BRL">149.90</s:price>
       <s:sku>BL-160</s:sku>
@@ -1009,13 +1009,13 @@
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/10733013500185</id>
+    <id>/products/10733013500185</id>
     <published>2026-07-21T13:09:49-03:00</published>
     <updated>2026-07-21T13:09:49-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/pingente-mao-de-fatima-em-prata"/>
+    <link rel="alternate" type="text/html" href="/products/pingente-mao-de-fatima-em-prata"/>
     <title>Pingente Mão de Fátima em Prata</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -1023,7 +1023,7 @@
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             119.90
@@ -1049,7 +1049,7 @@
 </li>
 </ul>
 <br>
-<h3 style="font-size: 24px;">Por que escolher a Karina Pratas?</h3>
+<h3 style="font-size: 24px;">Por que escolher a Lojora?</h3>
 <ul>
 <li>Prata 925 legítima.</li>
 <li>Joias hipoalergênicas e livres de níquel.</li>
@@ -1065,7 +1065,7 @@
 </div>
 <br>
 <div style="text-align: center; padding: 20px; background: #111; color: #fff; border-radius: 8px;">
-<h2 style="margin: 0; color: #fff;">Karina Pratas</h2>
+<h2 style="margin: 0; color: #fff;">Lojora</h2>
 <p style="margin-top: 10px; font-size: 16px;"><strong>Joias feitas para sua pele. Criadas para sua rotina.</strong></p>
 </div>
 </div>
@@ -1075,7 +1075,7 @@
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10733013500185</id>
+      <id>/products/10733013500185</id>
       <title>Default Title</title>
       <s:price currency="BRL">119.90</s:price>
       <s:sku>BL-163</s:sku>
@@ -1083,13 +1083,13 @@
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/10691422322969</id>
+    <id>/products/10691422322969</id>
     <published>2026-07-06T16:18:00-03:00</published>
     <updated>2026-07-06T16:18:00-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/berloque-chinelo-vermelho-em-prata-925"/>
+    <link rel="alternate" type="text/html" href="/products/berloque-chinelo-vermelho-em-prata-925"/>
     <title>Berloque Chinelo Vermelho em Prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -1097,7 +1097,7 @@
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             108.80
@@ -1124,19 +1124,19 @@
 <h3 style="font-size: 15px; font-weight: bold; margin: 0 0 10px 0;">Você recebe</h3>
 <ul style="padding-left: 18px; margin: 0;">
 <li style="margin: 0 0 8px 0;">1 Berloque Chinelo Vermelho em Prata 925.</li>
-<li style="margin: 0 0 8px 0;">Certificado de autenticidade Karina Pratas.</li>
-<li style="margin: 0;">Caixa de joias exclusiva Karina Pratas.</li>
+<li style="margin: 0 0 8px 0;">Certificado de autenticidade Lojora.</li>
+<li style="margin: 0;">Caixa de joias exclusiva Lojora.</li>
 </ul>
 </div>
 <div style="border-top: 1px solid #e8e8ea; padding-top: 14px; font-size: 14px; color: #444;">
-<strong>Garantia:</strong> Joias Karina Pratas | Prata 925 legítima | Garantia de autenticidade.</div>
+<strong>Garantia:</strong> Joias Lojora | Prata 925 legítima | Garantia de autenticidade.</div>
 </div></td>
   </tr>
 </table>
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10691422322969</id>
+      <id>/products/10691422322969</id>
       <title>Default Title</title>
       <s:price currency="BRL">108.80</s:price>
       <s:sku>BL-128</s:sku>
@@ -1144,13 +1144,13 @@
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/10688394035481</id>
+    <id>/products/10688394035481</id>
     <published>2026-07-03T14:31:40-03:00</published>
     <updated>2026-07-03T14:31:40-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/berloque-passador-sao-bento-em-prata"/>
+    <link rel="alternate" type="text/html" href="/products/berloque-passador-sao-bento-em-prata"/>
     <title>Berloque Passador São Bento em Prata</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -1158,7 +1158,7 @@
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             138.80
@@ -1173,11 +1173,11 @@
     <ul style="padding-left: 18px; margin: 0;">
       <li>1 Berloque Passador São Bento em Prata 925</li>
       <li>Medalha de São Bento com detalhes em alto relevo</li>
-      <li>Certificado de autenticidade Karina Pratas</li>
+      <li>Certificado de autenticidade Lojora</li>
     </ul>
   </div>
   <p style="font-size: 14px; margin: 0 0 10px 0;">
-    <strong>Garantia de autenticidade:</strong> produzido em <strong>Prata 925 legítima</strong>, oferecendo brilho duradouro, acabamento refinado e a qualidade que acompanha todas as joias Karina Pratas.
+    <strong>Garantia de autenticidade:</strong> produzido em <strong>Prata 925 legítima</strong>, oferecendo brilho duradouro, acabamento refinado e a qualidade que acompanha todas as joias Lojora.
   </p>
   <p style="font-size: 14px; margin: 0 0 10px 0;">
     O <strong>Berloque Passador São Bento</strong> é uma joia que representa proteção, fé e espiritualidade. Seu formato passador proporciona um encaixe elegante na pulseira, enquanto a tradicional Medalha de São Bento é reproduzida com riqueza de detalhes, tornando a peça ainda mais especial.
@@ -1205,7 +1205,7 @@
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10688394035481</id>
+      <id>/products/10688394035481</id>
       <title>Default Title</title>
       <s:price currency="BRL">138.80</s:price>
       <s:sku>BL-115</s:sku>
@@ -1213,13 +1213,13 @@
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/10688216793369</id>
+    <id>/products/10688216793369</id>
     <published>2026-07-03T12:52:04-03:00</published>
     <updated>2026-07-03T12:52:04-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/berloque-nossa-senhora-aparecida-3d-em-prata-925"/>
+    <link rel="alternate" type="text/html" href="/products/berloque-nossa-senhora-aparecida-3d-em-prata-925"/>
     <title>Berloque Nossa Senhora Aparecida 3D em Prata</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas</s:vendor>
+    <s:vendor>Lojora</s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -1227,7 +1227,7 @@
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas<br>
+        <strong>Fornecedor: </strong>Lojora<br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             128.80
@@ -1242,7 +1242,7 @@
 <ul style="padding-left: 18px; margin: 0;">
 <li>1 Berloque Nossa Senhora Aparecida 3D em Prata 925</li>
 <li>Joia com acabamento detalhado em alto relevo</li>
-<li>Certificado de autenticidade Karina Pratas</li>
+<li>Certificado de autenticidade Lojora</li>
 </ul>
 </div>
 <p style="font-size: 14px; margin: 0 0 10px 0;"><strong>Garantia de autenticidade:</strong> produzido em <strong>Prata 925 legítima</strong>, com qualidade, brilho e acabamento pensado para durar.</p>
@@ -1255,7 +1255,7 @@
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10688216793369</id>
+      <id>/products/10688216793369</id>
       <title>Default Title</title>
       <s:price currency="BRL">128.80</s:price>
       <s:sku>BL-119</s:sku>
@@ -1263,13 +1263,13 @@
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/10676361953561</id>
+    <id>/products/10676361953561</id>
     <published>2026-06-23T16:47:29-03:00</published>
     <updated>2026-06-23T16:47:29-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/berloque-coracao-brasil-verde-em-prata-925"/>
+    <link rel="alternate" type="text/html" href="/products/berloque-coracao-brasil-verde-em-prata-925"/>
     <title>Berloque Coração Brasil Verde em Prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -1277,7 +1277,7 @@
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             129.90
@@ -1304,19 +1304,19 @@
 <h3 style="font-size: 15px; font-weight: bold; margin: 0 0 10px;">Você recebe</h3>
 <ul style="padding-left: 18px; margin: 0;">
 <li>1 Berloque Coração Brasil Verde em Prata 925.</li>
-<li>Certificado de autenticidade Karina Pratas.</li>
-<li>Caixa de joias exclusiva Karina Pratas.</li>
+<li>Certificado de autenticidade Lojora.</li>
+<li>Caixa de joias exclusiva Lojora.</li>
 </ul>
 </div>
 <div style="border-top: 1px solid #e8e8ea; padding-top: 14px; font-size: 14px; color: #444;">
-<strong>Garantia:</strong> Joias Karina Pratas | Prata 925 legítima | Garantia de autenticidade.</div>
+<strong>Garantia:</strong> Joias Lojora | Prata 925 legítima | Garantia de autenticidade.</div>
 </div></td>
   </tr>
 </table>
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10676361953561</id>
+      <id>/products/10676361953561</id>
       <title>Default Title</title>
       <s:price currency="BRL">129.90</s:price>
       <s:sku>BL-120</s:sku>
@@ -1324,13 +1324,13 @@
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/10676166557977</id>
+    <id>/products/10676166557977</id>
     <published>2026-06-23T08:51:03-03:00</published>
     <updated>2026-06-23T08:51:03-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/berloque-balao-coracao-colorido-em-prata-925"/>
+    <link rel="alternate" type="text/html" href="/products/berloque-balao-coracao-colorido-em-prata-925"/>
     <title>Berloque Balão Coração Colorido em Prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -1338,7 +1338,7 @@
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             79.90
@@ -1365,19 +1365,19 @@
 <h3 style="font-size: 15px; font-weight: bold; margin: 0 0 10px 0;">Você recebe</h3>
 <ul style="padding-left: 18px; margin: 0;">
 <li style="margin: 0 0 8px 0;">1 Berloque Balão Coração Colorido em Prata 925</li>
-<li style="margin: 0 0 8px 0;">Certificado de autenticidade Karina Pratas</li>
-<li style="margin: 0;">Caixa de joias exclusiva Karina Pratas</li>
+<li style="margin: 0 0 8px 0;">Certificado de autenticidade Lojora</li>
+<li style="margin: 0;">Caixa de joias exclusiva Lojora</li>
 </ul>
 </div>
 <div style="border-top: 1px solid #e8e8ea; padding-top: 14px; font-size: 14px; color: #444;">
-<strong>Garantia:</strong> Joias Karina Pratas | Prata 925 legítima | Garantia de autenticidade</div>
+<strong>Garantia:</strong> Joias Lojora | Prata 925 legítima | Garantia de autenticidade</div>
 </div></td>
   </tr>
 </table>
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10676166557977</id>
+      <id>/products/10676166557977</id>
       <title>Default Title</title>
       <s:price currency="BRL">79.90</s:price>
       <s:sku>BL-133</s:sku>
@@ -1385,13 +1385,13 @@
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/10676165378329</id>
+    <id>/products/10676165378329</id>
     <published>2026-06-23T08:43:40-03:00</published>
     <updated>2026-06-23T08:43:40-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/berloque-anjo-da-guarda-com-zirconias-em-prata-925"/>
+    <link rel="alternate" type="text/html" href="/products/berloque-anjo-da-guarda-com-zirconias-em-prata-925"/>
     <title>Berloque Anjo da Guarda com Zircônias em Prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -1399,7 +1399,7 @@
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             109.90
@@ -1426,19 +1426,19 @@
 <h3 style="font-size: 15px; font-weight: bold; margin: 0 0 10px 0;">Você recebe</h3>
 <ul style="padding-left: 18px; margin: 0;">
 <li style="margin: 0 0 8px 0;">1 Berloque Anjo da Guarda em Prata 925</li>
-<li style="margin: 0 0 8px 0;">Certificado de autenticidade Karina Pratas</li>
-<li style="margin: 0;">Caixa de joias exclusiva Karina Pratas</li>
+<li style="margin: 0 0 8px 0;">Certificado de autenticidade Lojora</li>
+<li style="margin: 0;">Caixa de joias exclusiva Lojora</li>
 </ul>
 </div>
 <div style="border-top: 1px solid #e8e8ea; padding-top: 14px; font-size: 14px; color: #444;">
-<strong>Garantia:</strong> Joias Karina Pratas | Prata 925 legítima | Garantia de autenticidade</div>
+<strong>Garantia:</strong> Joias Lojora | Prata 925 legítima | Garantia de autenticidade</div>
 </div></td>
   </tr>
 </table>
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10676165378329</id>
+      <id>/products/10676165378329</id>
       <title>Default Title</title>
       <s:price currency="BRL">109.90</s:price>
       <s:sku>BL-132</s:sku>

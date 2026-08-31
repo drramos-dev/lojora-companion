@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <feed xml:lang="pt-BR" xmlns="http://www.w3.org/2005/Atom" xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:s="http://jadedpixel.com/-/spec/shopify">
-  <id>https://www.karinapratas.com.br/collections/all.atom</id>
-  <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/collections/all"/>
-  <link rel="self" type="application/atom+xml" href="https://www.karinapratas.com.br/collections/aneis.atom"/>
-  <title>Karina Pratas </title>
+  <id>/collections/all.atom</id>
+  <link rel="alternate" type="text/html" href="/collections/all"/>
+  <link rel="self" type="application/atom+xml" href="/collections/aneis.atom"/>
+  <title>Lojora </title>
   <updated>2026-08-25T13:24:22-03:00</updated>
   <author>
-    <name>Karina Pratas </name>
+    <name>Lojora </name>
   </author>
   <entry>
-    <id>https://www.karinapratas.com.br/products/10774886973721</id>
+    <id>/products/10774886973721</id>
     <published>2026-08-25T13:24:22-03:00</published>
     <updated>2026-08-25T13:24:22-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/anel-solitario-elo-cristal-em-prata-925"/>
+    <link rel="alternate" type="text/html" href="/products/anel-solitario-elo-cristal-em-prata-925"/>
     <title>Anel Solitário Elo Cristal em Prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -23,7 +23,7 @@
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             148.80
@@ -72,7 +72,7 @@
     garantindo beleza, qualidade e durabilidade para a sua joia.
   </p>
   <p>
-    Todas as joias Karina Pratas acompanham <strong>Certificado de Autenticidade</strong>.
+    Todas as joias Lojora acompanham <strong>Certificado de Autenticidade</strong>.
   </p>
 </div></td>
   </tr>
@@ -80,49 +80,49 @@
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10774886973721</id>
+      <id>/products/10774886973721</id>
       <title>12</title>
       <s:price currency="BRL">148.80</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10774886973721</id>
+      <id>/products/10774886973721</id>
       <title>14</title>
       <s:price currency="BRL">148.80</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10774886973721</id>
+      <id>/products/10774886973721</id>
       <title>16</title>
       <s:price currency="BRL">148.80</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10774886973721</id>
+      <id>/products/10774886973721</id>
       <title>18</title>
       <s:price currency="BRL">148.80</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10774886973721</id>
+      <id>/products/10774886973721</id>
       <title>20</title>
       <s:price currency="BRL">148.80</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10774886973721</id>
+      <id>/products/10774886973721</id>
       <title>22</title>
       <s:price currency="BRL">148.80</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10774886973721</id>
+      <id>/products/10774886973721</id>
       <title>24</title>
       <s:price currency="BRL">148.80</s:price>
       <s:sku/>
@@ -130,13 +130,13 @@
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/10676168065305</id>
+    <id>/products/10676168065305</id>
     <published>2026-07-30T16:02:02-03:00</published>
     <updated>2026-07-30T16:02:02-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/anel-coracao-vermelho-com-zirconias-em-prata-925"/>
+    <link rel="alternate" type="text/html" href="/products/anel-coracao-vermelho-com-zirconias-em-prata-925"/>
     <title>Anel Solitário Coração Vermelho com Zircônias em Prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -144,7 +144,7 @@
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             148.80
@@ -171,12 +171,12 @@
 <h3 style="font-size: 15px; font-weight: bold; margin: 0 0 10px;">Você recebe</h3>
 <ul style="padding-left: 18px; margin: 0;">
 <li>1 Anel Coração Vermelho em Prata 925.</li>
-<li>Certificado de autenticidade Karina Pratas.</li>
-<li>Caixa de joias exclusiva Karina Pratas.</li>
+<li>Certificado de autenticidade Lojora.</li>
+<li>Caixa de joias exclusiva Lojora.</li>
 </ul>
 </div>
 <div style="border-top: 1px solid #e8e8ea; padding-top: 14px; font-size: 14px; color: #444;">
-<strong>Garantia:</strong> Joias Karina Pratas | Prata 925 legítima | Garantia de autenticidade.</div>
+<strong>Garantia:</strong> Joias Lojora | Prata 925 legítima | Garantia de autenticidade.</div>
 </div></td>
   </tr>
 </table>
@@ -184,49 +184,49 @@
     </summary>
     <s:tag>medidas1</s:tag>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10676168065305</id>
+      <id>/products/10676168065305</id>
       <title>12</title>
       <s:price currency="BRL">148.80</s:price>
       <s:sku>A-011-12</s:sku>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10676168065305</id>
+      <id>/products/10676168065305</id>
       <title>14</title>
       <s:price currency="BRL">148.80</s:price>
       <s:sku>A-011-14</s:sku>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10676168065305</id>
+      <id>/products/10676168065305</id>
       <title>16</title>
       <s:price currency="BRL">148.80</s:price>
       <s:sku>A-011-16</s:sku>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10676168065305</id>
+      <id>/products/10676168065305</id>
       <title>18</title>
       <s:price currency="BRL">148.80</s:price>
       <s:sku>A-011-18</s:sku>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10676168065305</id>
+      <id>/products/10676168065305</id>
       <title>20</title>
       <s:price currency="BRL">148.80</s:price>
       <s:sku>A-011-20</s:sku>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10676168065305</id>
+      <id>/products/10676168065305</id>
       <title>22</title>
       <s:price currency="BRL">148.80</s:price>
       <s:sku>A-011-22</s:sku>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10676168065305</id>
+      <id>/products/10676168065305</id>
       <title>24</title>
       <s:price currency="BRL">148.80</s:price>
       <s:sku>A-011-24</s:sku>
@@ -234,13 +234,13 @@
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/10729834807577</id>
+    <id>/products/10729834807577</id>
     <published>2026-07-17T15:38:56-03:00</published>
     <updated>2026-07-17T15:38:56-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/nel-solitario-classico-com-zirconia-em-prata"/>
+    <link rel="alternate" type="text/html" href="/products/nel-solitario-classico-com-zirconia-em-prata"/>
     <title>Anel Solitário Clássico com Zircônia Em Prata</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -248,7 +248,7 @@
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             128.80
@@ -282,7 +282,7 @@ Seu design minimalista possui uma zircônia central redonda, cuidadosamente lapi
 <ul>
   <li>1 Anel Solitário Clássico com Zircônia em Prata 925.</li>
   <li>Certificado de autenticidade da Prata 925.</li>
-  <li>Embalagem presenteável Karina Pratas.</li>
+  <li>Embalagem presenteável Lojora.</li>
 </ul>
 <p>
 <strong>Cuidados com sua joia:</strong><br>
@@ -297,49 +297,49 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10729834807577</id>
+      <id>/products/10729834807577</id>
       <title>12</title>
       <s:price currency="BRL">128.80</s:price>
       <s:sku>A-006-12</s:sku>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10729834807577</id>
+      <id>/products/10729834807577</id>
       <title>14</title>
       <s:price currency="BRL">128.80</s:price>
       <s:sku>A-006-14</s:sku>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10729834807577</id>
+      <id>/products/10729834807577</id>
       <title>16</title>
       <s:price currency="BRL">128.80</s:price>
       <s:sku>A-006-16</s:sku>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10729834807577</id>
+      <id>/products/10729834807577</id>
       <title>18</title>
       <s:price currency="BRL">128.80</s:price>
       <s:sku>A-006-18</s:sku>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10729834807577</id>
+      <id>/products/10729834807577</id>
       <title>20</title>
       <s:price currency="BRL">128.80</s:price>
       <s:sku>A-006-20</s:sku>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10729834807577</id>
+      <id>/products/10729834807577</id>
       <title>22</title>
       <s:price currency="BRL">128.80</s:price>
       <s:sku>A-006-22</s:sku>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10729834807577</id>
+      <id>/products/10729834807577</id>
       <title>24</title>
       <s:price currency="BRL">128.80</s:price>
       <s:sku>A-006-24</s:sku>
@@ -347,13 +347,13 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/10692885774617</id>
+    <id>/products/10692885774617</id>
     <published>2026-07-07T15:18:44-03:00</published>
     <updated>2026-07-07T15:18:44-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/anel-solitario-torcido-com-zirconia-em-prata-925"/>
+    <link rel="alternate" type="text/html" href="/products/anel-solitario-torcido-com-zirconia-em-prata-925"/>
     <title>Anel Solitário Torcido com Zircônia em Prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -361,7 +361,7 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             148.80
@@ -388,12 +388,12 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
 <h3 style="font-size: 15px; font-weight: bold; margin: 0 0 10px 0;">Você recebe</h3>
 <ul style="padding-left: 32px; margin: 0;">
 <li style="margin: 0 0 8px 0;">1 Anel Solitário Torcido com Zircônia em Prata 925.</li>
-<li style="margin: 0 0 8px 0;">Certificado de autenticidade Karina Pratas.</li>
-<li style="margin: 0;">Caixa de joias exclusiva Karina Pratas.</li>
+<li style="margin: 0 0 8px 0;">Certificado de autenticidade Lojora.</li>
+<li style="margin: 0;">Caixa de joias exclusiva Lojora.</li>
 </ul>
 </div>
 <div style="border-top: 1px solid #e8e8ea; padding-top: 14px; font-size: 14px; color: #444;">
-<strong>Garantia:</strong> Joias Karina Pratas | Prata 925 legítima | Garantia de autenticidade.</div>
+<strong>Garantia:</strong> Joias Lojora | Prata 925 legítima | Garantia de autenticidade.</div>
 </div></td>
   </tr>
 </table>
@@ -401,49 +401,49 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
     </summary>
     <s:tag>medidas1</s:tag>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10692885774617</id>
+      <id>/products/10692885774617</id>
       <title>12</title>
       <s:price currency="BRL">148.80</s:price>
       <s:sku>A-001-12</s:sku>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10692885774617</id>
+      <id>/products/10692885774617</id>
       <title>14</title>
       <s:price currency="BRL">148.80</s:price>
       <s:sku>A-001-14</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10692885774617</id>
+      <id>/products/10692885774617</id>
       <title>16</title>
       <s:price currency="BRL">148.80</s:price>
       <s:sku>A-001-16</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10692885774617</id>
+      <id>/products/10692885774617</id>
       <title>18</title>
       <s:price currency="BRL">148.80</s:price>
       <s:sku>A-001-18</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10692885774617</id>
+      <id>/products/10692885774617</id>
       <title>20</title>
       <s:price currency="BRL">148.80</s:price>
       <s:sku>A-001-20</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10692885774617</id>
+      <id>/products/10692885774617</id>
       <title>22</title>
       <s:price currency="BRL">148.80</s:price>
       <s:sku>A-001-22</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10692885774617</id>
+      <id>/products/10692885774617</id>
       <title>24</title>
       <s:price currency="BRL">148.80</s:price>
       <s:sku>A-001-24</s:sku>
@@ -451,13 +451,13 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/10691294298393</id>
+    <id>/products/10691294298393</id>
     <published>2026-07-06T13:45:48-03:00</published>
     <updated>2026-07-06T13:45:48-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/anel-gota-safira-com-halo-de-zirconias-em-prata-925"/>
+    <link rel="alternate" type="text/html" href="/products/anel-gota-safira-com-halo-de-zirconias-em-prata-925"/>
     <title>Anel Gota Safira com Zircônias em Prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -465,7 +465,7 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             169.90
@@ -492,12 +492,12 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
 <h3 style="font-size: 15px; font-weight: bold; margin: 0 0 10px 0;">Você recebe</h3>
 <ul style="padding-left: 18px; margin: 0;">
 <li style="margin: 0 0 8px 0;">1 Anel Gota Safira com  Zircônias em Prata 925.</li>
-<li style="margin: 0 0 8px 0;">Certificado de autenticidade Karina Pratas.</li>
-<li style="margin: 0;">Caixa de joias exclusiva Karina Pratas.</li>
+<li style="margin: 0 0 8px 0;">Certificado de autenticidade Lojora.</li>
+<li style="margin: 0;">Caixa de joias exclusiva Lojora.</li>
 </ul>
 </div>
 <div style="border-top: 1px solid #e8e8ea; padding-top: 14px; font-size: 14px; color: #444;">
-<strong>Garantia:</strong> Joias Karina Pratas | Prata 925 legítima | Garantia de autenticidade.</div>
+<strong>Garantia:</strong> Joias Lojora | Prata 925 legítima | Garantia de autenticidade.</div>
 </div></td>
   </tr>
 </table>
@@ -505,49 +505,49 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
     </summary>
     <s:tag>medidas1</s:tag>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10691294298393</id>
+      <id>/products/10691294298393</id>
       <title>12</title>
       <s:price currency="BRL">169.90</s:price>
       <s:sku>A-009-12</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10691294298393</id>
+      <id>/products/10691294298393</id>
       <title>14</title>
       <s:price currency="BRL">169.90</s:price>
       <s:sku>A-009-14</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10691294298393</id>
+      <id>/products/10691294298393</id>
       <title>16</title>
       <s:price currency="BRL">169.90</s:price>
       <s:sku>A-009-16</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10691294298393</id>
+      <id>/products/10691294298393</id>
       <title>18</title>
       <s:price currency="BRL">169.90</s:price>
       <s:sku>A-009-18</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10691294298393</id>
+      <id>/products/10691294298393</id>
       <title>20</title>
       <s:price currency="BRL">169.90</s:price>
       <s:sku>A-009-20</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10691294298393</id>
+      <id>/products/10691294298393</id>
       <title>22</title>
       <s:price currency="BRL">169.90</s:price>
       <s:sku>A-009-22</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10691294298393</id>
+      <id>/products/10691294298393</id>
       <title>24</title>
       <s:price currency="BRL">169.90</s:price>
       <s:sku>A-009-24</s:sku>
@@ -555,13 +555,13 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/10687223038233</id>
+    <id>/products/10687223038233</id>
     <published>2026-07-03T08:56:07-03:00</published>
     <updated>2026-07-03T08:56:07-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/anel-gota-com-zirconias-em-prata-925"/>
+    <link rel="alternate" type="text/html" href="/products/anel-gota-com-zirconias-em-prata-925"/>
     <title>Anel Gota com Zircônias em Prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -569,7 +569,7 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             158.80
@@ -596,12 +596,12 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
 <h3 style="font-size: 15px; font-weight: bold; margin: 0 0 10px 0;">Você recebe</h3>
 <ul style="padding-left: 18px; margin: 0;">
 <li style="margin: 0 0 8px 0;">1 Anel Gota com Halo de Zircônias em Prata 925.</li>
-<li style="margin: 0 0 8px 0;">Certificado de autenticidade Karina Pratas.</li>
-<li style="margin: 0;">Caixa de joias exclusiva Karina Pratas.</li>
+<li style="margin: 0 0 8px 0;">Certificado de autenticidade Lojora.</li>
+<li style="margin: 0;">Caixa de joias exclusiva Lojora.</li>
 </ul>
 </div>
 <div style="border-top: 1px solid #e8e8ea; padding-top: 14px; font-size: 14px; color: #444;">
-<strong>Garantia:</strong> Joias Karina Pratas | Prata 925 legítima | Garantia de autenticidade.</div>
+<strong>Garantia:</strong> Joias Lojora | Prata 925 legítima | Garantia de autenticidade.</div>
 </div></td>
   </tr>
 </table>
@@ -609,49 +609,49 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
     </summary>
     <s:tag>medidas1</s:tag>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10687223038233</id>
+      <id>/products/10687223038233</id>
       <title>12</title>
       <s:price currency="BRL">158.80</s:price>
       <s:sku>A-003-12</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10687223038233</id>
+      <id>/products/10687223038233</id>
       <title>14</title>
       <s:price currency="BRL">158.80</s:price>
       <s:sku>A-003-14</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10687223038233</id>
+      <id>/products/10687223038233</id>
       <title>16</title>
       <s:price currency="BRL">158.80</s:price>
       <s:sku>A-003-16</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10687223038233</id>
+      <id>/products/10687223038233</id>
       <title>18</title>
       <s:price currency="BRL">158.80</s:price>
       <s:sku>A-003-18</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10687223038233</id>
+      <id>/products/10687223038233</id>
       <title>20</title>
       <s:price currency="BRL">158.80</s:price>
       <s:sku>A-003-20</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10687223038233</id>
+      <id>/products/10687223038233</id>
       <title>22</title>
       <s:price currency="BRL">158.80</s:price>
       <s:sku>A-003-22</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10687223038233</id>
+      <id>/products/10687223038233</id>
       <title>24</title>
       <s:price currency="BRL">158.80</s:price>
       <s:sku>A-003-24</s:sku>
@@ -659,13 +659,13 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/10687217467673</id>
+    <id>/products/10687217467673</id>
     <published>2026-07-03T08:39:35-03:00</published>
     <updated>2026-07-03T08:39:35-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/anel-solitario-classico-com-zirconia-e-microzirconias-em-prata-926"/>
+    <link rel="alternate" type="text/html" href="/products/anel-solitario-classico-com-zirconia-e-microzirconias-em-prata-926"/>
     <title>Anel Solitário Clássico com Zircônia e Microzircônias em Prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -673,7 +673,7 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             158.80
@@ -700,12 +700,12 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
 <h3 style="font-size: 15px; font-weight: bold; margin: 0 0 10px 0;">Você recebe</h3>
 <ul style="padding-left: 18px; margin: 0;">
 <li style="margin: 0 0 8px 0;">1 Anel Solitário Clássico com Zircônia e Microzircônias em Prata 925.</li>
-<li style="margin: 0 0 8px 0;">Certificado de autenticidade Karina Pratas.</li>
-<li style="margin: 0;">Caixa de joias exclusiva Karina Pratas.</li>
+<li style="margin: 0 0 8px 0;">Certificado de autenticidade Lojora.</li>
+<li style="margin: 0;">Caixa de joias exclusiva Lojora.</li>
 </ul>
 </div>
 <div style="border-top: 1px solid #e8e8ea; padding-top: 14px; font-size: 14px; color: #444;">
-<strong>Garantia:</strong> Joias Karina Pratas | Prata 925 legítima | Garantia de autenticidade.</div>
+<strong>Garantia:</strong> Joias Lojora | Prata 925 legítima | Garantia de autenticidade.</div>
 </div></td>
   </tr>
 </table>
@@ -713,49 +713,49 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
     </summary>
     <s:tag>medidas1</s:tag>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10687217467673</id>
+      <id>/products/10687217467673</id>
       <title>12</title>
       <s:price currency="BRL">158.80</s:price>
       <s:sku>A-002-12</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10687217467673</id>
+      <id>/products/10687217467673</id>
       <title>14</title>
       <s:price currency="BRL">158.80</s:price>
       <s:sku>A-002-14</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10687217467673</id>
+      <id>/products/10687217467673</id>
       <title>16</title>
       <s:price currency="BRL">158.80</s:price>
       <s:sku>A-002-16</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10687217467673</id>
+      <id>/products/10687217467673</id>
       <title>18</title>
       <s:price currency="BRL">158.80</s:price>
       <s:sku>A-002-18</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10687217467673</id>
+      <id>/products/10687217467673</id>
       <title>20</title>
       <s:price currency="BRL">158.80</s:price>
       <s:sku>A-002-20</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10687217467673</id>
+      <id>/products/10687217467673</id>
       <title>22</title>
       <s:price currency="BRL">158.80</s:price>
       <s:sku>A-002-22</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10687217467673</id>
+      <id>/products/10687217467673</id>
       <title>24</title>
       <s:price currency="BRL">158.80</s:price>
       <s:sku>A-002-24</s:sku>
@@ -763,13 +763,13 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/10687214027033</id>
+    <id>/products/10687214027033</id>
     <published>2026-07-03T08:26:34-03:00</published>
     <updated>2026-07-03T08:26:34-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/anel-solitario-com-pedra-navete-e-microzirconias-em-prata-925"/>
+    <link rel="alternate" type="text/html" href="/products/anel-solitario-com-pedra-navete-e-microzirconias-em-prata-925"/>
     <title>Anel Solitário com Pedra Navete e Microzircônias em Prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -777,7 +777,7 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             158.80
@@ -804,12 +804,12 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
 <h3 style="font-size: 15px; font-weight: bold; margin: 0 0 10px 0;">Você recebe</h3>
 <ul style="padding-left: 18px; margin: 0;">
 <li style="margin: 0 0 8px 0;">1 Anel Solitário com Pedra Navete e Microzircônias em Prata 925.</li>
-<li style="margin: 0 0 8px 0;">Certificado de autenticidade Karina Pratas.</li>
-<li style="margin: 0;">Caixa de joias exclusiva Karina Pratas.</li>
+<li style="margin: 0 0 8px 0;">Certificado de autenticidade Lojora.</li>
+<li style="margin: 0;">Caixa de joias exclusiva Lojora.</li>
 </ul>
 </div>
 <div style="border-top: 1px solid #e8e8ea; padding-top: 14px; font-size: 14px; color: #444;">
-<strong>Garantia:</strong> Joias Karina Pratas | Prata 925 legítima | Garantia de autenticidade.</div>
+<strong>Garantia:</strong> Joias Lojora | Prata 925 legítima | Garantia de autenticidade.</div>
 </div></td>
   </tr>
 </table>
@@ -817,49 +817,49 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
     </summary>
     <s:tag>medidas1</s:tag>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10687214027033</id>
+      <id>/products/10687214027033</id>
       <title>12</title>
       <s:price currency="BRL">158.80</s:price>
       <s:sku>A-004-12</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10687214027033</id>
+      <id>/products/10687214027033</id>
       <title>14</title>
       <s:price currency="BRL">158.80</s:price>
       <s:sku>A-004-14</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10687214027033</id>
+      <id>/products/10687214027033</id>
       <title>16</title>
       <s:price currency="BRL">158.80</s:price>
       <s:sku>A-004-16</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10687214027033</id>
+      <id>/products/10687214027033</id>
       <title>18</title>
       <s:price currency="BRL">158.80</s:price>
       <s:sku>A-004-18</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10687214027033</id>
+      <id>/products/10687214027033</id>
       <title>20</title>
       <s:price currency="BRL">158.80</s:price>
       <s:sku>A-004-20</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10687214027033</id>
+      <id>/products/10687214027033</id>
       <title>22</title>
       <s:price currency="BRL">158.80</s:price>
       <s:sku>A-004-22</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10687214027033</id>
+      <id>/products/10687214027033</id>
       <title>24</title>
       <s:price currency="BRL">158.80</s:price>
       <s:sku>A-004-24</s:sku>
@@ -867,13 +867,13 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/10676187562265</id>
+    <id>/products/10676187562265</id>
     <published>2026-06-23T09:51:21-03:00</published>
     <updated>2026-06-23T09:51:21-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/anel-solitario-classico-com-zirconia-e-microzirconias-em-prata-925"/>
+    <link rel="alternate" type="text/html" href="/products/anel-solitario-classico-com-zirconia-e-microzirconias-em-prata-925"/>
     <title>Anel Solitário Clássico com Zircônia e Microzircônias em Prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -881,7 +881,7 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             149.90
@@ -908,12 +908,12 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
 <h3 style="font-size: 15px; font-weight: bold; margin: 0 0 10px;">Você recebe</h3>
 <ul style="padding-left: 18px; margin: 0;">
 <li>1 Anel Solitário Clássico com Zircônia e Microzircônias em Prata 925.</li>
-<li>Certificado de autenticidade Karina Pratas.</li>
-<li>Caixa de joias exclusiva Karina Pratas.</li>
+<li>Certificado de autenticidade Lojora.</li>
+<li>Caixa de joias exclusiva Lojora.</li>
 </ul>
 </div>
 <div style="border-top: 1px solid #e8e8ea; padding-top: 14px; font-size: 14px; color: #444;">
-<strong>Garantia:</strong> Joias Karina Pratas | Prata 925 legítima | Garantia de autenticidade.</div>
+<strong>Garantia:</strong> Joias Lojora | Prata 925 legítima | Garantia de autenticidade.</div>
 </div></td>
   </tr>
 </table>
@@ -921,56 +921,56 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
     </summary>
     <s:tag>medidas1</s:tag>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10676187562265</id>
+      <id>/products/10676187562265</id>
       <title>12</title>
       <s:price currency="BRL">149.90</s:price>
       <s:sku>A-007-12</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10676187562265</id>
+      <id>/products/10676187562265</id>
       <title>14</title>
       <s:price currency="BRL">149.90</s:price>
       <s:sku>A-007-14</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10676187562265</id>
+      <id>/products/10676187562265</id>
       <title>16</title>
       <s:price currency="BRL">149.90</s:price>
       <s:sku>A-007-16</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10676187562265</id>
+      <id>/products/10676187562265</id>
       <title>18</title>
       <s:price currency="BRL">149.90</s:price>
       <s:sku>A-007-18</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10676187562265</id>
+      <id>/products/10676187562265</id>
       <title>20</title>
       <s:price currency="BRL">149.90</s:price>
       <s:sku>A-007-20</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10676187562265</id>
+      <id>/products/10676187562265</id>
       <title>22</title>
       <s:price currency="BRL">149.90</s:price>
       <s:sku>A-007-22</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10676187562265</id>
+      <id>/products/10676187562265</id>
       <title>24</title>
       <s:price currency="BRL">149.90</s:price>
       <s:sku>A-007-24</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10676187562265</id>
+      <id>/products/10676187562265</id>
       <title>26</title>
       <s:price currency="BRL">149.90</s:price>
       <s:sku>A-007-26</s:sku>
@@ -978,13 +978,13 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/10676179173657</id>
+    <id>/products/10676179173657</id>
     <published>2026-06-23T09:27:25-03:00</published>
     <updated>2026-06-23T09:27:25-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/anel-solitario-classico-com-zirconia-cristal-em-prata-925"/>
+    <link rel="alternate" type="text/html" href="/products/anel-solitario-classico-com-zirconia-cristal-em-prata-925"/>
     <title>Anel Solitário Clássico com Zircônia Cristal em Prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -992,7 +992,7 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             149.90
@@ -1019,12 +1019,12 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
 <h3 style="font-size: 15px; font-weight: bold; margin: 0 0 10px;">Você recebe</h3>
 <ul style="padding-left: 18px; margin: 0;">
 <li>1 Anel Solitário Redondo com Zircônias em Prata 925.</li>
-<li>Certificado de autenticidade Karina Pratas.</li>
-<li>Caixa de joias exclusiva Karina Pratas.</li>
+<li>Certificado de autenticidade Lojora.</li>
+<li>Caixa de joias exclusiva Lojora.</li>
 </ul>
 </div>
 <div style="border-top: 1px solid #e8e8ea; padding-top: 14px; font-size: 14px; color: #444;">
-<strong>Garantia:</strong> Joias Karina Pratas | Prata 925 legítima | Garantia de autenticidade.</div>
+<strong>Garantia:</strong> Joias Lojora | Prata 925 legítima | Garantia de autenticidade.</div>
 </div></td>
   </tr>
 </table>
@@ -1032,49 +1032,49 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
     </summary>
     <s:tag>medidas1</s:tag>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10676179173657</id>
+      <id>/products/10676179173657</id>
       <title>12</title>
       <s:price currency="BRL">149.90</s:price>
       <s:sku>A-005-12</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10676179173657</id>
+      <id>/products/10676179173657</id>
       <title>14</title>
       <s:price currency="BRL">149.90</s:price>
       <s:sku>A-005-14</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10676179173657</id>
+      <id>/products/10676179173657</id>
       <title>16</title>
       <s:price currency="BRL">149.90</s:price>
       <s:sku>A-005-16</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10676179173657</id>
+      <id>/products/10676179173657</id>
       <title>18</title>
       <s:price currency="BRL">149.90</s:price>
       <s:sku>A-005-18</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10676179173657</id>
+      <id>/products/10676179173657</id>
       <title>20</title>
       <s:price currency="BRL">149.90</s:price>
       <s:sku>A-005-20</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10676179173657</id>
+      <id>/products/10676179173657</id>
       <title>22</title>
       <s:price currency="BRL">149.90</s:price>
       <s:sku>A-005-22</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10676179173657</id>
+      <id>/products/10676179173657</id>
       <title>24</title>
       <s:price currency="BRL">149.90</s:price>
       <s:sku>A-005-24</s:sku>
@@ -1082,13 +1082,13 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/10676176978201</id>
+    <id>/products/10676176978201</id>
     <published>2026-06-23T09:18:20-03:00</published>
     <updated>2026-06-23T09:18:20-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/anel-solitario-gota-violeta-com-zirconias-em-prata-925"/>
+    <link rel="alternate" type="text/html" href="/products/anel-solitario-gota-violeta-com-zirconias-em-prata-925"/>
     <title>Anel Solitário Gota Azul Turquesa com Zircônias em Prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -1096,7 +1096,7 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             158.90
@@ -1123,12 +1123,12 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
 <h3 style="font-size: 15px; font-weight: bold; margin: 0 0 10px;">Você recebe</h3>
 <ul style="padding-left: 18px; margin: 0;">
 <li>1 Anel Solitário Gota Azul Turquesa com Zircônias em Prata 925.</li>
-<li>Certificado de autenticidade Karina Pratas.</li>
-<li>Caixa de joias exclusiva Karina Pratas.</li>
+<li>Certificado de autenticidade Lojora.</li>
+<li>Caixa de joias exclusiva Lojora.</li>
 </ul>
 </div>
 <div style="border-top: 1px solid #e8e8ea; padding-top: 14px; font-size: 14px; color: #444;">
-<strong>Garantia:</strong> Joias Karina Pratas | Prata 925 legítima | Garantia de autenticidade.</div>
+<strong>Garantia:</strong> Joias Lojora | Prata 925 legítima | Garantia de autenticidade.</div>
 </div></td>
   </tr>
 </table>
@@ -1136,49 +1136,49 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
     </summary>
     <s:tag>medidas1</s:tag>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10676176978201</id>
+      <id>/products/10676176978201</id>
       <title>12</title>
       <s:price currency="BRL">158.90</s:price>
       <s:sku>A-014-12</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10676176978201</id>
+      <id>/products/10676176978201</id>
       <title>14</title>
       <s:price currency="BRL">158.90</s:price>
       <s:sku>A-014-14</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10676176978201</id>
+      <id>/products/10676176978201</id>
       <title>16</title>
       <s:price currency="BRL">158.90</s:price>
       <s:sku>A-014-16</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10676176978201</id>
+      <id>/products/10676176978201</id>
       <title>18</title>
       <s:price currency="BRL">158.90</s:price>
       <s:sku>A-014-18</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10676176978201</id>
+      <id>/products/10676176978201</id>
       <title>20</title>
       <s:price currency="BRL">158.90</s:price>
       <s:sku>A-014-20</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10676176978201</id>
+      <id>/products/10676176978201</id>
       <title>22</title>
       <s:price currency="BRL">158.90</s:price>
       <s:sku>A-014-22</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10676176978201</id>
+      <id>/products/10676176978201</id>
       <title>24</title>
       <s:price currency="BRL">158.90</s:price>
       <s:sku>A-014-24</s:sku>
@@ -1186,13 +1186,13 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/10311419953433</id>
+    <id>/products/10311419953433</id>
     <published>2026-03-29T19:22:30-03:00</published>
     <updated>2026-03-29T19:22:30-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/anel-solitario-redondo-zirconia-10mm-branca-em-prata-925"/>
+    <link rel="alternate" type="text/html" href="/products/anel-solitario-redondo-zirconia-10mm-branca-em-prata-925"/>
     <title>Anel Solitário Virginia Redondo Zircônia 10mm Branca em Prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -1200,7 +1200,7 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             158.80
@@ -1225,10 +1225,10 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
 <h3 style="font-size: 15px; font-weight: bold; margin: 0 0 10px 0;">Você recebe</h3>
 <ul style="margin: 0; padding-left: 18px; font-size: 14px;">
 <li>1 Anel Solitário Redondo Zircônia 10mm Branca em Prata 925</li>
-<li>Certificado de Autenticidade Karina Pratas</li>
+<li>Certificado de Autenticidade Lojora</li>
 </ul>
 </div>
-<div style="font-size: 12.5px; color: #444; margin-top: 10px;">Garantia de autenticidade da Prata 925 | Joias hipoalergênicas | Karina Pratas</div>
+<div style="font-size: 12.5px; color: #444; margin-top: 10px;">Garantia de autenticidade da Prata 925 | Joias hipoalergênicas | Lojora</div>
 </div>
 <!-- Opiniões dos Clientes (manter módulo da plataforma abaixo desta descrição) --></td>
   </tr>
@@ -1236,49 +1236,49 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10311419953433</id>
+      <id>/products/10311419953433</id>
       <title>12</title>
       <s:price currency="BRL">158.80</s:price>
       <s:sku>A-013-12</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10311419953433</id>
+      <id>/products/10311419953433</id>
       <title>14</title>
       <s:price currency="BRL">158.80</s:price>
       <s:sku>A-013-14</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10311419953433</id>
+      <id>/products/10311419953433</id>
       <title>16</title>
       <s:price currency="BRL">158.80</s:price>
       <s:sku>A-013-16</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10311419953433</id>
+      <id>/products/10311419953433</id>
       <title>18</title>
       <s:price currency="BRL">158.80</s:price>
       <s:sku>A-013-18</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10311419953433</id>
+      <id>/products/10311419953433</id>
       <title>20</title>
       <s:price currency="BRL">158.80</s:price>
       <s:sku>A-013-20</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10311419953433</id>
+      <id>/products/10311419953433</id>
       <title>22</title>
       <s:price currency="BRL">158.80</s:price>
       <s:sku>A-013-22</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10311419953433</id>
+      <id>/products/10311419953433</id>
       <title>24</title>
       <s:price currency="BRL">158.80</s:price>
       <s:sku>A-013-24</s:sku>
@@ -1286,13 +1286,13 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/10270508810521</id>
+    <id>/products/10270508810521</id>
     <published>2026-02-12T14:41:07-03:00</published>
     <updated>2026-02-12T14:41:07-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/anel-v-cravejado-em-prata-925"/>
+    <link rel="alternate" type="text/html" href="/products/anel-v-cravejado-em-prata-925"/>
     <title>Anel V Cravejado em Prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -1300,7 +1300,7 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             149.90
@@ -1329,7 +1329,7 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
 <li>Certificado de autenticidade da Prata 925</li>
 </ul>
 </div>
-<div style="font-size: 12.5px; color: #444; margin-top: 14px;">Garantia de autenticidade da Prata 925 | Joias hipoalergênicas | Karina Pratas</div>
+<div style="font-size: 12.5px; color: #444; margin-top: 14px;">Garantia de autenticidade da Prata 925 | Joias hipoalergênicas | Lojora</div>
 </div></td>
   </tr>
 </table>
@@ -1337,70 +1337,70 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
     </summary>
     <s:tag>medidas1</s:tag>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10270508810521</id>
+      <id>/products/10270508810521</id>
       <title>11/12</title>
       <s:price currency="BRL">149.90</s:price>
       <s:sku>AN-014</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10270508810521</id>
+      <id>/products/10270508810521</id>
       <title>13</title>
       <s:price currency="BRL">149.90</s:price>
       <s:sku>AN-014</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10270508810521</id>
+      <id>/products/10270508810521</id>
       <title>14</title>
       <s:price currency="BRL">149.90</s:price>
       <s:sku>AN-014</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10270508810521</id>
+      <id>/products/10270508810521</id>
       <title>15</title>
       <s:price currency="BRL">149.90</s:price>
       <s:sku>AN-014</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10270508810521</id>
+      <id>/products/10270508810521</id>
       <title>16</title>
       <s:price currency="BRL">149.90</s:price>
       <s:sku>AN-014</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10270508810521</id>
+      <id>/products/10270508810521</id>
       <title>17</title>
       <s:price currency="BRL">149.90</s:price>
       <s:sku>AN-014</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10270508810521</id>
+      <id>/products/10270508810521</id>
       <title>18</title>
       <s:price currency="BRL">149.90</s:price>
       <s:sku>AN-014</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10270508810521</id>
+      <id>/products/10270508810521</id>
       <title>19</title>
       <s:price currency="BRL">149.90</s:price>
       <s:sku>AN-014</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10270508810521</id>
+      <id>/products/10270508810521</id>
       <title>20</title>
       <s:price currency="BRL">149.90</s:price>
       <s:sku>AN-014</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10270508810521</id>
+      <id>/products/10270508810521</id>
       <title>22</title>
       <s:price currency="BRL">149.90</s:price>
       <s:sku>AN-014</s:sku>
@@ -1408,13 +1408,13 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/10248303313177</id>
+    <id>/products/10248303313177</id>
     <published>2026-01-23T10:25:12-03:00</published>
     <updated>2026-01-23T10:25:12-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/porta-cartao-karina-pratas"/>
-    <title>Porta Cartão Karina Pratas</title>
+    <link rel="alternate" type="text/html" href="/products/porta-cartao-karina-pratas"/>
+    <title>Porta Cartão Lojora</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -1422,7 +1422,7 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             74.90
@@ -1433,7 +1433,7 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
     <td colspan="2"><!-- KP | DESCRIÇÃO (SITE) | SEM INTRO | APENAS: NOME + DETALHES + VOCÊ RECEBE -->
 <div style="font-family:Montserrat,Arial,sans-serif;color:#111;line-height:1.5;">
   <h2 style="margin:0 0 14px 0;font-size:22px;font-weight:600;letter-spacing:.2px;">
-    Porta Cartão Karina Pratas – Preto e Vermelho
+    Porta Cartão Lojora – Preto e Vermelho
   </h2>
   <h3 style="margin:0 0 10px 0;font-size:16px;font-weight:600;">
     Detalhes que você precisa saber
@@ -1457,7 +1457,7 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
   </h3>
   <ul style="margin:0;padding-left:18px;font-size:14px;">
     <li style="margin:8px 0;">
-<strong>1 Porta Cartão Karina Pratas</strong> (na cor selecionada).</li>
+<strong>1 Porta Cartão Lojora</strong> (na cor selecionada).</li>
   </ul>
   <p style="margin:14px 0 0 0;font-size:12.5px;color:#555;">
     Observação: pode haver variação de até 1–3 mm nas medidas e pequenas diferenças de tonalidade conforme a tela do dispositivo.
@@ -1469,14 +1469,14 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10248303313177</id>
+      <id>/products/10248303313177</id>
       <title>PRETO</title>
       <s:price currency="BRL">74.90</s:price>
       <s:sku/>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10248303313177</id>
+      <id>/products/10248303313177</id>
       <title>VERMELHO</title>
       <s:price currency="BRL">74.90</s:price>
       <s:sku/>
@@ -1484,13 +1484,13 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/9795258548505</id>
+    <id>/products/9795258548505</id>
     <published>2025-12-23T16:43:07-03:00</published>
     <updated>2025-12-23T16:43:07-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/anel-de-prata-trevo-ajustavel-charme-e-versatilidade"/>
+    <link rel="alternate" type="text/html" href="/products/anel-de-prata-trevo-ajustavel-charme-e-versatilidade"/>
     <title>Anel Trevo Ajustável Prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -1498,7 +1498,7 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             139.90
@@ -1544,7 +1544,7 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
 <li>Certificado de autenticidade da Prata 925</li>
 </ul>
 </div>
-<div style="font-size: 12.5px; color: #444; margin-top: 14px;">Garantia vitalícia da Prata 925 | Joias hipoalergênicas | Karina Pratas</div>
+<div style="font-size: 12.5px; color: #444; margin-top: 14px;">Garantia vitalícia da Prata 925 | Joias hipoalergênicas | Lojora</div>
 </div></td>
   </tr>
 </table>
@@ -1552,7 +1552,7 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
     </summary>
     <s:tag>medidas1</s:tag>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9795258548505</id>
+      <id>/products/9795258548505</id>
       <title>Default Title</title>
       <s:price currency="BRL">139.90</s:price>
       <s:sku>AN-030</s:sku>
@@ -1560,13 +1560,13 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/10181070389529</id>
+    <id>/products/10181070389529</id>
     <published>2025-11-02T11:48:38-03:00</published>
     <updated>2025-11-02T11:48:38-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/oculos-de-sol-vintage-karina-pratas"/>
-    <title>Óculos de Sol Vintage Karina Pratas</title>
+    <link rel="alternate" type="text/html" href="/products/oculos-de-sol-vintage-karina-pratas"/>
+    <title>Óculos de Sol Vintage Lojora</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -1574,7 +1574,7 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             79.90
@@ -1627,13 +1627,13 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
     </h3>
     <ul style="margin:0; padding-left:18px; font-size:14px;">
       <li>1 Óculos de Sol Vintage com proteção UV400</li>
-      <li>1 Estojo protetor Karina Pratas</li>
+      <li>1 Estojo protetor Lojora</li>
       <li>1 Flanela premium para limpeza</li>
-      <li>Certificado de garantia e autenticidade Karina Pratas</li>
+      <li>Certificado de garantia e autenticidade Lojora</li>
     </ul>
   </div>
   <div style="font-size:12.5px; color:#444; margin-top:14px;">
-    Acessório exclusivo Karina Pratas | Proteção UV400 | Design unissex | Garantia de qualidade
+    Acessório exclusivo Lojora | Proteção UV400 | Design unissex | Garantia de qualidade
   </div>
 </div>
 </td>
@@ -1642,7 +1642,7 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10181070389529</id>
+      <id>/products/10181070389529</id>
       <title>Default Title</title>
       <s:price currency="BRL">79.90</s:price>
       <s:sku>BBOV-KP</s:sku>
@@ -1650,13 +1650,13 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/10153067839769</id>
+    <id>/products/10153067839769</id>
     <published>2025-10-02T09:32:55-03:00</published>
     <updated>2025-10-02T09:32:55-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/presente-necessaire"/>
-    <title>Nécessaire Karina Pratas</title>
+    <link rel="alternate" type="text/html" href="/products/presente-necessaire"/>
+    <title>Nécessaire Lojora</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -1664,7 +1664,7 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             89.90
@@ -1672,33 +1672,33 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
     </td>
   </tr>
   <tr>
-    <td colspan="2"><!-- Descrição Karina Pratas – Nécessaire Brinde -->
+    <td colspan="2"><!-- Descrição Lojora – Nécessaire Brinde -->
 <div style="font-family:Montserrat,Arial,sans-serif;color:#000;line-height:1.6;font-size:13px;">
-  <strong>Nécessaire Karina Pratas – Cores Sortidas</strong>
+  <strong>Nécessaire Lojora – Cores Sortidas</strong>
   <hr style="border:0;border-top:1px solid #E5E5E5;margin:12px 0;">
   <strong>Detalhes que você precisa saber:</strong><br>
   • <strong>Material:</strong> Nylon de alta qualidade – leve, resistente e fácil de limpar.<br>
   • <strong>Design:</strong> Estrutura retangular com fechamento em zíper e acabamento premium.<br>
-  • <strong>Cores:</strong> Sortidas – tons selecionados dentro da paleta Karina Pratas, remetendo à sofisticação e delicadeza da marca.<br>
+  • <strong>Cores:</strong> Sortidas – tons selecionados dentro da paleta Lojora, remetendo à sofisticação e delicadeza da marca.<br>
   • <strong>Medidas:</strong> 20 cm (comprimento) × 10 cm (altura) × 7 cm (largura).<br>
   • <strong>Uso:</strong> Ideal para guardar joias, acessórios, maquiagens ou pequenos itens pessoais com praticidade e estilo.<br>
   • <strong>Acabamento:</strong> Costura reforçada e toque macio – combina elegância e funcionalidade.<br>
   <hr style="border:0;border-top:1px solid #E5E5E5;margin:12px 0;">
   <strong>Você recebe:</strong><br>
-  • 1 Nécessaire exclusiva Karina Pratas (cores sortidas).<br><br>
+  • 1 Nécessaire exclusiva Lojora (cores sortidas).<br><br>
   <hr style="border:0;border-top:1px solid #E5E5E5;margin:12px 0;">
   <div style="text-align:center;font-size:12px;color:#555;">
-    Brinde exclusivo Karina Pratas | Design funcional e sofisticado | Produzido em nylon premium
+    Brinde exclusivo Lojora | Design funcional e sofisticado | Produzido em nylon premium
   </div>
 </div>
-<!-- /Descrição Karina Pratas -->
+<!-- /Descrição Lojora -->
 </td>
   </tr>
 </table>
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10153067839769</id>
+      <id>/products/10153067839769</id>
       <title>Default Title</title>
       <s:price currency="BRL">89.90</s:price>
       <s:sku/>
@@ -1706,13 +1706,13 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/10153052340505</id>
+    <id>/products/10153052340505</id>
     <published>2025-10-02T08:59:07-03:00</published>
     <updated>2025-10-02T08:59:07-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/presente-porta-joias-cor-sortida"/>
-    <title>Porta Joias Karina Pratas</title>
+    <link rel="alternate" type="text/html" href="/products/presente-porta-joias-cor-sortida"/>
+    <title>Porta Joias Lojora</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -1720,7 +1720,7 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             129.90
@@ -1728,9 +1728,9 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
     </td>
   </tr>
   <tr>
-    <td colspan="2"><!-- Descrição Karina Pratas – Porta-Joias Mini -->
+    <td colspan="2"><!-- Descrição Lojora – Porta-Joias Mini -->
 <div style="font-family:Montserrat,Arial,sans-serif;color:#000;line-height:1.6;font-size:13px;">
-  <strong>Porta-Joias Mini Karina Pratas – Compacto, Prático e Sofisticado</strong>
+  <strong>Porta-Joias Mini Lojora – Compacto, Prático e Sofisticado</strong>
   <hr style="border:0;border-top:1px solid #E5E5E5;margin:12px 0;">
   <strong>Detalhes que você precisa saber:</strong><br>
   • <strong>Tamanhos disponíveis:</strong><br>
@@ -1740,23 +1740,23 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
   • <strong>Acabamento:</strong> Material resistente e toque suave, com forro interno macio que protege as joias contra riscos.<br>
   • <strong>Fechamento:</strong> Botão metálico seguro e discreto – praticidade com elegância.<br>
   • <strong>Utilidade:</strong> Perfeito para organizar e transportar suas joias em viagens, no dia a dia ou na bolsa.<br>
-  • <strong>Estilo:</strong> Minimalista e funcional – reflete a identidade sofisticada da marca Karina Pratas.<br>
+  • <strong>Estilo:</strong> Minimalista e funcional – reflete a identidade sofisticada da marca Lojora.<br>
   <hr style="border:0;border-top:1px solid #E5E5E5;margin:12px 0;">
   <strong>Você recebe:</strong><br>
-  • 1 Porta-Joias Mini Karina Pratas (modelo e tamanho conforme disponibilidade).<br><br>
+  • 1 Porta-Joias Mini Lojora (modelo e tamanho conforme disponibilidade).<br><br>
   <hr style="border:0;border-top:1px solid #E5E5E5;margin:12px 0;">
   <div style="text-align:center;font-size:12px;color:#555;">
-    Acessório exclusivo Karina Pratas | Organização com elegância | Ideal para viagens e uso diário
+    Acessório exclusivo Lojora | Organização com elegância | Ideal para viagens e uso diário
   </div>
 </div>
-<!-- /Descrição Karina Pratas -->
+<!-- /Descrição Lojora -->
 </td>
   </tr>
 </table>
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/10153052340505</id>
+      <id>/products/10153052340505</id>
       <title>Default Title</title>
       <s:price currency="BRL">129.90</s:price>
       <s:sku/>
@@ -1764,13 +1764,13 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/9994972070169</id>
+    <id>/products/9994972070169</id>
     <published>2025-08-02T17:58:26-03:00</published>
     <updated>2025-08-02T17:58:26-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/anel-falange-coracao-prata-925"/>
+    <link rel="alternate" type="text/html" href="/products/anel-falange-coracao-prata-925"/>
     <title>Anel Falange Coração Prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -1778,7 +1778,7 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             89.90
@@ -1786,7 +1786,7 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
     </td>
   </tr>
   <tr>
-    <td colspan="2"><!-- Descrição Karina Pratas – Anel Falange Coração em Prata 925 -->
+    <td colspan="2"><!-- Descrição Lojora – Anel Falange Coração em Prata 925 -->
 <div style="font-family:Montserrat,Arial,sans-serif;color:#000;line-height:1.6;font-size:13px;">
   <strong>Anel Falange Coração em Prata 925</strong>
   <hr style="border:0;border-top:1px solid #E5E5E5;margin:12px 0;">
@@ -1798,20 +1798,20 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
   <hr style="border:0;border-top:1px solid #E5E5E5;margin:12px 0;">
   <strong>O que você recebe:</strong><br>
   • 1 Anel Falange Coração em Prata 925.<br>
-  • Certificado de autenticidade Karina Pratas.<br><br>
+  • Certificado de autenticidade Lojora.<br><br>
   <hr style="border:0;border-top:1px solid #E5E5E5;margin:12px 0;">
   <div style="text-align:center;font-size:12px;color:#555;">
-    Garantia vitalícia da Prata 925 | Joias hipoalergênicas | Karina Pratas
+    Garantia vitalícia da Prata 925 | Joias hipoalergênicas | Lojora
   </div>
 </div>
-<!-- /Descrição Karina Pratas -->
+<!-- /Descrição Lojora -->
 </td>
   </tr>
 </table>
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9994972070169</id>
+      <id>/products/9994972070169</id>
       <title>Default Title</title>
       <s:price currency="BRL">89.90</s:price>
       <s:sku>AN0241/09</s:sku>
@@ -1819,13 +1819,13 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/9982556111129</id>
+    <id>/products/9982556111129</id>
     <published>2025-07-19T18:50:39-03:00</published>
     <updated>2025-07-19T18:50:39-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/anel-solitario-tradicional-em-prata-925"/>
+    <link rel="alternate" type="text/html" href="/products/anel-solitario-tradicional-em-prata-925"/>
     <title>Anel Solitário Tradicional em Prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -1833,7 +1833,7 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             129.90
@@ -1841,7 +1841,7 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
     </td>
   </tr>
   <tr>
-    <td colspan="2"><!-- Descrição Karina Pratas – Anel Solitário Tradicional em Prata 925 -->
+    <td colspan="2"><!-- Descrição Lojora – Anel Solitário Tradicional em Prata 925 -->
 <div style="font-family:Montserrat,Arial,sans-serif;color:#000;line-height:1.6;font-size:13px;">
   <strong>Anel Solitário Tradicional em Prata 925</strong>
   <hr style="border:0;border-top:1px solid #E5E5E5;margin:12px 0;">
@@ -1858,87 +1858,87 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
   • Certificado de autenticidade da Prata 925.<br><br>
   <hr style="border:0;border-top:1px solid #E5E5E5;margin:12px 0;">
   <div style="text-align:center;font-size:12px;color:#555;">
-    Garantia vitalícia da Prata 925 | Joias hipoalergênicas | Karina Pratas
+    Garantia vitalícia da Prata 925 | Joias hipoalergênicas | Lojora
   </div>
 </div>
-<!-- /Descrição Karina Pratas -->
+<!-- /Descrição Lojora -->
 </td>
   </tr>
 </table>
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9982556111129</id>
+      <id>/products/9982556111129</id>
       <title>12</title>
       <s:price currency="BRL">129.90</s:price>
       <s:sku>AN-037</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9982556111129</id>
+      <id>/products/9982556111129</id>
       <title>13</title>
       <s:price currency="BRL">129.90</s:price>
       <s:sku>AN-037</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9982556111129</id>
+      <id>/products/9982556111129</id>
       <title>14</title>
       <s:price currency="BRL">129.90</s:price>
       <s:sku>AN-037</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9982556111129</id>
+      <id>/products/9982556111129</id>
       <title>15</title>
       <s:price currency="BRL">129.90</s:price>
       <s:sku>AN-037</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9982556111129</id>
+      <id>/products/9982556111129</id>
       <title>16</title>
       <s:price currency="BRL">129.90</s:price>
       <s:sku>AN-037</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9982556111129</id>
+      <id>/products/9982556111129</id>
       <title>17</title>
       <s:price currency="BRL">129.90</s:price>
       <s:sku>AN-037</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9982556111129</id>
+      <id>/products/9982556111129</id>
       <title>18</title>
       <s:price currency="BRL">129.90</s:price>
       <s:sku>AN-037</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9982556111129</id>
+      <id>/products/9982556111129</id>
       <title>19</title>
       <s:price currency="BRL">129.90</s:price>
       <s:sku>AN-037</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9982556111129</id>
+      <id>/products/9982556111129</id>
       <title>20</title>
       <s:price currency="BRL">129.90</s:price>
       <s:sku>AN-037</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9982556111129</id>
+      <id>/products/9982556111129</id>
       <title>21</title>
       <s:price currency="BRL">129.90</s:price>
       <s:sku>AN-037</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9982556111129</id>
+      <id>/products/9982556111129</id>
       <title>22</title>
       <s:price currency="BRL">129.90</s:price>
       <s:sku>AN-037</s:sku>
@@ -1946,13 +1946,13 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/9953788002585</id>
+    <id>/products/9953788002585</id>
     <published>2025-06-16T22:47:57-03:00</published>
     <updated>2025-06-16T22:47:57-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/par-de-aliancas-de-namoro-em-prata-950-3mm-copia"/>
+    <link rel="alternate" type="text/html" href="/products/par-de-aliancas-de-namoro-em-prata-950-3mm-copia"/>
     <title>Alianças de Namoro em Prata 950 – 2MM</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas</s:vendor>
+    <s:vendor>Lojora</s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -1960,7 +1960,7 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas<br>
+        <strong>Fornecedor: </strong>Lojora<br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             269.90
@@ -1968,7 +1968,7 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
     </td>
   </tr>
   <tr>
-    <td colspan="2"><!-- Descrição Karina Pratas – Par de Alianças de Namoro 2MM -->
+    <td colspan="2"><!-- Descrição Lojora – Par de Alianças de Namoro 2MM -->
 <div style="font-family:Montserrat,Arial,sans-serif;color:#000;line-height:1.6;font-size:13px;">
   <strong>Par de Alianças de Namoro em Prata 950 – 2 MM</strong>
   <hr style="border:0;border-top:1px solid #E5E5E5;margin:12px 0;">
@@ -1984,10 +1984,10 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
   • Certificado de autenticidade da Prata 950<br><br>
   <hr style="border:0;border-top:1px solid #E5E5E5;margin:12px 0;">
   <div style="text-align:center;font-size:12px;color:#555;">
-    Garantia vitalícia da Prata 950 | Joias hipoalergênicas | Karina Pratas
+    Garantia vitalícia da Prata 950 | Joias hipoalergênicas | Lojora
   </div>
 </div>
-<!-- /Descrição Karina Pratas -->
+<!-- /Descrição Lojora -->
 </td>
   </tr>
 </table>
@@ -1995,1750 +1995,1750 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
     </summary>
     <s:tag>medidas1</s:tag>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>12 / 15</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku>30821</s:sku>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>12 / 16</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>12 / 17</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>12 / 18</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>12 / 19</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>12 / 20</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>12 / 21</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>12 / 22</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>12 / 23</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>12 / 24</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>12 / 25</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>12 / 26</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>12 / 27</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>12 / 28</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>12 / 29</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>12 / 30</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>12 / 31</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>13 / 15</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>13 / 16</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>13 / 17</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>13 / 18</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>13 / 19</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>13 / 20</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>13 / 21</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>13 / 22</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>13 / 23</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>13 / 24</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>13 / 25</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>13 / 26</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>13 / 27</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>13 / 28</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>13 / 29</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>13 / 30</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>13 / 31</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>14 / 15</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>14 / 16</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>14 / 17</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>14 / 18</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>14 / 19</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>14 / 20</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>14 / 21</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>14 / 22</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>14 / 23</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>14 / 24</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>14 / 25</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>14 / 26</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>14 / 27</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>14 / 28</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>14 / 29</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>14 / 30</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>14 / 31</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>15 / 15</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>15 / 16</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>15 / 17</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>15 / 18</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>15 / 19</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>15 / 20</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>15 / 21</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>15 / 22</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>15 / 23</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>15 / 24</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>15 / 25</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>15 / 26</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>15 / 27</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>15 / 28</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>15 / 29</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>15 / 30</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>15 / 31</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>16 / 15</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>16 / 16</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>16 / 17</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>16 / 18</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>16 / 19</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>16 / 20</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>16 / 21</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>16 / 22</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>16 / 23</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>16 / 24</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>16 / 25</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>16 / 26</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>16 / 27</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>16 / 28</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>16 / 29</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>16 / 30</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>16 / 31</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>17 / 15</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>17 / 16</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>17 / 17</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>17 / 18</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>17 / 19</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>17 / 20</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>17 / 21</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>17 / 22</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>17 / 23</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>17 / 24</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>17 / 25</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>17 / 26</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>17 / 27</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>17 / 28</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>17 / 29</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>17 / 30</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>17 / 31</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>18 / 15</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>18 / 16</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>18 / 17</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>18 / 18</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>18 / 19</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>18 / 20</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>18 / 21</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>18 / 22</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>18 / 23</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>18 / 24</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>18 / 25</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>18 / 26</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>18 / 27</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>18 / 28</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>18 / 29</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>18 / 30</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>18 / 31</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>19 / 15</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>19 / 16</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>19 / 17</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>19 / 18</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>19 / 19</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>19 / 20</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>19 / 21</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>19 / 22</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>19 / 23</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>19 / 24</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>19 / 25</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>19 / 26</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>19 / 27</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>19 / 28</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>19 / 29</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>19 / 30</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>19 / 31</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>20 / 15</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>20 / 16</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>20 / 17</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>20 / 18</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>20 / 19</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>20 / 20</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>20 / 21</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>20 / 22</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>20 / 23</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>20 / 24</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>20 / 25</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>20 / 26</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>20 / 27</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>20 / 28</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>20 / 29</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>20 / 30</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>20 / 31</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>21 / 15</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>21 / 16</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>21 / 17</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>21 / 18</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>21 / 19</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>21 / 20</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>21 / 21</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>21 / 22</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>21 / 23</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>21 / 24</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>21 / 25</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>21 / 26</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>21 / 27</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>21 / 28</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>21 / 29</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>21 / 30</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>21 / 31</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>22 / 15</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>22 / 16</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>22 / 17</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>22 / 18</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>22 / 19</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>22 / 20</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>22 / 21</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>22 / 22</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>22 / 23</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>22 / 24</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>22 / 25</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>22 / 26</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>22 / 27</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>22 / 28</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>22 / 29</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>22 / 30</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>22 / 31</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>23 / 15</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>23 / 16</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>23 / 17</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>23 / 18</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>23 / 19</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>23 / 20</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>23 / 21</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>23 / 22</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>23 / 23</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>23 / 24</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>23 / 25</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>23 / 26</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>23 / 27</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>23 / 28</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>23 / 29</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>23 / 30</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>23 / 31</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>24 / 15</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>24 / 16</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>24 / 17</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>24 / 18</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>24 / 19</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>24 / 20</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>24 / 21</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>24 / 22</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>24 / 23</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>24 / 24</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>24 / 25</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>24 / 26</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>24 / 27</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>24 / 28</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>24 / 29</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>24 / 30</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>24 / 31</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>25 / 15</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>25 / 16</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>25 / 17</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>25 / 18</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>25 / 19</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>25 / 20</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>25 / 21</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>25 / 22</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>25 / 23</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>25 / 24</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>25 / 25</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>25 / 26</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>25 / 27</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>25 / 28</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>25 / 29</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>25 / 30</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>25 / 31</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>26 / 15</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>26 / 16</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>26 / 17</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>26 / 18</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>26 / 19</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>26 / 20</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>26 / 21</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>26 / 22</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>26 / 23</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>26 / 24</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>26 / 25</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953788002585</id>
+      <id>/products/9953788002585</id>
       <title>26 / 26</title>
       <s:price currency="BRL">269.90</s:price>
       <s:sku/>
@@ -3746,13 +3746,13 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/9953770340633</id>
+    <id>/products/9953770340633</id>
     <published>2025-06-16T20:03:22-03:00</published>
     <updated>2025-06-16T20:03:22-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/kit-aneis-de-prata-solitario-e-meia-alianca"/>
+    <link rel="alternate" type="text/html" href="/products/kit-aneis-de-prata-solitario-e-meia-alianca"/>
     <title>Kit Anéis Solitário e Meia Aliança Cravejada Prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -3760,7 +3760,7 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             239.90
@@ -3820,12 +3820,12 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
     <ul style="margin:0; padding-left:18px; font-size:14px;">
       <li>1 Anel Solitário Tradicional em Prata 925</li>
       <li>1 Anel Meia Aliança Cravejada em Prata 925</li>
-      <li>Embalagem de presente exclusiva Karina Pratas</li>
+      <li>Embalagem de presente exclusiva Lojora</li>
       <li>Certificado de autenticidade da Prata 925</li>
     </ul>
   </div>
   <div style="font-size:12.5px; color:#444; margin-top:14px;">
-    Garantia de autenticidade da Prata 925 | Joias hipoalergênicas | Karina Pratas
+    Garantia de autenticidade da Prata 925 | Joias hipoalergênicas | Lojora
   </div>
 </div>
 </td>
@@ -3835,84 +3835,84 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
     </summary>
     <s:tag>medidas1</s:tag>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953770340633</id>
+      <id>/products/9953770340633</id>
       <title>11</title>
       <s:price currency="BRL">239.90</s:price>
       <s:sku>AN-019</s:sku>
       <s:grams>600</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953770340633</id>
+      <id>/products/9953770340633</id>
       <title>12</title>
       <s:price currency="BRL">239.90</s:price>
       <s:sku>AN-019</s:sku>
       <s:grams>600</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953770340633</id>
+      <id>/products/9953770340633</id>
       <title>13</title>
       <s:price currency="BRL">239.90</s:price>
       <s:sku>AN-019</s:sku>
       <s:grams>600</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953770340633</id>
+      <id>/products/9953770340633</id>
       <title>14</title>
       <s:price currency="BRL">239.90</s:price>
       <s:sku>AN-019</s:sku>
       <s:grams>600</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953770340633</id>
+      <id>/products/9953770340633</id>
       <title>15</title>
       <s:price currency="BRL">239.90</s:price>
       <s:sku>AN-019</s:sku>
       <s:grams>600</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953770340633</id>
+      <id>/products/9953770340633</id>
       <title>16</title>
       <s:price currency="BRL">239.90</s:price>
       <s:sku>AN-019</s:sku>
       <s:grams>600</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953770340633</id>
+      <id>/products/9953770340633</id>
       <title>17</title>
       <s:price currency="BRL">239.90</s:price>
       <s:sku>AN-019</s:sku>
       <s:grams>600</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953770340633</id>
+      <id>/products/9953770340633</id>
       <title>18</title>
       <s:price currency="BRL">239.90</s:price>
       <s:sku>AN-019</s:sku>
       <s:grams>600</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953770340633</id>
+      <id>/products/9953770340633</id>
       <title>19</title>
       <s:price currency="BRL">239.90</s:price>
       <s:sku>AN-019</s:sku>
       <s:grams>600</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953770340633</id>
+      <id>/products/9953770340633</id>
       <title>20</title>
       <s:price currency="BRL">239.90</s:price>
       <s:sku>AN-019</s:sku>
       <s:grams>600</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953770340633</id>
+      <id>/products/9953770340633</id>
       <title>21</title>
       <s:price currency="BRL">239.90</s:price>
       <s:sku>AN-019</s:sku>
       <s:grams>600</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9953770340633</id>
+      <id>/products/9953770340633</id>
       <title>22</title>
       <s:price currency="BRL">239.90</s:price>
       <s:sku>AN-019</s:sku>
@@ -3920,13 +3920,13 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/9939050299673</id>
+    <id>/products/9939050299673</id>
     <published>2025-05-22T12:19:41-03:00</published>
     <updated>2025-05-22T12:19:41-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/anel-coracao-em-prata-925-amor-em-cada-detalhe"/>
+    <link rel="alternate" type="text/html" href="/products/anel-coracao-em-prata-925-amor-em-cada-detalhe"/>
     <title>Anel Coração em Prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -3934,7 +3934,7 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             53.93
@@ -3942,62 +3942,62 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
     </td>
   </tr>
   <tr>
-    <td colspan="2"><!-- Descrição Karina Pratas – Anel Coração em Prata 925 -->
+    <td colspan="2"><!-- Descrição Lojora – Anel Coração em Prata 925 -->
 <div style="font-family: Montserrat,Arial,sans-serif; color: #000; line-height: 1.6; font-size: 13px;">
 <strong>Anel Coração em Prata 925</strong><hr style="border: 0; border-top: 1px solid #E5E5E5; margin: 12px 0;">
 <strong>Por que você vai amar essa joia:</strong><br>• <strong>Prata 925 autêntica:</strong> Brilho duradouro e resistência para o dia a dia.<br>• <strong>Símbolo de amor:</strong> O coração representa laços, afetos e conexões especiais.<br>• <strong>Design minimalista:</strong> Combina com todos os estilos, do casual ao elegante.<br>• <strong>Leve e confortável:</strong> Ideal para usar todos os dias.<br><hr style="border: 0; border-top: 1px solid #E5E5E5; margin: 12px 0;">
 <strong>O que você recebe:</strong><br>• 1 Anel em Prata 925 com detalhe em formato de coração.<br>• Certificado de autenticidade da Prata 925.<br><br><hr style="border: 0; border-top: 1px solid #E5E5E5; margin: 12px 0;">
-<div style="text-align: center; font-size: 12px; color: #555;">Garantia vitalícia da Prata 925 | Joias hipoalergênicas | Karina Pratas</div>
+<div style="text-align: center; font-size: 12px; color: #555;">Garantia vitalícia da Prata 925 | Joias hipoalergênicas | Lojora</div>
 </div>
-<!-- /Descrição Karina Pratas --></td>
+<!-- /Descrição Lojora --></td>
   </tr>
 </table>
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9939050299673</id>
+      <id>/products/9939050299673</id>
       <title>12</title>
       <s:price currency="BRL">53.93</s:price>
       <s:sku>AN-001</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9939050299673</id>
+      <id>/products/9939050299673</id>
       <title>14</title>
       <s:price currency="BRL">53.93</s:price>
       <s:sku>AN-001</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9939050299673</id>
+      <id>/products/9939050299673</id>
       <title>16</title>
       <s:price currency="BRL">53.93</s:price>
       <s:sku>AN-001</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9939050299673</id>
+      <id>/products/9939050299673</id>
       <title>18</title>
       <s:price currency="BRL">53.93</s:price>
       <s:sku>AN-001</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9939050299673</id>
+      <id>/products/9939050299673</id>
       <title>20</title>
       <s:price currency="BRL">53.93</s:price>
       <s:sku>AN-001</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9939050299673</id>
+      <id>/products/9939050299673</id>
       <title>22</title>
       <s:price currency="BRL">53.93</s:price>
       <s:sku>AN-001</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9939050299673</id>
+      <id>/products/9939050299673</id>
       <title>24</title>
       <s:price currency="BRL">53.93</s:price>
       <s:sku>AN-001</s:sku>
@@ -4005,13 +4005,13 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/9937617649945</id>
+    <id>/products/9937617649945</id>
     <published>2025-05-20T22:02:11-03:00</published>
     <updated>2025-05-20T22:02:11-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/anel-liso-coracao-prata-925"/>
+    <link rel="alternate" type="text/html" href="/products/anel-liso-coracao-prata-925"/>
     <title>Anel Liso Coração – Prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -4019,7 +4019,7 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             71.92
@@ -4027,7 +4027,7 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
     </td>
   </tr>
   <tr>
-    <td colspan="2"><!-- Descrição Karina Pratas – Anel Liso Coração em Prata 925 -->
+    <td colspan="2"><!-- Descrição Lojora – Anel Liso Coração em Prata 925 -->
 <div style="font-family:Montserrat,Arial,sans-serif;color:#000;line-height:1.6;font-size:13px;">
   <strong>Anel Liso Coração em Prata 925</strong>
   <hr style="border:0;border-top:1px solid #E5E5E5;margin:12px 0;">
@@ -4042,59 +4042,59 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
   • Certificado de autenticidade da Prata 925.<br><br>
   <hr style="border:0;border-top:1px solid #E5E5E5;margin:12px 0;">
   <div style="text-align:center;font-size:12px;color:#555;">
-    Garantia vitalícia da Prata 925 | Joias hipoalergênicas | Karina Pratas
+    Garantia vitalícia da Prata 925 | Joias hipoalergênicas | Lojora
   </div>
 </div>
-<!-- /Descrição Karina Pratas -->
+<!-- /Descrição Lojora -->
 </td>
   </tr>
 </table>
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9937617649945</id>
+      <id>/products/9937617649945</id>
       <title>12</title>
       <s:price currency="BRL">71.92</s:price>
       <s:sku>AN-006</s:sku>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9937617649945</id>
+      <id>/products/9937617649945</id>
       <title>14</title>
       <s:price currency="BRL">71.92</s:price>
       <s:sku>AN-006</s:sku>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9937617649945</id>
+      <id>/products/9937617649945</id>
       <title>16</title>
       <s:price currency="BRL">71.92</s:price>
       <s:sku>AN-006</s:sku>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9937617649945</id>
+      <id>/products/9937617649945</id>
       <title>18</title>
       <s:price currency="BRL">71.92</s:price>
       <s:sku>AN-006</s:sku>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9937617649945</id>
+      <id>/products/9937617649945</id>
       <title>20</title>
       <s:price currency="BRL">71.92</s:price>
       <s:sku>AN-006</s:sku>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9937617649945</id>
+      <id>/products/9937617649945</id>
       <title>22</title>
       <s:price currency="BRL">71.92</s:price>
       <s:sku>AN-006</s:sku>
       <s:grams>60</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9937617649945</id>
+      <id>/products/9937617649945</id>
       <title>24</title>
       <s:price currency="BRL">71.92</s:price>
       <s:sku>AN-006</s:sku>
@@ -4102,13 +4102,13 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
     </s:variant>
   </entry>
   <entry>
-    <id>https://www.karinapratas.com.br/products/9926127091993</id>
+    <id>/products/9926127091993</id>
     <published>2025-05-03T19:21:53-03:00</published>
     <updated>2025-05-03T19:21:53-03:00</updated>
-    <link rel="alternate" type="text/html" href="https://www.karinapratas.com.br/products/anel-solitario-cravejado-em-prata-925"/>
+    <link rel="alternate" type="text/html" href="/products/anel-solitario-cravejado-em-prata-925"/>
     <title>Anel Solitário Cravejado Prata 925</title>
     <s:type></s:type>
-    <s:vendor>Karina Pratas </s:vendor>
+    <s:vendor>Lojora </s:vendor>
     <summary type="html">
       <![CDATA[<table border="0">
   <tr>
@@ -4116,7 +4116,7 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
     <td valign="bottom">
       <p>
 
-        <strong>Fornecedor: </strong>Karina Pratas <br>
+        <strong>Fornecedor: </strong>Lojora <br>
         <strong>Tipo: </strong><br>
         <strong>Preço: </strong>
             119.90
@@ -4124,7 +4124,7 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
     </td>
   </tr>
   <tr>
-    <td colspan="2"><!-- Descrição Karina Pratas – Anel Solitário Cravejado -->
+    <td colspan="2"><!-- Descrição Lojora – Anel Solitário Cravejado -->
 <div style="font-family:Montserrat,Arial,sans-serif;color:#000;line-height:1.6;font-size:13px;">
   <strong>Anel Solitário Cravejado em Prata 925</strong>
   <hr style="border:0;border-top:1px solid #E5E5E5;margin:12px 0;">
@@ -4137,41 +4137,41 @@ Evite contato direto com produtos químicos, perfumes e cosméticos.
   <hr style="border:0;border-top:1px solid #E5E5E5;margin:12px 0;">
   <strong>Conteúdo da Embalagem:</strong><br>
   • 1 Anel Solitário Cravejado em Prata 925<br>
-  • Certificado de garantia e autenticidade Karina Pratas<br><br>
+  • Certificado de garantia e autenticidade Lojora<br><br>
   <hr style="border:0;border-top:1px solid #E5E5E5;margin:12px 0;">
   <div style="text-align:center;font-size:12px;color:#555;">
-    Garantia vitalícia da Prata 925 | Joias hipoalergênicas | Karina Pratas
+    Garantia vitalícia da Prata 925 | Joias hipoalergênicas | Lojora
   </div>
 </div>
-<!-- /Descrição Karina Pratas -->
+<!-- /Descrição Lojora -->
 </td>
   </tr>
 </table>
 ]]>
     </summary>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9926127091993</id>
+      <id>/products/9926127091993</id>
       <title>14</title>
       <s:price currency="BRL">119.90</s:price>
       <s:sku>AN3513</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9926127091993</id>
+      <id>/products/9926127091993</id>
       <title>16</title>
       <s:price currency="BRL">119.90</s:price>
       <s:sku>AN3514</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9926127091993</id>
+      <id>/products/9926127091993</id>
       <title>22</title>
       <s:price currency="BRL">119.90</s:price>
       <s:sku>AN3517</s:sku>
       <s:grams>0</s:grams>
     </s:variant>
     <s:variant>
-      <id>https://www.karinapratas.com.br/products/9926127091993</id>
+      <id>/products/9926127091993</id>
       <title>24</title>
       <s:price currency="BRL">119.90</s:price>
       <s:sku>AN3518</s:sku>
