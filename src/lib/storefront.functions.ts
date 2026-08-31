@@ -98,7 +98,7 @@ export const resolveHost = createServerFn({ method: "GET" })
     const { data: domain } = await sb
       .from("tenant_domains")
       .select("tenant_id, tenants(slug)")
-      .eq("hostname", host)
+      .eq("domain", host)
       .eq("verified", true)
       .maybeSingle();
     const rec = domain as unknown as { tenants?: { slug: string } } | null;
