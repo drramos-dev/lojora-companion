@@ -606,6 +606,32 @@
     document.body.appendChild(a);
   }
 
+  function varrerMarcaGlobal() {
+    // Nenhum texto visível pode manter a marca de referência.
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    var nos = [];
+    var n;
+    while ((n = walker.nextNode())) nos.push(n);
+    nos.forEach(function (textNode) {
+      var parent = textNode.parentElement;
+      if (!parent || parent.closest("script, style")) return;
+      if (!/karina/i.test(textNode.nodeValue || "")) return;
+      textNode.nodeValue = textNode.nodeValue
+        .replace(/karina\s+pratas(\s+comercio\s+de\s+joias\s+ltda)?/gi, L.nome)
+        .replace(/karina/gi, L.nome);
+    });
+    // JSON-LD e metadados não podem apontar para o domínio de referência.
+    each(document, 'script[type="application/ld+json"]', function (sc) {
+      if (/karinapratas/i.test(sc.textContent || "")) {
+        sc.textContent = (sc.textContent || "")
+          .replace(/https?:\/\/(www\.)?karinapratas\.com\.br/gi, window.location.origin + "/loja/" + encodeURIComponent(L.slug));
+      }
+    });
+    each(document, 'meta[content*="karinapratas"]', function (m) {
+      m.setAttribute("content", m.getAttribute("content").replace(/https?:\/\/(www\.)?karinapratas\.com\.br/gi, window.location.origin + "/loja/" + encodeURIComponent(L.slug)));
+    });
+  }
+
   function corrigirLinksHome() {
     var home = "/loja/" + encodeURIComponent(L.slug);
     each(document, "a[href]", function (a) {
