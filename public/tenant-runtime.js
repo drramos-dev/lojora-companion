@@ -647,27 +647,60 @@
    * ===================================================================== */
   var HOME = "/loja/" + encodeURIComponent(L.slug);
 
-  function contatosPermitidos() {
+  function normalizarContato(v) {
+    var s = String(v || "").trim();
+    if (!s) return "";
+    if (/^mailto:/i.test(s)) return "mailto:" + s.slice(7).trim().toLowerCase();
+    if (/^tel:/i.test(s)) return "tel:" + s.slice(4).replace(/[^\d+]/g, "");
+    if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s)) return "mailto:" + s.toLowerCase();
+    if (/^\+?[\d\s().-]{8,}$/.test(s)) return "tel:" + s.replace(/[^\d+]/g, "");
+    if (/^https?:\/\//i.test(s)) {
+      try {
+        var u = new URL(s);
+        return u.origin.toLowerCase() + u.pathname.replace(/\/+$/, "") + u.search;
+      } catch (e) {
+        return "";
+      }
+    }
+    return "";
+  }
+
+  /** Conjunto explícito de destinos configurados pelo tenant atual. */
+  var CONTATOS = (function () {
     var lista = [];
+    function add(v) {
+      var n = normalizarContato(v);
+      if (n && lista.indexOf(n) === -1) lista.push(n);
+    }
     var redes = L.redes || {};
     Object.keys(redes).forEach(function (k) {
-      if (redes[k]) lista.push(String(redes[k]));
+      add(redes[k]);
     });
     var c = L.contato || {};
     Object.keys(c).forEach(function (k) {
-      if (typeof c[k] === "string" && /^https?:|^mailto:|^tel:/i.test(c[k])) lista.push(c[k]);
+      if (typeof c[k] === "string") add(c[k]);
     });
-    if (L.instagram) lista.push(L.instagram);
-    if (L.facebook) lista.push(L.facebook);
-    if (L.whatsapp) lista.push("https://wa.me/" + L.whatsapp);
+    add(L.instagram);
+    add(L.facebook);
+    if (L.whatsapp) add("https://wa.me/" + L.whatsapp);
     return lista;
+  })();
+
+  function contatoConfigurado(valor) {
+    var n = normalizarContato(valor);
+    return !!n && CONTATOS.indexOf(n) !== -1;
   }
 
-  /** Retorna a URL permitida (tenant-scoped) ou null quando o link deve sumir. */
+  /**
+   * Retorna a URL permitida (tenant-scoped) ou null quando o destino deve ser
+   * neutralizado (javascript:, contato/externo não configurado).
+   */
   function urlPermitida(valor) {
     if (!valor) return HOME;
     var bruto = String(valor).trim();
-    if (/^(mailto:|tel:|javascript:|#)/i.test(bruto)) return bruto;
+    if (/^javascript:/i.test(bruto)) return null;
+    if (/^(mailto:|tel:)/i.test(bruto)) return contatoConfigurado(bruto) ? bruto : null;
+    if (bruto.charAt(0) === "#") return HOME + bruto;
     var url;
     try {
       url = new URL(bruto, window.location.origin);
@@ -675,14 +708,7 @@
       return HOME;
     }
     if (url.origin !== window.location.origin) {
-      var ok = contatosPermitidos().some(function (p) {
-        try {
-          return new URL(p, window.location.origin).hostname === url.hostname;
-        } catch (e) {
-          return false;
-        }
-      });
-      return ok ? url.href : HOME;
+      return contatoConfigurado(url.href) ? url.href : HOME;
     }
     var caminho = url.pathname.replace(/\/+$/, "");
     if (caminho === HOME) return HOME + url.search + url.hash;
@@ -698,6 +724,12 @@
       if (!el.hasAttribute || !el.hasAttribute(attr)) return;
       var atual = el.getAttribute(attr);
       var novo = urlPermitida(atual);
+      if (novo === null) {
+        el.removeAttribute(attr);
+        el.setAttribute("data-lojora-bloqueado", "");
+        el.removeAttribute("target");
+        return;
+      }
       if (novo !== atual) el.setAttribute(attr, novo);
       if (novo.charAt(0) === "/" || novo.charAt(0) === "#") el.removeAttribute("target");
     });
@@ -737,7 +769,12 @@
         var a = e.target && e.target.closest && e.target.closest("a[href]");
         if (!a) return;
         var destino = urlPermitida(a.getAttribute("href"));
-        if (/^(mailto:|tel:|javascript:|#)/i.test(destino)) return;
+        if (destino === null) {
+          e.preventDefault();
+          e.stopPropagation();
+          return;
+        }
+        if (/^(mailto:|tel:)/i.test(destino)) return;
         var atualCompleta;
         try {
           atualCompleta = new URL(destino, window.location.origin).href;
