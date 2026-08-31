@@ -1,11 +1,9 @@
-/* Personaliza o layout base com os dados da loja do cliente (SaaS multi-loja). */
+/*
+ * Personalização mínima do layout de referência (/index.html).
+ * REGRA: nada é removido, nada é recriado. Só trocamos textos, imagens e links.
+ */
 (function () {
   var L = window.__LOJA__;
-  var PLACEHOLDER =
-    "data:image/svg+xml;utf8," +
-    encodeURIComponent(
-      '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="750"><rect width="100%" height="100%" fill="#f0f0f0"/><text x="50%" y="50%" font-family="sans-serif" font-size="28" fill="#aaa" text-anchor="middle">Sem foto</text></svg>',
-    );
   if (!L) return;
 
   function brl(cents) {
@@ -13,57 +11,32 @@
   }
   function waLink(texto) {
     if (!L.whatsapp) return null;
-    return (
-      "https://wa.me/" + L.whatsapp + "?text=" + encodeURIComponent(texto || "Olá! Vim pela loja " + L.nome)
-    );
+    return "https://wa.me/" + L.whatsapp + "?text=" + encodeURIComponent(texto || "Olá! Vim pela loja " + L.nome);
   }
-  function each(sel, fn) {
-    Array.prototype.forEach.call(document.querySelectorAll(sel), fn);
+  function each(root, sel, fn) {
+    Array.prototype.forEach.call(root.querySelectorAll(sel), fn);
   }
 
   function aplicarMarca() {
     if (L.cor) {
       var s = document.createElement("style");
       s.textContent =
-        ":root{--primary-button-background:" +
-        L.cor +
-        ";--accent:" +
-        L.cor +
-        ";}.botao-card-embaixo,.button--primary{background-color:" +
-        L.cor +
-        " !important;border-color:" +
-        L.cor +
-        " !important;}";
+        ":root{--primary-button-background:" + L.cor + ";--accent:" + L.cor + ";}";
       document.head.appendChild(s);
     }
 
     if (L.logo) {
-      each(".header__logo-image, .header__logo img, .footer__logo img", function (img) {
+      each(document, ".header__logo-image, .header__logo img, .footer__logo img", function (img) {
         img.removeAttribute("srcset");
         img.src = L.logo;
         img.alt = L.nome;
       });
     }
-    each(".header__logo-link", function (a) {
-      a.setAttribute("href", "/loja/" + L.slug);
-    });
 
     if (L.anuncio) {
-      var itens = document.querySelectorAll(".announcement-bar__item");
-      if (itens.length) {
-        Array.prototype.forEach.call(itens, function (el, i) {
-          if (i === 0) {
-            el.textContent = L.anuncio;
-            el.removeAttribute("hidden");
-          } else el.remove();
-        });
-      } else {
-        var bar = document.createElement("div");
-        bar.textContent = L.anuncio;
-        bar.style.cssText =
-          "background:" + (L.cor || "#111") + ";color:#fff;text-align:center;padding:8px 12px;font-size:13px";
-        document.body.insertBefore(bar, document.body.firstChild);
-      }
+      each(document, ".announcement-bar__item", function (el) {
+        el.textContent = L.anuncio;
+      });
     }
 
     if (L.heroTitulo) {
@@ -75,24 +48,18 @@
       if (st) st.textContent = L.heroSubtitulo;
     }
     if (L.rodape) {
-      var f = document.querySelector(".footer__copyright, .footer .copyright, footer p");
+      var f = document.querySelector(".footer__copyright, .footer .copyright");
       if (f) f.textContent = L.rodape;
     }
 
-    each('a[href*="instagram.com"]', function (a) {
-      if (L.instagram) a.href = L.instagram;
-      else a.remove();
-    });
-    each('a[href*="facebook.com"]', function (a) {
-      if (L.facebook) a.href = L.facebook;
-      else a.remove();
-    });
+    if (L.instagram) each(document, 'a[href*="instagram.com"]', function (a) { a.href = L.instagram; });
+    if (L.facebook) each(document, 'a[href*="facebook.com"]', function (a) { a.href = L.facebook; });
   }
 
   function aplicarBanners() {
-    if (!L.banners.length) return;
+    if (!L.banners || !L.banners.length) return;
     var i = 0;
-    each(".banner-block img, .slideshow img, .image-banner img", function (img) {
+    each(document, ".banner-block img, .slideshow img, .image-banner img", function (img) {
       var b = L.banners[i++ % L.banners.length];
       if (!b || !b.imagem) return;
       img.removeAttribute("srcset");
@@ -101,97 +68,71 @@
   }
 
   function preencherCard(card, p) {
-    each2(card, ".product-item__primary-image, .product-item__secondary-image", function (img) {
+    each(card, ".product-item__primary-image, .product-item__secondary-image, .product-item img", function (img) {
+      if (!p.imagem) return;
       img.removeAttribute("srcset");
       img.removeAttribute("sizes");
-      img.src = p.imagem || PLACEHOLDER;
+      img.src = p.imagem;
       img.alt = p.titulo;
     });
-    each2(card, ".product-item-meta__title", function (a) {
+
+    var link = waLink("Olá! Tenho interesse no produto: " + p.titulo) || "#";
+
+    each(card, ".product-item-meta__title", function (a) {
       a.textContent = p.titulo;
-      a.setAttribute("href", waLink("Olá! Tenho interesse no produto: " + p.titulo) || "#");
+      a.setAttribute("href", link);
       a.setAttribute("target", "_blank");
     });
+
     var precoAtual = card.querySelector(".price--highlight, .price");
     if (precoAtual) precoAtual.textContent = brl(p.preco);
     var precoAntigo = card.querySelector(".price--compare");
-    if (precoAntigo) {
-      if (p.precoAntigo) precoAntigo.textContent = brl(p.precoAntigo);
-      else precoAntigo.remove();
-    }
+    if (precoAntigo) precoAntigo.textContent = p.precoAntigo ? brl(p.precoAntigo) : "";
+
     var parcela = card.querySelector(".product-item__installment");
     if (parcela) parcela.innerHTML = "Ou 10x de <b>" + brl(Math.round(p.preco / 10)) + "</b> sem juros";
-    var label = card.querySelector(".product-item__label-list");
-    if (label) {
-      if (p.esgotado) {
-        label.innerHTML = '<span class="label">ESGOTADO</span>';
-      } else if (p.precoAntigo && p.precoAntigo > p.preco) {
-        label.innerHTML =
-          '<span class="label label--highlight">' +
-          Math.round(((p.precoAntigo - p.preco) / p.precoAntigo) * 100) +
-          "% OFF</span>";
-      } else {
-        label.remove();
-      }
-    }
-    if (p.controlarEstoque && !p.esgotado && p.estoque <= 5) {
-      var aviso = document.createElement("p");
-      aviso.textContent = "Últimas " + p.estoque + " unidades";
-      aviso.style.cssText = "font-size:12px;color:#b12704;margin:4px 0 0";
-      var meta = card.querySelector(".product-item-meta") || card;
-      meta.appendChild(aviso);
-    }
-    each2(card, "a[href]", function (a) {
+
+    each(card, "a[href]", function (a) {
       if (a.classList.contains("product-item-meta__title")) return;
-      a.setAttribute("href", waLink("Olá! Tenho interesse no produto: " + p.titulo) || "#");
+      a.setAttribute("href", link);
       a.setAttribute("target", "_blank");
     });
-    each2(card, "button", function (b) {
-      b.type = "button";
-      b.removeAttribute("aria-controls");
-      if (p.esgotado) {
-        b.textContent = "ESGOTADO";
-        b.disabled = true;
-        b.style.opacity = "0.6";
-        b.style.cursor = "not-allowed";
-        return;
-      }
-      b.onclick = function () {
-        var l = waLink("Olá! Quero comprar: " + p.titulo + " (" + brl(p.preco) + ")");
-        if (l) window.open(l, "_blank");
-      };
-    });
-    each2(card, "quick-buy-popover, quick-buy-drawer, product-form", function (el) {
-      el.remove();
-    });
-  }
 
-  function each2(root, sel, fn) {
-    Array.prototype.forEach.call(root.querySelectorAll(sel), fn);
+    each(card, "form", function (f) {
+      f.addEventListener("submit", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (link !== "#") window.open(link, "_blank");
+      });
+    });
+
+    each(card, "button", function (b) {
+      b.addEventListener(
+        "click",
+        function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          if (link !== "#") window.open(link, "_blank");
+        },
+        true,
+      );
+    });
   }
 
   function aplicarProdutos() {
-    var listas = document.querySelectorAll(".product-list");
-    if (!listas.length) return;
+    if (!L.produtos || !L.produtos.length) return;
 
-    Array.prototype.forEach.call(listas, function (lista) {
+    each(document, ".product-list", function (lista) {
       var cards = lista.querySelectorAll("product-item");
       if (!cards.length) return;
-      var modelo = cards[0].cloneNode(true);
 
-      if (!L.produtos.length) {
-        lista.closest("section") ? lista.closest("section").remove() : lista.remove();
-        return;
-      }
-
-      Array.prototype.forEach.call(cards, function (c) {
-        c.remove();
-      });
-
-      L.produtos.forEach(function (p) {
-        var card = modelo.cloneNode(true);
+      Array.prototype.forEach.call(cards, function (card, i) {
+        var p = L.produtos[i];
+        if (!p) {
+          card.style.display = "none";
+          return;
+        }
         preencherCard(card, p);
-        lista.appendChild(card);
       });
     });
   }
@@ -211,36 +152,8 @@
     document.body.appendChild(a);
   }
 
-  function limpar() {
-    // remove elementos dependentes da Shopify original
-    each("cart-drawer, .cart-drawer, .predictive-search, #timer_karina", function (el) {
-      el.remove();
-    });
-    // remove contadores herdados que mostram "NaN"
-    each('[class*="timer" i], [id*="timer" i], [class*="countdown" i], [id*="countdown" i]', function (el) {
-      if (!el.querySelector("product-item")) el.remove();
-    });
-    each("body *", function (el) {
-      if (!el.isConnected) return;
-      var txt = (el.textContent || "").replace(/\s+/g, " ").trim();
-      if (txt.indexOf("NaN") === -1 || txt.length > 120) return;
-      if (el.querySelector("product-item")) return;
-      var alvo = el;
-      while (
-        alvo.parentElement &&
-        alvo.parentElement !== document.body &&
-        !alvo.parentElement.querySelector("product-item") &&
-        (alvo.parentElement.textContent || "").replace(/\s+/g, " ").trim().length <= 120
-      ) {
-        alvo = alvo.parentElement;
-      }
-      alvo.remove();
-    });
-  }
-
   function run() {
     try {
-      limpar();
       aplicarMarca();
       aplicarBanners();
       aplicarProdutos();
