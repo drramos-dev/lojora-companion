@@ -354,7 +354,9 @@ function Painel() {
           )}
         </CardContent>
       </Card>
-    </main>
+      </div>
+    </LojaShell>
+
   );
 }
 
