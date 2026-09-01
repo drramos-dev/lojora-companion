@@ -1382,22 +1382,23 @@
       aplicarGenerica(img);
     }
 
-    // Esta grade é conteúdo editorial herdado do espelho. A substituição é
-    // direta, sem depender do formato da URL original, para impedir que fotos
-    // antigas escapem por cache, srcset ou caminhos relativos.
-    Array.prototype.forEach.call(document.querySelectorAll(".banner-grid__item"), function (item, idx) {
-      each(item, "img", function (img) {
-        img.setAttribute("data-lojora-generica", "1");
-        img.removeAttribute("srcset");
-        img.removeAttribute("sizes");
-        var picture = img.closest("picture");
-        if (picture) each(picture, "source", function (source) { source.remove(); });
-        img.src = EDITORIAIS[idx % EDITORIAIS.length];
-        img.alt = "";
-        img.style.objectFit = "cover";
-        img.style.visibility = "visible";
+    // Somente a grade editorial herdada do espelho. As categorias e demais
+    // seções permanecem exatamente como no template original.
+    var gradeEditorial = document.querySelector(SEC.editorial);
+    if (gradeEditorial) {
+      Array.prototype.forEach.call(gradeEditorial.querySelectorAll(".banner-grid__item"), function (item, idx) {
+        each(item, "img", function (img) {
+          img.setAttribute("data-lojora-generica", "1");
+          img.removeAttribute("srcset");
+          img.removeAttribute("sizes");
+          var picture = img.closest("picture");
+          if (picture) each(picture, "source", function (source) { source.remove(); });
+          img.src = EDITORIAIS[idx % EDITORIAIS.length];
+          img.alt = "";
+        });
       });
-    });
+    }
+
     each(document, "img", processar);
     new MutationObserver(function (muts) {
       muts.forEach(function (m) {
