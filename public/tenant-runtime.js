@@ -108,6 +108,19 @@
       document.head.appendChild(s);
     }
 
+    // Logo escura some em áreas escuras (rodapé e menu hambúrguer têm fundo preto).
+    // Quando o lojista ativa "logoInvertido" nas cores da loja, invertemos a logo
+    // apenas nessas áreas — o header (fundo claro) mantém a logo original.
+    if (L.tema && L.tema.logoInvertido) {
+      var invertCss = document.createElement("style");
+      invertCss.textContent =
+        ".footer__logo img, .footer-logo img, .mobile-menu__logo img, .drawer__logo img," +
+        ".mobile-menu img[src*='logo'], .drawer img[src*='logo']" +
+        "{filter:invert(1) grayscale(1) brightness(2)!important}";
+      document.head.appendChild(invertCss);
+    }
+
+
     if (L.logo) {
       each(document, ".header__logo-image, .header__logo img, .footer__logo img, .footer-logo img, .mobile-menu__logo img, .drawer__logo img", function (img) {
         img.removeAttribute("srcset");
