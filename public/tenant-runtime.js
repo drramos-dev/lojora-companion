@@ -821,6 +821,8 @@
       function (e) {
         var a = e.target && e.target.closest && e.target.closest("a[href]");
         if (!a) return;
+        // Gatilhos do próprio tema (carrinho, buscas, drawers) seguem funcionando.
+        if (a.hasAttribute("aria-controls") || a.getAttribute("is") === "toggle-link") return;
         var destino = urlPermitida(a.getAttribute("href"));
         if (destino === null) {
           e.preventDefault();
