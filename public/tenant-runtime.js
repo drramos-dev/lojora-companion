@@ -1328,11 +1328,19 @@
       if (w && w <= 60 && h && h <= 60) return true;
       return false;
     }
+    // As categorias são fixas do template Karina: imagens nunca são trocadas.
+    function ehCategoria(img) {
+      return !!img.closest(
+        '[id*="menu_bolinhas"], .list-collections, .circle-slider, [class*="circle-icon"], [class*="circle-item"]',
+      );
+    }
     function processar(img) {
       if (img.getAttribute("data-lojora-generica") === "1") return;
       // Ícones do template (header, menu fixo, bandeiras) nunca são trocados.
       if (ehIcone(img)) return;
+      if (ehCategoria(img)) return;
       if (!herdada(img) || ehLogo(img)) return;
+
       img.setAttribute("data-lojora-generica", "1");
       if (img.closest('[id$="__slideshow"], slide-show, .slideshow')) {
         img.removeAttribute("srcset");
