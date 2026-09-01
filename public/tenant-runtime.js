@@ -1339,6 +1339,21 @@
         img.style.width = "100%";
         return;
       }
+      // Cards editoriais ("Criadas para sua rotina") recebem fotos editoriais
+      // próprias da plataforma, na ordem em que aparecem no grid.
+      var cardEditorial = img.closest(".banner-grid__item");
+      if (cardEditorial) {
+        var itens = qsa(".banner-grid__item");
+        var idx = itens.indexOf(cardEditorial);
+        img.removeAttribute("srcset");
+        img.removeAttribute("sizes");
+        var pic = img.closest("picture");
+        if (pic) each(pic, "source", function (s) { s.remove(); });
+        img.src = EDITORIAIS[(idx >= 0 ? idx : 0) % EDITORIAIS.length];
+        img.style.objectFit = "cover";
+        img.style.visibility = "visible";
+        return;
+      }
       aplicarGenerica(img);
     }
     each(document, "img", processar);
