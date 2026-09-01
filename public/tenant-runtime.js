@@ -1329,6 +1329,8 @@
     }
     function processar(img) {
       if (img.getAttribute("data-lojora-generica") === "1") return;
+      // Ícones do menu fixo mobile são assets locais do template — nunca trocar.
+      if (img.closest(".bottom-menu-mobile")) return;
       if (!herdada(img) || ehLogo(img)) return;
       img.setAttribute("data-lojora-generica", "1");
       if (img.closest('[id$="__slideshow"], slide-show, .slideshow')) {
