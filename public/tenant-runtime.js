@@ -1313,10 +1313,19 @@
 
   // Nenhuma foto do espelho original pode aparecer numa loja Lojora:
   // toda mídia herdada do template vira uma foto genérica da plataforma.
+  var EDITORIAIS = [
+    "/banners/editorial-1.jpg",
+    "/banners/editorial-2.jpg",
+    "/banners/editorial-3.jpg",
+    "/banners/editorial-4.jpg",
+  ];
+
   function trocarMidiaTemplate() {
     function herdada(img) {
       var refs = (img.getAttribute("src") || "") + " " + (img.getAttribute("srcset") || "");
-      return /\/cdn\/shop\/|\/_https_\//i.test(refs);
+      // Aceita caminhos com ou sem barra inicial ("cdn/shop/..." do espelho
+      // e "/cdn/shop/..."), além de qualquer URL externa remanescente.
+      return /(^|[\s"'])https?:\/\//i.test(refs) || /(^|[\s"'])\/?cdn\/shop\/|\/_https_\//i.test(refs);
     }
     function processar(img) {
       if (img.getAttribute("data-lojora-generica") === "1") return;
