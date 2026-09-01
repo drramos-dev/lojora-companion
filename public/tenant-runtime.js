@@ -984,35 +984,13 @@
   }
 
   function aplicarCategorias() {
-    var d = dadosSecao("categories");
-    var cats = L.categorias || [];
-    var circulos = document.querySelector(SEC.categories);
     var lista = document.querySelector(SEC.collectionList);
-    // As categorias do template são fixas. Sem categorias personalizadas,
-    // preserva integralmente os itens originais e seus links internos.
-    if (!cats.length) {
-      return;
-    }
-    var href = function (c) {
-      return "/loja/" + encodeURIComponent(L.slug) + "?categoria=" + encodeURIComponent(c.slug);
-    };
-    ajustarItens(circulos, 'a[class*="circle-item"]', cats.length).forEach(function (a, i) {
-      var c = cats[i];
-      a.setAttribute("href", href(c));
-      a.removeAttribute("target");
-      trocarImagem(a.querySelector("img"), c.imagem, c.nome);
-      texto(a.querySelector('p[class*="circle-text"], p'), c.nome);
-    });
+    // As categorias do template são FIXAS: nunca substituímos imagens, nomes
+    // ou estrutura dos cards originais. Os links /collections/* já são
+    // reescritos pelo interceptor para a vitrine da loja com ?categoria=.
     if (lista) {
-      texto(lista.querySelector(".list-collections__left-label-title"), d.title || L.nome);
-      texto(lista.querySelector(".list-collections__left-label-sub"), d.subtitle || "Compre por categoria");
-      ajustarItens(lista, "a.list-collections__item", cats.length).forEach(function (a, i) {
-        var c = cats[i];
-        a.setAttribute("href", href(c));
-        a.removeAttribute("target");
-        trocarImagem(a.querySelector("img"), c.imagem, c.nome);
-        texto(a.querySelector(".list-collections__item-title, .list-collections__item-label"), c.nome);
-      });
+      texto(lista.querySelector(".list-collections__left-label-title"), L.nome);
+      texto(lista.querySelector(".list-collections__left-label-sub"), "Compre por categoria");
     }
   }
 
