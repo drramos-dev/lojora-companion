@@ -125,6 +125,8 @@ export function renderLojaHtml(template: string, loja: LojaPublica): string {
 
   html = html
     .replace(/(?:\/)?cdn\/shop\/t\/106\/assets\/logo-icon-cart[^"'\s)]*/gi, BAG_ICON)
+    // Ícone central da sacola no menu fixo mobile (sacola5.jpg / sacola50fe9.jpg).
+    .replace(/(?:\/)?cdn\/shop\/t\/106\/assets\/sacola5(?:0fe9)?\.jpg[^"'\s)]*/gi, BAG_ICON)
     .replace(
       /(?:\/)?cdn\/shop\/(?:files|t\/106\/assets)\/(?:Logotipo[^"'\s)]*|logo-karina[^"'\s)]*|logo-menu[^"'\s)]*)/gi,
       logoServidor,
