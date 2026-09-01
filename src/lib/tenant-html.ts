@@ -99,11 +99,11 @@ export function renderLojaHtml(template: string, loja: LojaPublica): string {
   let html = prepararTemplateGlobal(template);
 
   const announcementGuard = `<style id="lojora-announcement-guard">
-#shopify-section-header .header__logo{margin:0!important;line-height:0!important;max-height:64px!important;overflow:visible!important}
-#shopify-section-header .header__logo-link{display:flex!important;align-items:center!important;justify-content:center!important;max-height:64px!important;overflow:visible!important}
-#shopify-section-header .header__logo-image{display:block!important;width:auto!important;height:auto!important;max-width:200px!important;max-height:64px!important;object-fit:contain!important}
-@media screen and (min-width:741px){#shopify-section-header .header__logo,#shopify-section-header .header__logo-link{max-height:64px!important}#shopify-section-header .header__logo-image{max-width:200px!important;max-height:64px!important}}
-@media screen and (max-width:740px){#shopify-section-header .header__logo,#shopify-section-header .header__logo-link{max-height:64px!important}#shopify-section-header .header__logo-image{max-width:200px!important;max-height:64px!important}}
+#shopify-section-header .header__logo{margin:0!important;line-height:0!important;max-height:72px!important;overflow:visible!important;flex:0 0 auto!important}
+#shopify-section-header .header__logo-link{display:flex!important;align-items:center!important;justify-content:center!important;max-height:72px!important;overflow:visible!important;flex:0 0 auto!important}
+#shopify-section-header .header__logo-image{display:block!important;width:auto!important;height:auto!important;max-width:200px!important;max-height:72px!important;object-fit:contain!important}
+@media screen and (min-width:741px){#shopify-section-header .header__logo,#shopify-section-header .header__logo-link{max-height:72px!important}#shopify-section-header .header__logo-image{max-width:200px!important;max-height:72px!important}}
+@media screen and (max-width:740px){#shopify-section-header .header__logo,#shopify-section-header .header__logo-link{max-height:72px!important}#shopify-section-header .header__logo-image{max-width:180px!important;max-height:72px!important}}
 #shopify-section-announcement-bar,#shopify-section-announcement-bar section,#shopify-section-announcement-bar .announcement-bar{height:48px!important;min-height:48px!important;max-height:48px!important;overflow:hidden!important}
 #shopify-section-announcement-bar .announcement-bar{display:flex!important;align-items:center!important;padding:0 20px!important}
 #shopify-section-announcement-bar .announcement-bar__list{width:100%!important;max-width:100%!important;height:48px!important;padding:0!important;display:grid!important;align-items:center!important;overflow:hidden!important}
