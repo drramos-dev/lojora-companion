@@ -33,6 +33,7 @@ export type LojaPublica = {
   facebook: string | null;
   anuncio_topo: string | null;
   aviso_carrinho: string | null;
+  icone_carrinho: string | null;
   hero_titulo: string | null;
   hero_subtitulo: string | null;
   hero_imagem: string | null;
@@ -213,6 +214,7 @@ export async function carregarLojaPublica(slugPedido: string): Promise<LojaPubli
     facebook: str(social["facebook"]),
     anuncio_topo: str(announcement?.data["text"]),
     aviso_carrinho: str(checkout["cartNotice"]),
+    icone_carrinho: str(checkout["cartIcon"]) ?? str(theme["cartIcon"]),
     hero_titulo: str(hero?.data["title"]),
     hero_subtitulo: str(hero?.data["subtitle"]),
     hero_imagem: heroImg,

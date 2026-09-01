@@ -51,6 +51,7 @@ export function renderLojaHtml(template: string, loja: LojaPublica): string {
     facebook: loja.facebook,
     anuncio: loja.anuncio_topo,
     avisoCarrinho: loja.aviso_carrinho,
+    iconeCarrinho: assetUrl(loja.icone_carrinho),
     heroTitulo: loja.hero_titulo,
     heroSubtitulo: loja.hero_subtitulo,
     heroImagem: assetUrl(loja.hero_imagem),
@@ -115,7 +116,7 @@ export function renderLojaHtml(template: string, loja: LojaPublica): string {
   // instante a cada recarregamento, antes do runtime rodar.
   const PIXEL =
     "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
-  const BAG_ICON =
+  const BAG_ICON = dados.iconeCarrinho ??
     "data:image/svg+xml;utf8," +
     encodeURIComponent(
       '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 7h12l1 14H5L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>',
