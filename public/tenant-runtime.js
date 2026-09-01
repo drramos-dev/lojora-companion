@@ -98,10 +98,10 @@
        "display:block!important;width:auto!important;height:auto!important;" +
        "max-width:150px!important;max-height:48px!important;object-fit:contain!important}" +
        "@media screen and (max-width:740px){" +
-       "#shopify-section-header .header__logo,#shopify-section-header .header__logo-link{max-height:50px!important}" +
-       "#shopify-section-header .header__logo-image{max-width:160px!important;max-height:50px!important}}" +
-       "@media screen and (min-width:741px){#shopify-section-header .header__logo,#shopify-section-header .header__logo-link{max-height:52px!important}" +
-       "#shopify-section-header .header__logo-image{max-width:170px!important;max-height:52px!important}}";
+       "#shopify-section-header .header__logo,#shopify-section-header .header__logo-link{max-height:64px!important}" +
+       "#shopify-section-header .header__logo-image{max-width:200px!important;max-height:64px!important}}" +
+       "@media screen and (min-width:741px){#shopify-section-header .header__logo,#shopify-section-header .header__logo-link{max-height:64px!important}" +
+       "#shopify-section-header .header__logo-image{max-width:200px!important;max-height:64px!important}}";
     document.head.appendChild(layout);
 
     if (L.cor) {
