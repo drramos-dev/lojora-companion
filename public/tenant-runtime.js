@@ -1343,7 +1343,7 @@
       // próprias da plataforma, na ordem em que aparecem no grid.
       var cardEditorial = img.closest(".banner-grid__item");
       if (cardEditorial) {
-        var itens = qsa(".banner-grid__item");
+        var itens = Array.prototype.slice.call(document.querySelectorAll(".banner-grid__item"));
         var idx = itens.indexOf(cardEditorial);
         img.removeAttribute("srcset");
         img.removeAttribute("sizes");
