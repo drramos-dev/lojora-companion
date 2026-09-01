@@ -14,6 +14,7 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as AuthenticatedPainelRouteImport } from './routes/_authenticated/painel'
+import { Route as AppsSplatRouteImport } from './routes/apps.$'
 import { Route as LojaSlugRouteImport } from './routes/loja.$slug'
 import { Route as ApiPublicPedidosRouteImport } from './routes/api/public/pedidos'
 import { Route as ApiPublicImgSplatRouteImport } from './routes/api/public/img.$'
@@ -43,6 +44,11 @@ const AuthenticatedPainelRoute = AuthenticatedPainelRouteImport.update({
   id: '/painel',
   path: '/painel',
   getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AppsSplatRoute = AppsSplatRouteImport.update({
+  id: '/apps/$',
+  path: '/apps/$',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const LojaSlugRoute = LojaSlugRouteImport.update({
   id: '/loja/$slug',
@@ -75,6 +81,7 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
   '/painel': typeof AuthenticatedPainelRoute
+  '/apps/$': typeof AppsSplatRoute
   '/loja/$slug': typeof LojaSlugRouteWithChildren
   '/api/public/pedidos': typeof ApiPublicPedidosRoute
   '/api/public/img/$': typeof ApiPublicImgSplatRoute
@@ -86,6 +93,7 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
   '/painel': typeof AuthenticatedPainelRoute
+  '/apps/$': typeof AppsSplatRoute
   '/loja/$slug': typeof LojaSlugRouteWithChildren
   '/api/public/pedidos': typeof ApiPublicPedidosRoute
   '/api/public/img/$': typeof ApiPublicImgSplatRoute
@@ -99,6 +107,7 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
   '/_authenticated/painel': typeof AuthenticatedPainelRoute
+  '/apps/$': typeof AppsSplatRoute
   '/loja/$slug': typeof LojaSlugRouteWithChildren
   '/api/public/pedidos': typeof ApiPublicPedidosRoute
   '/api/public/img/$': typeof ApiPublicImgSplatRoute
@@ -112,6 +121,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/reset-password'
     | '/painel'
+    | '/apps/$'
     | '/loja/$slug'
     | '/api/public/pedidos'
     | '/api/public/img/$'
@@ -123,6 +133,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/reset-password'
     | '/painel'
+    | '/apps/$'
     | '/loja/$slug'
     | '/api/public/pedidos'
     | '/api/public/img/$'
@@ -135,6 +146,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/reset-password'
     | '/_authenticated/painel'
+    | '/apps/$'
     | '/loja/$slug'
     | '/api/public/pedidos'
     | '/api/public/img/$'
@@ -147,6 +159,7 @@ export interface RootRouteChildren {
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
+  AppsSplatRoute: typeof AppsSplatRoute
   LojaSlugRoute: typeof LojaSlugRouteWithChildren
   ApiPublicPedidosRoute: typeof ApiPublicPedidosRoute
   ApiPublicImgSplatRoute: typeof ApiPublicImgSplatRoute
@@ -189,6 +202,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/painel'
       preLoaderRoute: typeof AuthenticatedPainelRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/apps/$': {
+      id: '/apps/$'
+      path: '/apps/$'
+      fullPath: '/apps/$'
+      preLoaderRoute: typeof AppsSplatRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/loja/$slug': {
       id: '/loja/$slug'
@@ -256,6 +276,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
   ResetPasswordRoute: ResetPasswordRoute,
+  AppsSplatRoute: AppsSplatRoute,
   LojaSlugRoute: LojaSlugRouteWithChildren,
   ApiPublicPedidosRoute: ApiPublicPedidosRoute,
   ApiPublicImgSplatRoute: ApiPublicImgSplatRoute,
