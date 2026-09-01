@@ -160,6 +160,18 @@
       });
     }
 
+    // O template possui três imagens de sacola independentes (header, drawer e
+    // menu fixo mobile). Reaplica o ícone do tenant no navegador para cobrir
+    // HTML em cache e qualquer trecho recriado pelos scripts do tema.
+    if (L.iconeCarrinho) {
+      each(document, ".header__custom-cart-icon, .bottom-menu-center img, #mini-cart .drawer__header img", function (img) {
+        img.removeAttribute("srcset");
+        img.removeAttribute("sizes");
+        img.src = L.iconeCarrinho;
+        img.alt = "Carrinho";
+      });
+    }
+
     if (L.anuncio) {
       each(document, ".announcement-bar__item", function (el) {
         var mensagem = el.querySelector(".announcement-bar__message p");
@@ -1369,6 +1381,23 @@
       }
       aplicarGenerica(img);
     }
+
+    // Esta grade é conteúdo editorial herdado do espelho. A substituição é
+    // direta, sem depender do formato da URL original, para impedir que fotos
+    // antigas escapem por cache, srcset ou caminhos relativos.
+    Array.prototype.forEach.call(document.querySelectorAll(".banner-grid__item"), function (item, idx) {
+      each(item, "img", function (img) {
+        img.setAttribute("data-lojora-generica", "1");
+        img.removeAttribute("srcset");
+        img.removeAttribute("sizes");
+        var picture = img.closest("picture");
+        if (picture) each(picture, "source", function (source) { source.remove(); });
+        img.src = EDITORIAIS[idx % EDITORIAIS.length];
+        img.alt = "";
+        img.style.objectFit = "cover";
+        img.style.visibility = "visible";
+      });
+    });
     each(document, "img", processar);
     new MutationObserver(function (muts) {
       muts.forEach(function (m) {
