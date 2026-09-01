@@ -984,13 +984,35 @@
   }
 
   function aplicarCategorias() {
+    var d = dadosSecao("categories");
+    var cats = L.categorias || [];
+    var circulos = document.querySelector(SEC.categories);
     var lista = document.querySelector(SEC.collectionList);
-    // As categorias do template são FIXAS: nunca substituímos imagens, nomes
-    // ou estrutura dos cards originais. Os links /collections/* já são
-    // reescritos pelo interceptor para a vitrine da loja com ?categoria=.
+    // As categorias do template são fixas. Sem categorias personalizadas,
+    // preserva integralmente os itens originais e seus links internos.
+    if (!cats.length) {
+      return;
+    }
+    var href = function (c) {
+      return "/loja/" + encodeURIComponent(L.slug) + "?categoria=" + encodeURIComponent(c.slug);
+    };
+    ajustarItens(circulos, 'a[class*="circle-item"]', cats.length).forEach(function (a, i) {
+      var c = cats[i];
+      a.setAttribute("href", href(c));
+      a.removeAttribute("target");
+      trocarImagem(a.querySelector("img"), c.imagem, c.nome);
+      texto(a.querySelector('p[class*="circle-text"], p'), c.nome);
+    });
     if (lista) {
-      texto(lista.querySelector(".list-collections__left-label-title"), L.nome);
-      texto(lista.querySelector(".list-collections__left-label-sub"), "Compre por categoria");
+      texto(lista.querySelector(".list-collections__left-label-title"), d.title || L.nome);
+      texto(lista.querySelector(".list-collections__left-label-sub"), d.subtitle || "Compre por categoria");
+      ajustarItens(lista, "a.list-collections__item", cats.length).forEach(function (a, i) {
+        var c = cats[i];
+        a.setAttribute("href", href(c));
+        a.removeAttribute("target");
+        trocarImagem(a.querySelector("img"), c.imagem, c.nome);
+        texto(a.querySelector(".list-collections__item-title, .list-collections__item-label"), c.nome);
+      });
     }
   }
 
@@ -1328,19 +1350,11 @@
       if (w && w <= 60 && h && h <= 60) return true;
       return false;
     }
-    // As categorias são fixas do template Karina: imagens nunca são trocadas.
-    function ehCategoria(img) {
-      return !!img.closest(
-        '[id*="menu_bolinhas"], .list-collections, .circle-slider, [class*="circle-icon"], [class*="circle-item"]',
-      );
-    }
     function processar(img) {
       if (img.getAttribute("data-lojora-generica") === "1") return;
       // Ícones do template (header, menu fixo, bandeiras) nunca são trocados.
       if (ehIcone(img)) return;
-      if (ehCategoria(img)) return;
       if (!herdada(img) || ehLogo(img)) return;
-
       img.setAttribute("data-lojora-generica", "1");
       if (img.closest('[id$="__slideshow"], slide-show, .slideshow')) {
         img.removeAttribute("srcset");
@@ -1368,23 +1382,22 @@
       aplicarGenerica(img);
     }
 
-    // Somente a grade editorial herdada do espelho. As categorias e demais
-    // seções permanecem exatamente como no template original.
-    var gradeEditorial = document.querySelector(SEC.editorial);
-    if (gradeEditorial) {
-      Array.prototype.forEach.call(gradeEditorial.querySelectorAll(".banner-grid__item"), function (item, idx) {
-        each(item, "img", function (img) {
-          img.setAttribute("data-lojora-generica", "1");
-          img.removeAttribute("srcset");
-          img.removeAttribute("sizes");
-          var picture = img.closest("picture");
-          if (picture) each(picture, "source", function (source) { source.remove(); });
-          img.src = EDITORIAIS[idx % EDITORIAIS.length];
-          img.alt = "";
-        });
+    // Esta grade é conteúdo editorial herdado do espelho. A substituição é
+    // direta, sem depender do formato da URL original, para impedir que fotos
+    // antigas escapem por cache, srcset ou caminhos relativos.
+    Array.prototype.forEach.call(document.querySelectorAll(".banner-grid__item"), function (item, idx) {
+      each(item, "img", function (img) {
+        img.setAttribute("data-lojora-generica", "1");
+        img.removeAttribute("srcset");
+        img.removeAttribute("sizes");
+        var picture = img.closest("picture");
+        if (picture) each(picture, "source", function (source) { source.remove(); });
+        img.src = EDITORIAIS[idx % EDITORIAIS.length];
+        img.alt = "";
+        img.style.objectFit = "cover";
+        img.style.visibility = "visible";
       });
-    }
-
+    });
     each(document, "img", processar);
     new MutationObserver(function (muts) {
       muts.forEach(function (m) {
