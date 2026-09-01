@@ -126,7 +126,13 @@ export function renderLojaHtml(template: string, loja: LojaPublica): string {
   html = html
     .replace(/(?:\/)?cdn\/shop\/t\/106\/assets\/logo-icon-cart[^"'\s)]*/gi, BAG_ICON)
     // Ícone central da sacola no menu fixo mobile (sacola5.jpg / sacola50fe9.jpg).
-    .replace(/(?:\/)?cdn\/shop\/t\/106\/assets\/sacola5(?:0fe9)?\.jpg[^"'\s)]*/gi, BAG_ICON)
+    .replace(/(?:\/)?cdn\/shop\/t\/106\/assets\/sacola[^"'\s)]*/gi, BAG_ICON)
+    // Remove as quatro fotos editoriais do espelho antes da primeira pintura;
+    // o runtime mantém a mesma troca caso o tema recrie algum card depois.
+    .replace(/(?:\/)?cdn\/shop\/files\/ChatGPT_Image_20_de_mai\._de_2026_16_10_35e0ef\.png[^"'\s)]*/gi, "/banners/editorial-1.jpg")
+    .replace(/(?:\/)?cdn\/shop\/files\/MODELO_SITE_-_2026-02-14T150904\.690d10a\.png[^"'\s)]*/gi, "/banners/editorial-2.jpg")
+    .replace(/(?:\/)?cdn\/shop\/files\/MODELO_SITE_63_fe0b78e3-663c-474d-8fa2-5abba281b9fdb031\.png[^"'\s)]*/gi, "/banners/editorial-3.jpg")
+    .replace(/(?:\/)?cdn\/shop\/files\/ChatGPT_Image_14_de_ago\._de_2026_10_19_362709\.png[^"'\s)]*/gi, "/banners/editorial-4.jpg")
     .replace(
       /(?:\/)?cdn\/shop\/(?:files|t\/106\/assets)\/(?:Logotipo[^"'\s)]*|logo-karina[^"'\s)]*|logo-menu[^"'\s)]*)/gi,
       logoServidor,
