@@ -1313,13 +1313,24 @@
 
   // Nenhuma foto do espelho original pode aparecer numa loja Lojora:
   // toda mídia herdada do template vira uma foto genérica da plataforma.
+  var EDITORIAIS = [
+    "/banners/editorial-1.jpg",
+    "/banners/editorial-2.jpg",
+    "/banners/editorial-3.jpg",
+    "/banners/editorial-4.jpg",
+  ];
+
   function trocarMidiaTemplate() {
     function herdada(img) {
       var refs = (img.getAttribute("src") || "") + " " + (img.getAttribute("srcset") || "");
-      return /\/cdn\/shop\/|\/_https_\//i.test(refs);
+      // Aceita caminhos com ou sem barra inicial ("cdn/shop/..." do espelho
+      // e "/cdn/shop/..."), além de qualquer URL externa remanescente.
+      return /(^|[\s"'])https?:\/\//i.test(refs) || /(^|[\s"'])\/?cdn\/shop\/|\/_https_\//i.test(refs);
     }
     function processar(img) {
       if (img.getAttribute("data-lojora-generica") === "1") return;
+      // Ícones do menu fixo mobile são assets locais do template — nunca trocar.
+      if (img.closest(".bottom-menu-mobile")) return;
       if (!herdada(img) || ehLogo(img)) return;
       img.setAttribute("data-lojora-generica", "1");
       if (img.closest('[id$="__slideshow"], slide-show, .slideshow')) {
@@ -1328,6 +1339,21 @@
         img.src = BANNER_PADRAO;
         img.style.objectFit = "cover";
         img.style.width = "100%";
+        return;
+      }
+      // Cards editoriais ("Criadas para sua rotina") recebem fotos editoriais
+      // próprias da plataforma, na ordem em que aparecem no grid.
+      var cardEditorial = img.closest(".banner-grid__item");
+      if (cardEditorial) {
+        var itens = Array.prototype.slice.call(document.querySelectorAll(".banner-grid__item"));
+        var idx = itens.indexOf(cardEditorial);
+        img.removeAttribute("srcset");
+        img.removeAttribute("sizes");
+        var pic = img.closest("picture");
+        if (pic) each(pic, "source", function (s) { s.remove(); });
+        img.src = EDITORIAIS[(idx >= 0 ? idx : 0) % EDITORIAIS.length];
+        img.style.objectFit = "cover";
+        img.style.visibility = "visible";
         return;
       }
       aplicarGenerica(img);
