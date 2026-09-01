@@ -127,6 +127,8 @@
     if (L.logo) {
       each(document, ".header__logo-image, .header__logo img, .footer__logo img, .footer-logo img, .mobile-menu__logo img, .drawer__logo img", function (img) {
         img.removeAttribute("srcset");
+        img.removeAttribute("width");
+        img.removeAttribute("height");
         img.src = L.logo;
         img.alt = L.nome;
       });
