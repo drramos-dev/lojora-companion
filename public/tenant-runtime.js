@@ -92,13 +92,13 @@
       "@media screen and (max-width:740px){" +
       "#shopify-section-announcement-bar .announcement-bar__message," +
       "#shopify-section-announcement-bar .announcement-bar__message p{font-size:12px!important;line-height:40px!important}}" +
-    "#shopify-section-header .header__logo{margin:0!important;line-height:0!important;max-height:55px!important;overflow:hidden!important}" +
-       "#shopify-section-header .header__logo-link{display:flex!important;align-items:center!important;justify-content:center!important;max-height:55px!important;overflow:hidden!important}" +
+    "#shopify-section-header .header__logo{margin:0!important;line-height:0!important;max-height:40px!important;overflow:visible!important}" +
+       "#shopify-section-header .header__logo-link{display:flex!important;align-items:center!important;justify-content:center!important;max-height:40px!important;overflow:visible!important}" +
        "#shopify-section-header .header__logo-image{" +
        "display:block!important;width:auto!important;height:auto!important;" +
-       "max-width:125px!important;max-height:55px!important;object-fit:contain!important}" +
-       "@media screen and (min-width:741px){#shopify-section-header .header__logo,#shopify-section-header .header__logo-link{max-height:79px!important}" +
-       "#shopify-section-header .header__logo-image{max-width:180px!important;max-height:79px!important}}";
+       "max-width:120px!important;max-height:40px!important;object-fit:contain!important}" +
+       "@media screen and (min-width:741px){#shopify-section-header .header__logo,#shopify-section-header .header__logo-link{max-height:52px!important}" +
+       "#shopify-section-header .header__logo-image{max-width:170px!important;max-height:52px!important}}";
     document.head.appendChild(layout);
 
     if (L.cor) {
@@ -821,6 +821,8 @@
       function (e) {
         var a = e.target && e.target.closest && e.target.closest("a[href]");
         if (!a) return;
+        // Gatilhos do próprio tema (carrinho, buscas, drawers) seguem funcionando.
+        if (a.hasAttribute("aria-controls") || a.getAttribute("is") === "toggle-link") return;
         var destino = urlPermitida(a.getAttribute("href"));
         if (destino === null) {
           e.preventDefault();
@@ -1327,10 +1329,19 @@
       // e "/cdn/shop/..."), além de qualquer URL externa remanescente.
       return /(^|[\s"'])https?:\/\//i.test(refs) || /(^|[\s"'])\/?cdn\/shop\/|\/_https_\//i.test(refs);
     }
+    function ehIcone(img) {
+      if (img.closest(".header__icon-list, .header__icon-wrapper, .bottom-menu-mobile, .mobile-menu, .drawer__header, .footer__payment, .payment-list")) return true;
+      var src = img.getAttribute("src") || "";
+      if (/icon|icone|sacola|logo|bandeira|selo|pagamento/i.test(src)) return true;
+      var w = parseInt(img.getAttribute("width") || "0", 10);
+      var h = parseInt(img.getAttribute("height") || "0", 10);
+      if (w && w <= 60 && h && h <= 60) return true;
+      return false;
+    }
     function processar(img) {
       if (img.getAttribute("data-lojora-generica") === "1") return;
-      // Ícones do menu fixo mobile são assets locais do template — nunca trocar.
-      if (img.closest(".bottom-menu-mobile")) return;
+      // Ícones do template (header, menu fixo, bandeiras) nunca são trocados.
+      if (ehIcone(img)) return;
       if (!herdada(img) || ehLogo(img)) return;
       img.setAttribute("data-lojora-generica", "1");
       if (img.closest('[id$="__slideshow"], slide-show, .slideshow')) {

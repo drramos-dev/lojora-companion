@@ -99,10 +99,10 @@ export function renderLojaHtml(template: string, loja: LojaPublica): string {
   let html = prepararTemplateGlobal(template);
 
   const announcementGuard = `<style id="lojora-announcement-guard">
-#shopify-section-header .header__logo{margin:0!important;line-height:0!important;max-height:55px!important;overflow:hidden!important}
-#shopify-section-header .header__logo-link{display:flex!important;align-items:center!important;justify-content:center!important;max-height:55px!important;overflow:hidden!important}
-#shopify-section-header .header__logo-image{display:block!important;width:auto!important;height:auto!important;max-width:125px!important;max-height:55px!important;object-fit:contain!important}
-@media screen and (min-width:741px){#shopify-section-header .header__logo,#shopify-section-header .header__logo-link{max-height:79px!important}#shopify-section-header .header__logo-image{max-width:180px!important;max-height:79px!important}}
+#shopify-section-header .header__logo{margin:0!important;line-height:0!important;max-height:40px!important;overflow:visible!important}
+#shopify-section-header .header__logo-link{display:flex!important;align-items:center!important;justify-content:center!important;max-height:40px!important;overflow:visible!important}
+#shopify-section-header .header__logo-image{display:block!important;width:auto!important;height:auto!important;max-width:120px!important;max-height:40px!important;object-fit:contain!important}
+@media screen and (min-width:741px){#shopify-section-header .header__logo,#shopify-section-header .header__logo-link{max-height:52px!important}#shopify-section-header .header__logo-image{max-width:170px!important;max-height:52px!important}}
 #shopify-section-announcement-bar,#shopify-section-announcement-bar section,#shopify-section-announcement-bar .announcement-bar{height:48px!important;min-height:48px!important;max-height:48px!important;overflow:hidden!important}
 #shopify-section-announcement-bar .announcement-bar{display:flex!important;align-items:center!important;padding:0 20px!important}
 #shopify-section-announcement-bar .announcement-bar__list{width:100%!important;max-width:100%!important;height:48px!important;padding:0!important;display:grid!important;align-items:center!important;overflow:hidden!important}
@@ -151,7 +151,7 @@ export function renderLojaHtml(template: string, loja: LojaPublica): string {
 
   // 3. Dados + runtime de personalização
   const inject = `<script>window.__LOJA__=${JSON.stringify(dados).replace(/</g, "\\u003c")};</script>
-<script src="/tenant-runtime.js?v=editoriais-ia-v22" defer></script>`;
+<script src="/tenant-runtime.js?v=header-original-v23" defer></script>`;
   html = html.includes("</body>")
     ? html.replace("</body>", `${inject}\n</body>`)
     : html + inject;
