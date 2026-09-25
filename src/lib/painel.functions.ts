@@ -260,6 +260,18 @@ const produtoSchema = z.object({
   position: z.number().int().min(0).default(0),
   estoque: z.number().int().min(0).default(0),
   controlar_estoque: z.boolean().default(false),
+  variantes: z
+    .array(
+      z.object({
+        id: uuid.optional(),
+        title: z.string().trim().min(1).max(120),
+        sku: z.string().trim().max(60).nullable().default(null),
+        price_cents: z.number().int().min(0).nullable().default(null),
+        position: z.number().int().min(0),
+      }),
+    )
+    .max(100)
+    .default([]),
 });
 
 export const salvarProdutoTenant = createServerFn({ method: "POST" })
@@ -267,7 +279,7 @@ export const salvarProdutoTenant = createServerFn({ method: "POST" })
   .inputValidator((d: unknown) => produtoSchema.parse(d))
   .handler(async ({ data, context }) => {
     const s = context.supabase;
-    const { tenantId, id, estoque, controlar_estoque, ...campos } = data;
+    const { tenantId, id, estoque, controlar_estoque, variantes, ...campos } = data;
     await assertManage(s as unknown as Supa, tenantId, context.userId);
 
     // Categoria/coleção precisam pertencer ao mesmo tenant
@@ -293,11 +305,12 @@ export const salvarProdutoTenant = createServerFn({ method: "POST" })
       if (error) throw new Error(error.message);
       produtoId = criado.id;
     }
+    if (!produtoId) throw new Error("Não foi possível identificar o produto salvo.");
 
     const { data: inv } = await s
       .from("inventory")
       .select("id")
-      .eq("product_id", produtoId!)
+      .eq("product_id", produtoId)
       .eq("tenant_id", tenantId)
       .is("variant_id", null)
       .maybeSingle();
@@ -310,10 +323,41 @@ export const salvarProdutoTenant = createServerFn({ method: "POST" })
     } else {
       await s
         .from("inventory")
-        .insert({ tenant_id: tenantId, product_id: produtoId!, quantity: estoque, track: controlar_estoque });
+        .insert({ tenant_id: tenantId, product_id: produtoId, quantity: estoque, track: controlar_estoque });
     }
 
-    return { id: produtoId! };
+    const idsMantidos = variantes.flatMap((variante) => (variante.id ? [variante.id] : []));
+    let apagarVariantes = s
+      .from("product_variants")
+      .delete()
+      .eq("product_id", produtoId)
+      .eq("tenant_id", tenantId);
+    if (idsMantidos.length) apagarVariantes = apagarVariantes.not("id", "in", `(${idsMantidos.join(",")})`);
+    const { error: apagarVariantesErro } = await apagarVariantes;
+    if (apagarVariantesErro) throw new Error(apagarVariantesErro.message);
+
+    for (const variante of variantes) {
+      const { id: varianteId, ...camposVariante } = variante;
+      if (varianteId) {
+        const { error: varianteErro } = await s
+          .from("product_variants")
+          .update(camposVariante)
+          .eq("id", varianteId)
+          .eq("product_id", produtoId)
+          .eq("tenant_id", tenantId);
+        if (varianteErro) throw new Error(varianteErro.message);
+      } else {
+        const { error: varianteErro } = await s.from("product_variants").insert({
+          ...camposVariante,
+          product_id: produtoId,
+          tenant_id: tenantId,
+          options: {},
+        });
+        if (varianteErro) throw new Error(varianteErro.message);
+      }
+    }
+
+    return { id: produtoId };
   });
 
 export const apagarProdutoTenant = createServerFn({ method: "POST" })

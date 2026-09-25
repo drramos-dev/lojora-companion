@@ -479,7 +479,6 @@ function AbaProdutos({
                   upload={upload}
                   recarregar={recarregar}
                 />
-                <VariantesProduto dados={dados} tenantId={tenantId} produtoId={p.id} recarregar={recarregar} />
               </div>
             );
           }
@@ -532,6 +531,13 @@ type ProdutoValores = {
   position: number;
   estoque: number;
   controlar_estoque: boolean;
+  variantes: Array<{
+    id?: string;
+    title: string;
+    sku: string | null;
+    price_cents: number | null;
+    position: number;
+  }>;
 };
 
 function ProdutoForm({
@@ -568,6 +574,19 @@ function ProdutoForm({
   const [posicaoCampo, setPosicaoCampo] = useState(String(produto?.position ?? posicao));
   const [estoque, setEstoque] = useState(String(estoqueInicial));
   const [controlar, setControlar] = useState(controlarInicial);
+  const variantesIniciais = useMemo(
+    () =>
+      produto
+        ? dados.variants
+            .filter((v) => v.product_id === produto.id)
+            .sort((a, b) => a.position - b.position)
+            .map((v) => ({ id: v.id, title: v.title, sku: v.sku ?? "", preco: reais(v.price_cents) }))
+        : [],
+    [dados.variants, produto],
+  );
+  const [variantes, setVariantes] = useState<Array<{ id?: string; title: string; sku: string; preco: string }>>(variantesIniciais);
+  const [tipoOpcao, setTipoOpcao] = useState<"Tamanho" | "Letra">("Tamanho");
+  const [novaOpcao, setNovaOpcao] = useState("");
   const [salvando, setSalvando] = useState(false);
 
   return (
@@ -592,6 +611,13 @@ function ProdutoForm({
             position: Math.max(0, Math.round(Number(posicaoCampo || 0))),
             estoque: Math.max(0, Math.round(Number(estoque || 0))),
             controlar_estoque: controlar,
+            variantes: variantes.map((v, position) => ({
+              ...(v.id ? { id: v.id } : {}),
+              title: v.title.trim(),
+              sku: v.sku.trim() || null,
+              price_cents: v.preco ? Math.round(Number(v.preco) * 100) : null,
+              position,
+            })),
           });
         } catch (err) {
           toast.error(err instanceof Error ? err.message : "Erro ao salvar produto");
@@ -663,6 +689,48 @@ function ProdutoForm({
       <div className="space-y-2 md:col-span-2">
         <label className={ui.label}>Descrição</label>
         <textarea className={`${ui.input} min-h-24`} value={description} onChange={(e) => setDescription(e.target.value)} />
+      </div>
+      <div className="space-y-3 md:col-span-2">
+        <label className={ui.label}>Letras ou tamanhos</label>
+        <div className="flex flex-col gap-3 sm:flex-row">
+          <select className={`${ui.input} sm:max-w-40`} value={tipoOpcao} onChange={(e) => setTipoOpcao(e.target.value as "Tamanho" | "Letra")}>
+            <option value="Tamanho">Tamanho</option>
+            <option value="Letra">Letra</option>
+          </select>
+          <input
+            className={ui.input}
+            value={novaOpcao}
+            onChange={(e) => setNovaOpcao(e.target.value)}
+            placeholder={tipoOpcao === "Letra" ? "Ex.: A, B, C" : "Ex.: 16, 17, 18"}
+          />
+          <button
+            type="button"
+            className={ui.secondary}
+            onClick={() => {
+              const novas = novaOpcao
+                .split(",")
+                .map((valor) => valor.trim())
+                .filter(Boolean)
+                .filter((valor) => !variantes.some((v) => v.title.toLocaleLowerCase() === valor.toLocaleLowerCase()));
+              if (!novas.length) return;
+              setVariantes((atuais) => [...atuais, ...novas.map((title) => ({ title, sku: "", preco: "" }))]);
+              setNovaOpcao("");
+            }}
+          >
+            <Plus className="size-3.5" /> Adicionar opções
+          </button>
+        </div>
+        <p className={ui.micro}>Separe várias opções por vírgula. Elas são salvas junto com o produto.</p>
+        {!!variantes.length && (
+          <div className="flex flex-wrap gap-2">
+            {variantes.map((variante, index) => (
+              <span key={`${variante.title}-${index}`} className="inline-flex items-center gap-2 border border-white/15 px-3 py-2 text-xs text-white">
+                {variante.title}
+                <button type="button" aria-label={`Remover ${variante.title}`} className="text-white/50 hover:text-red-400" onClick={() => setVariantes((atuais) => atuais.filter((_, i) => i !== index))}>×</button>
+              </span>
+            ))}
+          </div>
+        )}
       </div>
       <div className="space-y-2">
         <label className={ui.label}>Estoque</label>
