@@ -118,10 +118,17 @@ export const Route = createFileRoute("/api/public/pedidos")({
             },
           )
           .join("\n");
+        const dadosCliente = [
+          input.cliente_nome ? `Cliente: ${input.cliente_nome}` : null,
+          input.cliente_telefone ? `WhatsApp: ${input.cliente_telefone}` : null,
+          input.cliente_email ? `E-mail: ${input.cliente_email}` : null,
+          input.observacao ? `Observação: ${input.observacao}` : null,
+        ].filter(Boolean).join("\n");
         const texto =
           `Olá! Fiz o pedido ${pedido.number} na loja ${tenant.name}.\n\n${linhas}\n\n` +
           `Total: R$ ${(total / 100).toFixed(2).replace(".", ",")}\n` +
-          `Forma de pagamento: ${input.forma_pagamento}`;
+          `Forma de pagamento: ${input.forma_pagamento}` +
+          (dadosCliente ? `\n\n${dadosCliente}` : "");
 
         const contato = (settings?.contact ?? {}) as Record<string, unknown>;
         const whatsapp = String(contato["whatsapp"] ?? "").replace(/\D/g, "");
