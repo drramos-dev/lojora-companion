@@ -9,7 +9,7 @@ const schema = z.object({
   observacao: z.string().max(500).optional().nullable(),
   forma_pagamento: z.enum(["pix", "cartao", "boleto", "whatsapp"]),
   itens: z
-    .array(z.object({ id: z.string().uuid(), quantidade: z.number().int().min(1).max(99) }))
+    .array(z.object({ id: z.string().uuid(), variante_id: z.string().uuid().optional().nullable(), quantidade: z.number().int().min(1).max(99) }))
     .min(1)
     .max(50),
 });
@@ -88,7 +88,11 @@ export const Route = createFileRoute("/api/public/pedidos")({
         } | null;
 
         if (error || !pedido) {
-          const semEstoque = String(error?.message ?? "").includes("nenhum item disponível");
+          const m = String(error?.message ?? "");
+          if (m.includes("opção")) {
+            return Response.json({ error: "Escolha a letra ou o tamanho do produto antes de finalizar." }, { status: 400 });
+          }
+          const semEstoque = m.includes("nenhum item disponível");
           return Response.json(
             { error: semEstoque ? "Nenhum item disponível para compra" : "Não foi possível registrar o pedido" },
             { status: semEstoque ? 400 : 500 },

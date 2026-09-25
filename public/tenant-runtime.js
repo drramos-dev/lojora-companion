@@ -497,6 +497,7 @@
       else
         itens.push({
           id: p.id,
+          varianteId: p.varianteId || null,
           chave: chaveItem,
           titulo: p.titulo,
           preco: p.preco,
@@ -656,7 +657,8 @@
           cliente_telefone: alvo.querySelector("[data-telefone]").value || null,
           forma_pagamento: alvo.querySelector("[data-pagamento]").value,
           itens: itens.map(function (i) {
-            return { id: i.id, quantidade: i.quantidade };
+            var vid = i.varianteId || (i.chave && i.chave.indexOf(":") > 0 ? i.chave.split(":")[1] : null);
+            return vid ? { id: i.id, variante_id: vid, quantidade: i.quantidade } : { id: i.id, quantidade: i.quantidade };
           }),
         }),
       })
