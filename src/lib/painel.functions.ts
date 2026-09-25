@@ -263,6 +263,7 @@ const produtoSchema = z.object({
   variantes: z
     .array(
       z.object({
+        id: uuid.optional(),
         title: z.string().trim().min(1).max(120),
         sku: z.string().trim().max(60).nullable().default(null),
         price_cents: z.number().int().min(0).nullable().default(null),
@@ -325,23 +326,35 @@ export const salvarProdutoTenant = createServerFn({ method: "POST" })
         .insert({ tenant_id: tenantId, product_id: produtoId, quantity: estoque, track: controlar_estoque });
     }
 
-    const { error: apagarVariantesErro } = await s
+    const idsMantidos = variantes.flatMap((variante) => (variante.id ? [variante.id] : []));
+    let apagarVariantes = s
       .from("product_variants")
       .delete()
       .eq("product_id", produtoId)
       .eq("tenant_id", tenantId);
+    if (idsMantidos.length) apagarVariantes = apagarVariantes.not("id", "in", `(${idsMantidos.join(",")})`);
+    const { error: apagarVariantesErro } = await apagarVariantes;
     if (apagarVariantesErro) throw new Error(apagarVariantesErro.message);
 
-    if (variantes.length) {
-      const { error: variantesErro } = await s.from("product_variants").insert(
-        variantes.map((variante) => ({
-          ...variante,
+    for (const variante of variantes) {
+      const { id: varianteId, ...camposVariante } = variante;
+      if (varianteId) {
+        const { error: varianteErro } = await s
+          .from("product_variants")
+          .update(camposVariante)
+          .eq("id", varianteId)
+          .eq("product_id", produtoId)
+          .eq("tenant_id", tenantId);
+        if (varianteErro) throw new Error(varianteErro.message);
+      } else {
+        const { error: varianteErro } = await s.from("product_variants").insert({
+          ...camposVariante,
           product_id: produtoId,
           tenant_id: tenantId,
           options: {},
-        })),
-      );
-      if (variantesErro) throw new Error(variantesErro.message);
+        });
+        if (varianteErro) throw new Error(varianteErro.message);
+      }
     }
 
     return { id: produtoId };

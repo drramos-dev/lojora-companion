@@ -532,6 +532,7 @@ type ProdutoValores = {
   estoque: number;
   controlar_estoque: boolean;
   variantes: Array<{
+    id?: string;
     title: string;
     sku: string | null;
     price_cents: number | null;
@@ -579,7 +580,7 @@ function ProdutoForm({
         ? dados.variants
             .filter((v) => v.product_id === produto.id)
             .sort((a, b) => a.position - b.position)
-            .map((v) => ({ title: v.title, sku: v.sku ?? "", preco: reais(v.price_cents) }))
+            .map((v) => ({ id: v.id, title: v.title, sku: v.sku ?? "", preco: reais(v.price_cents) }))
         : [],
     [dados.variants, produto],
   );
@@ -611,6 +612,7 @@ function ProdutoForm({
             estoque: Math.max(0, Math.round(Number(estoque || 0))),
             controlar_estoque: controlar,
             variantes: variantes.map((v, position) => ({
+              id: v.id,
               title: v.title.trim(),
               sku: v.sku.trim() || null,
               price_cents: v.preco ? Math.round(Number(v.preco) * 100) : null,
