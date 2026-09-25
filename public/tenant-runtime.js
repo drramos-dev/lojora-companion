@@ -1412,7 +1412,7 @@
     // As categorias são fixas do template Karina: imagens nunca são trocadas.
     function ehCategoria(img) {
       return !!img.closest(
-        '[id*="menu_bolinhas"], .list-collections, .circle-slider, [class*="circle-icon"], [class*="circle-item"]',
+        '[id*="menu_bolinhas"], .list-collections, .circle-slider, [class*="circle-icon"], [class*="circle-item"], .mobile-nav-categorias, .mobile-nav-categoria__card',
       );
     }
     function processar(img) {
