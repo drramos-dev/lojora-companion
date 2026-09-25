@@ -314,6 +314,17 @@
     var p = L.produto;
     if (!p) return;
 
+    // O HTML-base é uma página de anel e traz tamanhos fixos (12–33) que não
+    // pertencem ao produto atual. Essas opções nunca podem participar da compra:
+    // somente product_variants do tenant, recebidas em p.variantes, são válidas.
+    each(document, ".product-form__variants, product-sticky-form .combo-box", function (el) {
+      el.style.setProperty("display", "none", "important");
+      el.setAttribute("aria-hidden", "true");
+      each(el, "input, select, button", function (control) {
+        control.disabled = true;
+      });
+    });
+
     document.title = p.titulo + " — " + L.nome;
     each(document, ".product-meta__title, .product-title-variations", function (el) {
       el.textContent = p.titulo;
@@ -363,11 +374,15 @@
     });
 
     function temVariantes() {
-      return Array.isArray(p.variantes) && p.variantes.length > 0;
+      return Array.isArray(p.variantes) && p.variantes.some(function (v) {
+        return v && v.id && String(v.titulo || "").trim();
+      });
     }
 
     function abrirSeletor() {
-      var vs = p.variantes;
+      var vs = p.variantes.filter(function (v) {
+        return v && v.id && String(v.titulo || "").trim();
+      });
       var ehLetra = vs.every(function (v) {
         return /^[A-Za-zÀ-ú]$/.test(String(v.titulo || "").trim());
       });

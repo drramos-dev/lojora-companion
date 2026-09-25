@@ -1,4 +1,4 @@
-import { createFileRoute, redirect } from "@tanstack/react-router";
+import { createFileRoute, Navigate } from "@tanstack/react-router";
 
 /**
  * O template espelhado ainda referencia rotas de apps do Shopify
@@ -6,7 +6,10 @@ import { createFileRoute, redirect } from "@tanstack/react-router";
  * para a home em vez de devolver 500.
  */
 export const Route = createFileRoute("/apps/$")({
-  beforeLoad: () => {
-    throw redirect({ to: "/" });
+  server: {
+    handlers: {
+      GET: ({ request }) => Response.redirect(new URL("/", request.url), 302),
+    },
   },
+  component: () => <Navigate to="/" replace />,
 });
