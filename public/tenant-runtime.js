@@ -700,12 +700,10 @@
       alvo.innerHTML =
         '<div class="lc-linhas" data-lc-itens></div>' +
         '<div class="lc-rodape drawer__footer">' +
+        '<div class="lc-bump" data-lc-bump></div>' +
+        '<div class="lc-cupom"><span>⌑&nbsp; Cupom</span><b>Alterar ›</b></div>' +
         '<div class="lc-total"><span>Total</span><span data-total class="lc-total__valor"></span></div>' +
-        '<input data-nome class="lc-campo" placeholder="Seu nome" />' +
-        '<input data-telefone class="lc-campo" placeholder="Seu WhatsApp (DDD + número)" />' +
-        '<select data-pagamento class="lc-campo">' +
-        '<option value="pix">Pix</option><option value="cartao">Cartão de crédito</option>' +
-        '<option value="boleto">Boleto</option><option value="whatsapp">Combinar no WhatsApp</option></select>' +
+        '<p class="lc-parcela"></p>' +
         '<button type="button" class="lc-finalizar">GARANTIR MEU PEDIDO</button>' +
         '<div class="lc-msg"></div></div>';
 
@@ -736,7 +734,38 @@
       });
 
       alvo.querySelector("[data-total]").textContent = brl(total());
+      alvo.querySelector(".lc-parcela").textContent = "ou 10x de " + brl(Math.round(total() / 10)) + " sem juros";
+      renderBump(alvo.querySelector("[data-lc-bump]"));
       alvo.querySelector(".lc-finalizar").addEventListener("click", finalizar);
+    }
+
+    function renderBump(alvo) {
+      if (!alvo) return;
+      var bump = (L.produtos || []).filter(function (p) {
+        if (!p || p.esgotado) return false;
+        return !itens.some(function (i) { return i.id === p.id; });
+      })[0];
+      if (!bump) {
+        alvo.style.display = "none";
+        return;
+      }
+      alvo.innerHTML =
+        '<img class="lc-bump__foto" alt="" />' +
+        '<div class="lc-bump__info"><span class="lc-bump__titulo"></span><b class="lc-bump__preco"></b></div>' +
+        '<button type="button" class="lc-bump__botao">LEVAR JUNTO</button>';
+      var img = alvo.querySelector(".lc-bump__foto");
+      if (bump.imagem) img.src = bump.imagem; else img.style.visibility = "hidden";
+      img.alt = bump.titulo || "Produto sugerido";
+      alvo.querySelector(".lc-bump__titulo").textContent = bump.titulo;
+      alvo.querySelector(".lc-bump__preco").textContent = brl(bump.preco);
+      alvo.querySelector(".lc-bump__botao").addEventListener("click", function () {
+        var variantes = variantesValidas(bump);
+        if (variantes.length) {
+          abrirProdutoDrawer(bump);
+          return;
+        }
+        adicionar(bump, 1);
+      });
     }
 
     function estilos() {
@@ -745,9 +774,9 @@
       s.id = "lojora-cart-css";
       s.textContent =
         "#mini-cart .lc-vazio{padding:40px 20px;text-align:center;font-size:14px;color:#111}" +
-        "#mini-cart .lc-linhas{flex:1;overflow:auto;padding:0 20px}" +
+        "#mini-cart .lc-linhas{flex:1;overflow:auto;padding:0 12px 6px}" +
         "#mini-cart .lc-item{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid #ececec;align-items:flex-start}" +
-        "#mini-cart .lc-item__foto{width:80px;min-width:80px;height:80px;background:#f6f6f6;overflow:hidden}" +
+        "#mini-cart .lc-item__foto{width:72px;min-width:72px;height:92px;background:#f6f6f6;overflow:hidden}" +
         "#mini-cart .lc-item__foto img{width:100%;height:100%;object-fit:cover;display:block}" +
         "#mini-cart .lc-item__info{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px}" +
         "#mini-cart .lc-item__titulo{font-family:Montserrat,sans-serif;font-size:13px;font-weight:700;color:#111;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}" +
@@ -756,12 +785,16 @@
         "#mini-cart .lc-qty button{width:34px;height:32px;border:0;background:#fff;font-size:15px;line-height:1;color:#111;cursor:pointer}" +
         "#mini-cart .lc-qty__valor{min-width:28px;text-align:center;font-size:13px;font-weight:600;color:#111}" +
         "#mini-cart .lc-item__preco{font-family:Montserrat,sans-serif;font-size:14px;font-weight:700;color:var(--accent,#111);white-space:nowrap}" +
-        "#mini-cart .lc-rodape{border-top:1px solid #e6e6e6;padding:16px 20px 20px;display:grid;gap:10px;background:#fff}" +
+        "#mini-cart .lc-rodape{border-top:1px solid #e6e6e6;padding:0 12px 14px;display:grid;gap:0;background:#fff}" +
+        "#mini-cart .lc-bump{display:grid;grid-template-columns:76px 1fr auto;align-items:center;gap:14px;padding:16px 10px;border-bottom:1px solid #e5e5e5}" +
+        "#mini-cart .lc-bump__foto{width:58px;height:58px;object-fit:contain;background:#f6f6f6}.lc-bump__info{min-width:0}.lc-bump__titulo{display:block;font-size:13px;line-height:1.25;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}" +
+        "#mini-cart .lc-bump__preco{font-size:14px;color:#111}.lc-bump__botao{height:38px;padding:0 12px;border:1px solid #111!important;border-radius:5px!important;background:#fff!important;color:#111!important;font-size:10px!important;font-weight:700!important;letter-spacing:.1em!important}" +
+        "#mini-cart .lc-cupom{height:40px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ddd;font-size:12px}.lc-cupom b{font-weight:600}" +
         "#mini-cart .lc-total{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:2px}" +
-        "#mini-cart .lc-total span:first-child{font-family:Montserrat,sans-serif;font-size:18px;font-weight:700;color:#111}" +
-        "#mini-cart .lc-total__valor{font-family:Montserrat,sans-serif;font-size:18px;font-weight:700;color:var(--accent,#111)}" +
-        "#mini-cart .lc-campo{width:100%;height:42px;padding:0 12px;border:1px solid #dcdcdc;border-radius:0;background:#fff;font:inherit;font-size:13px;color:#111}" +
-        "#mini-cart .lc-finalizar{width:100%;height:56px;border:0;background:#000;color:#fff;font-family:Montserrat,sans-serif;font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}" +
+        "#mini-cart .lc-total{padding-top:8px}#mini-cart .lc-total span:first-child{font-family:Montserrat,sans-serif;font-size:18px;font-weight:500;color:#111}" +
+        "#mini-cart .lc-total__valor{font-family:Montserrat,sans-serif;font-size:18px;font-weight:700;color:var(--accent,#d4145a)}" +
+        "#mini-cart .lc-parcela{font-size:11px;color:#888;margin:0 0 9px}" +
+        "#mini-cart .lc-finalizar{width:100%;height:50px;border:0;background:#000;color:#fff;font-family:Montserrat,sans-serif;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;text-align:center}" +
         "#mini-cart .lc-finalizar[disabled]{opacity:.6;cursor:default}" +
         "#mini-cart .lc-msg{font-size:11px;color:#666;text-align:center;letter-spacing:.04em}";
       document.head.appendChild(s);
@@ -786,9 +819,50 @@
 
     function finalizar() {
       if (!itens.length) return;
-      var alvo = conteudo();
-      var msg = alvo.querySelector(".lc-msg");
-      var botao = alvo.querySelector(".lc-finalizar");
+      abrirCheckout();
+    }
+
+    function abrirCheckout() {
+      estilosCompra();
+      var fundo = document.createElement("div");
+      fundo.className = "lco-fundo";
+      fundo.innerHTML =
+        '<div class="lco"><section class="lco-box" role="dialog" aria-modal="true" aria-label="Seus dados">' +
+        '<button type="button" class="lco-x" aria-label="Fechar">×</button><h2 class="lco-titulo">Finalize seu pedido</h2>' +
+        '<p class="lco-sub">Preencha seus dados para continuar pelo WhatsApp.</p><form class="lco-form">' +
+        '<label>Nome completo<input name="nome" maxlength="120" autocomplete="name" required /></label>' +
+        '<label>WhatsApp<input name="telefone" maxlength="40" inputmode="tel" autocomplete="tel" required /></label>' +
+        '<label>E-mail (opcional)<input name="email" maxlength="160" type="email" autocomplete="email" /></label>' +
+        '<label>Forma de pagamento<select name="pagamento"><option value="pix">Pix</option><option value="cartao">Cartão de crédito</option><option value="boleto">Boleto</option><option value="whatsapp">Combinar no WhatsApp</option></select></label>' +
+        '<label>Observação (opcional)<textarea name="observacao" maxlength="500"></textarea></label>' +
+        '<div class="lco-total"><span>Total</span><span>' + brl(total()) + '</span></div>' +
+        '<button type="submit" class="lco-final">FINALIZAR COMPRA</button><div class="lco-msg" aria-live="polite"></div>' +
+        '</form></section></div>';
+      function fechar() {
+        fundo.classList.remove("aberto");
+        window.setTimeout(function () { fundo.remove(); }, 220);
+      }
+      fundo.querySelector(".lco-x").addEventListener("click", fechar);
+      fundo.querySelector(".lco").addEventListener("click", function (e) { if (e.target === fundo.querySelector(".lco")) fechar(); });
+      fundo.querySelector(".lco-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        registrarPedido(fundo);
+      });
+      document.body.appendChild(fundo);
+      window.requestAnimationFrame(function () { fundo.classList.add("aberto"); });
+    }
+
+    function registrarPedido(fundo) {
+      var form = fundo.querySelector(".lco-form");
+      var msg = fundo.querySelector(".lco-msg");
+      var botao = fundo.querySelector(".lco-final");
+      var nome = form.elements.nome.value.trim();
+      var telefone = form.elements.telefone.value.trim();
+      var email = form.elements.email.value.trim();
+      var observacao = form.elements.observacao.value.trim();
+      if (nome.length < 2) { msg.textContent = "Informe seu nome."; return; }
+      if (telefone.replace(/\D/g, "").length < 10) { msg.textContent = "Informe um WhatsApp válido com DDD."; return; }
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = "Informe um e-mail válido."; return; }
       botao.disabled = true;
       msg.textContent = "Registrando seu pedido...";
 
@@ -797,9 +871,11 @@
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           slug: L.slug,
-          cliente_nome: alvo.querySelector("[data-nome]").value || null,
-          cliente_telefone: alvo.querySelector("[data-telefone]").value || null,
-          forma_pagamento: alvo.querySelector("[data-pagamento]").value,
+          cliente_nome: nome,
+          cliente_telefone: telefone,
+          cliente_email: email || null,
+          observacao: observacao || null,
+          forma_pagamento: form.elements.pagamento.value,
           itens: itens.map(function (i) {
             var vid = i.varianteId || (i.chave && i.chave.indexOf(":") > 0 ? i.chave.split(":")[1] : null);
             return vid ? { id: i.id, variante_id: vid, quantidade: i.quantidade } : { id: i.id, quantidade: i.quantidade };
@@ -819,9 +895,11 @@
           itens = [];
           salvar();
           render();
-          var m = conteudo().querySelector("p");
-          if (m) m.textContent = "Pedido " + numero + " registrado!";
-          if (data.whatsappUrl) window.open(data.whatsappUrl, "_blank", "noopener");
+          if (data.whatsappUrl) window.location.href = data.whatsappUrl;
+          else {
+            msg.textContent = "Pedido " + numero + " registrado com sucesso.";
+            botao.textContent = "PEDIDO REGISTRADO";
+          }
         })
         .catch(function () {
           botao.disabled = false;
