@@ -330,8 +330,6 @@
       img.alt = p.titulo;
     });
 
-    var compra = waLink("Olá! Quero comprar agora: " + p.titulo + " (" + brl(p.preco) + ")");
-
     each(document, ".product-form__add-button", function (button) {
       var comprarAgora = button.id === "StickyBuyNow";
       button.type = "button";
@@ -349,16 +347,12 @@
           event.preventDefault();
           event.stopPropagation();
           if (p.esgotado) return;
-          if (comprarAgora) {
-            if (compra) window.open(compra, "_blank", "noopener");
-          } else {
-            Carrinho.adicionar(p, 1);
-          }
+          if (temVariantes()) abrirSeletor();
+          else Carrinho.adicionar(p, 1);
         },
         true,
       );
     });
-
 
     each(document, 'form[action*="cart/add"]', function (form) {
       form.addEventListener(
@@ -366,11 +360,114 @@
         function (event) {
           event.preventDefault();
           event.stopPropagation();
-          if (!p.esgotado) Carrinho.adicionar(p, 1);
+          if (p.esgotado) return;
+          if (temVariantes()) abrirSeletor();
+          else Carrinho.adicionar(p, 1);
         },
         true,
       );
     });
+
+    function temVariantes() {
+      return Array.isArray(p.variantes) && p.variantes.length > 0;
+    }
+
+    function abrirSeletor() {
+      var vs = p.variantes;
+      var ehLetra = vs.every(function (v) {
+        return /^[A-Za-zÀ-ú]$/.test(String(v.titulo || "").trim());
+      });
+      var rotulo = ehLetra ? "Letra" : "Tamanho";
+      if (!document.getElementById("lojora-vs-css")) {
+        var st = document.createElement("style");
+        st.id = "lojora-vs-css";
+        st.textContent =
+          ".lvs-fundo{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:2147483000;display:flex;align-items:flex-end;justify-content:center}" +
+          ".lvs{background:#fff;width:100%;max-width:560px;border-radius:14px 14px 0 0;max-height:88vh;overflow:auto;color:#111;font-family:inherit}" +
+          ".lvs-topo{display:flex;gap:16px;padding:22px 20px;border-bottom:1px solid #e5e5e5;position:relative}" +
+          ".lvs-topo img{width:90px;height:90px;object-fit:contain;background:#f6f6f6}" +
+          ".lvs-marca{font-size:12px;letter-spacing:.12em;margin:0 0 4px}" +
+          ".lvs-titulo{font-size:17px;font-weight:600;margin:0 32px 6px 0;line-height:1.25}" +
+          ".lvs-preco{font-size:15px;font-weight:600}.lvs-preco s{font-weight:400;color:#888;margin-left:8px}" +
+          ".lvs-x{position:absolute;right:14px;top:14px;background:none;border:0;font-size:26px;line-height:1;cursor:pointer;color:#111}" +
+          ".lvs-corpo{padding:20px;border-bottom:1px solid #e5e5e5}.lvs-rot{font-size:15px;margin:0 0 12px}" +
+          ".lvs-ops{display:flex;flex-wrap:wrap;gap:8px}" +
+          ".lvs-op{min-width:44px;height:44px;padding:0 10px;border:1px solid #d6d6d6;border-radius:4px;background:#fff;color:#111;font-size:15px;cursor:pointer}" +
+          ".lvs-op.on{background:#111;color:#fff;border-color:#111}" +
+          ".lvs-acoes{padding:18px 20px 26px;display:flex;flex-direction:column;gap:12px}" +
+          ".lvs-btn{height:52px;border:0;border-radius:6px;letter-spacing:.15em;font-size:13px;cursor:pointer;background:#111;color:#fff}" +
+          ".lvs-btn--alt{background:#fff;color:#111;border:1px solid #111}" +
+          ".lvs-erro{color:#b00020;font-size:13px;margin-top:10px;min-height:1em}";
+        document.head.appendChild(st);
+      }
+      var fundo = document.createElement("div");
+      fundo.className = "lvs-fundo";
+      fundo.innerHTML =
+        '<div class="lvs" role="dialog" aria-modal="true">' +
+        '<div class="lvs-topo"><img alt="" /><div><p class="lvs-marca"></p><p class="lvs-titulo"></p>' +
+        '<div class="lvs-preco"><span data-p></span><s data-a></s></div></div>' +
+        '<button type="button" class="lvs-x" aria-label="Fechar">×</button></div>' +
+        '<div class="lvs-corpo"><p class="lvs-rot"></p><div class="lvs-ops"></div><div class="lvs-erro"></div></div>' +
+        '<div class="lvs-acoes"><button type="button" class="lvs-btn lvs-btn--alt" data-sacola>ADICIONAR NA SACOLA</button>' +
+        '<button type="button" class="lvs-btn" data-comprar>COMPRAR AGORA</button></div></div>';
+      var img = fundo.querySelector(".lvs-topo img");
+      if (p.imagem) img.src = p.imagem; else img.style.display = "none";
+      fundo.querySelector(".lvs-marca").textContent = L.nome || "";
+      fundo.querySelector(".lvs-titulo").textContent = p.titulo;
+      var escolhida = null;
+      function atualizarPreco() {
+        var preco = escolhida && escolhida.preco_centavos != null ? escolhida.preco_centavos : p.preco;
+        fundo.querySelector("[data-p]").textContent = brl(preco);
+        fundo.querySelector("[data-a]").textContent = p.precoAntigo && p.precoAntigo > preco ? brl(p.precoAntigo) : "";
+      }
+      var rot = fundo.querySelector(".lvs-rot");
+      rot.textContent = rotulo + ": selecione";
+      var ops = fundo.querySelector(".lvs-ops");
+      vs.forEach(function (v) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "lvs-op";
+        b.textContent = v.titulo;
+        b.addEventListener("click", function () {
+          escolhida = v;
+          each(ops, ".lvs-op", function (o) { o.classList.remove("on"); });
+          b.classList.add("on");
+          rot.textContent = rotulo + ": " + v.titulo;
+          fundo.querySelector(".lvs-erro").textContent = "";
+          atualizarPreco();
+        });
+        ops.appendChild(b);
+      });
+      atualizarPreco();
+      function fechar() { fundo.remove(); document.documentElement.style.overflow = ""; }
+      function confirmar() {
+        if (!escolhida) {
+          fundo.querySelector(".lvs-erro").textContent = "Escolha " + (ehLetra ? "a letra" : "o tamanho") + " para continuar.";
+          return;
+        }
+        fechar();
+        Carrinho.adicionar({
+          id: p.id,
+          varianteId: escolhida.id,
+          titulo: p.titulo + " — " + rotulo + ": " + escolhida.titulo,
+          preco: escolhida.preco_centavos != null ? escolhida.preco_centavos : p.preco,
+          imagem: p.imagem,
+          esgotado: p.esgotado,
+        }, 1);
+      }
+      fundo.querySelector(".lvs-x").addEventListener("click", fechar);
+      fundo.addEventListener("click", function (e) { if (e.target === fundo) fechar(); });
+      fundo.querySelector("[data-sacola]").addEventListener("click", confirmar);
+      fundo.querySelector("[data-comprar]").addEventListener("click", function () {
+        confirmar();
+        setTimeout(function () {
+          var campo = document.querySelector("#mini-cart [data-nome]");
+          if (campo) campo.scrollIntoView({ block: "center" });
+        }, 350);
+      });
+      document.documentElement.style.overflow = "hidden";
+      document.body.appendChild(fundo);
+    }
   }
 
   /* ---- Carrinho: usa o mini-cart nativo do template (nada é criado novo) ---- */
@@ -406,13 +503,15 @@
 
     function adicionar(p, qtd) {
       if (!p || p.esgotado) return;
+      var chaveItem = p.id + (p.varianteId ? ":" + p.varianteId : "");
       var existente = itens.filter(function (i) {
-        return i.id === p.id;
+        return (i.chave || i.id) === chaveItem;
       })[0];
       if (existente) existente.quantidade += qtd || 1;
       else
         itens.push({
           id: p.id,
+          chave: chaveItem,
           titulo: p.titulo,
           preco: p.preco,
           imagem: p.imagem || null,
@@ -425,13 +524,13 @@
 
     function alterar(id, delta) {
       var item = itens.filter(function (i) {
-        return i.id === id;
+        return (i.chave || i.id) === id;
       })[0];
       if (!item) return;
       item.quantidade += delta;
       if (item.quantidade < 1)
         itens = itens.filter(function (i) {
-          return i.id !== id;
+          return (i.chave || i.id) !== id;
         });
       salvar();
       render();
@@ -497,10 +596,10 @@
           "</div></div>";
         el.querySelector(".lc-item__titulo").textContent = i.titulo;
         el.querySelector("[data-menos]").addEventListener("click", function () {
-          alterar(i.id, -1);
+          alterar(i.chave || i.id, -1);
         });
         el.querySelector("[data-mais]").addEventListener("click", function () {
-          alterar(i.id, 1);
+          alterar(i.chave || i.id, 1);
         });
         lista.appendChild(el);
       });
