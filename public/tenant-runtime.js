@@ -503,8 +503,8 @@
     }
 
     if (variantes.length) {
-      each(document, 'form[action*="cart/add"]', function (form) {
-        if (form.previousElementSibling && form.previousElementSibling.classList.contains("lojora-inline-variants")) return;
+      each(document, ".product-form__payment-container", function (acoes) {
+        if (acoes.previousElementSibling && acoes.previousElementSibling.classList.contains("lojora-inline-variants")) return;
         var seletor = document.createElement("div");
         seletor.className = "lojora-inline-variants";
         seletor.innerHTML =
@@ -533,7 +533,7 @@
           });
           opcoes.appendChild(opcao);
         });
-        form.parentNode.insertBefore(seletor, form);
+        acoes.parentNode.insertBefore(seletor, acoes);
       });
     }
 
