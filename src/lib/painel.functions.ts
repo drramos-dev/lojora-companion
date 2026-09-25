@@ -260,6 +260,17 @@ const produtoSchema = z.object({
   position: z.number().int().min(0).default(0),
   estoque: z.number().int().min(0).default(0),
   controlar_estoque: z.boolean().default(false),
+  variantes: z
+    .array(
+      z.object({
+        title: z.string().trim().min(1).max(120),
+        sku: z.string().trim().max(60).nullable().default(null),
+        price_cents: z.number().int().min(0).nullable().default(null),
+        position: z.number().int().min(0),
+      }),
+    )
+    .max(100)
+    .default([]),
 });
 
 export const salvarProdutoTenant = createServerFn({ method: "POST" })
@@ -267,7 +278,7 @@ export const salvarProdutoTenant = createServerFn({ method: "POST" })
   .inputValidator((d: unknown) => produtoSchema.parse(d))
   .handler(async ({ data, context }) => {
     const s = context.supabase;
-    const { tenantId, id, estoque, controlar_estoque, ...campos } = data;
+    const { tenantId, id, estoque, controlar_estoque, variantes, ...campos } = data;
     await assertManage(s as unknown as Supa, tenantId, context.userId);
 
     // Categoria/coleção precisam pertencer ao mesmo tenant
@@ -311,6 +322,25 @@ export const salvarProdutoTenant = createServerFn({ method: "POST" })
       await s
         .from("inventory")
         .insert({ tenant_id: tenantId, product_id: produtoId!, quantity: estoque, track: controlar_estoque });
+    }
+
+    const { error: apagarVariantesErro } = await s
+      .from("product_variants")
+      .delete()
+      .eq("product_id", produtoId!)
+      .eq("tenant_id", tenantId);
+    if (apagarVariantesErro) throw new Error(apagarVariantesErro.message);
+
+    if (variantes.length) {
+      const { error: variantesErro } = await s.from("product_variants").insert(
+        variantes.map((variante) => ({
+          ...variante,
+          product_id: produtoId!,
+          tenant_id: tenantId,
+          options: {},
+        })),
+      );
+      if (variantesErro) throw new Error(variantesErro.message);
     }
 
     return { id: produtoId! };
