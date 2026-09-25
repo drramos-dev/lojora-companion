@@ -612,7 +612,7 @@ function ProdutoForm({
             estoque: Math.max(0, Math.round(Number(estoque || 0))),
             controlar_estoque: controlar,
             variantes: variantes.map((v, position) => ({
-              id: v.id,
+              ...(v.id ? { id: v.id } : {}),
               title: v.title.trim(),
               sku: v.sku.trim() || null,
               price_cents: v.preco ? Math.round(Number(v.preco) * 100) : null,
