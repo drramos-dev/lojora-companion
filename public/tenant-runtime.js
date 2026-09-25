@@ -265,11 +265,142 @@
         function (e) {
           e.preventDefault();
           e.stopPropagation();
-          window.location.href = link;
+          abrirProdutoDrawer(p);
         },
         true,
       );
     });
+  }
+
+  function variantesValidas(p) {
+    return Array.isArray(p && p.variantes) ? p.variantes.filter(function (v) {
+      return v && v.id && String(v.titulo || "").trim();
+    }) : [];
+  }
+
+  function rotuloVariantes(variantes) {
+    return variantes.length && variantes.every(function (v) {
+      return /^[A-Za-zÀ-ú]$/.test(String(v.titulo || "").trim());
+    }) ? "Letra" : "Tamanho";
+  }
+
+  function abrirProdutoDrawer(p) {
+    if (!p || p.esgotado) return;
+    var anterior = document.querySelector(".lpd-fundo");
+    if (anterior) anterior.remove();
+    estilosCompra();
+
+    var variantes = variantesValidas(p);
+    var rotulo = rotuloVariantes(variantes);
+    var escolhida = null;
+    var quantidade = 1;
+    var fundo = document.createElement("div");
+    fundo.className = "lpd-fundo";
+    fundo.innerHTML =
+      '<aside class="lpd" role="dialog" aria-modal="true" aria-label="Escolher opções">' +
+      '<header class="lpd-cab"><span>Escolher opções</span><button type="button" class="lpd-x" aria-label="Fechar">×</button></header>' +
+      '<div class="lpd-conteudo"><div class="lpd-produto"><img class="lpd-foto" alt="" />' +
+      '<div class="lpd-info"><span class="lpd-marca"></span><strong class="lpd-titulo"></strong>' +
+      '<div><b class="lpd-preco"></b><s class="lpd-antigo"></s></div></div></div>' +
+      '<div class="lpd-variantes"><p class="lpd-rotulo"></p><div class="lpd-opcoes"></div></div>' +
+      '<div class="lpd-qtd"><span>Quantidade:</span><div><button type="button" data-menos aria-label="Diminuir">−</button><b data-qtd>1</b><button type="button" data-mais aria-label="Aumentar">+</button></div></div>' +
+      '<p class="lpd-erro" aria-live="polite"></p></div>' +
+      '<footer class="lpd-acoes"><button type="button" class="lpd-add">ADICIONAR NA SACOLA</button>' +
+      '<button type="button" class="lpd-rapida">COMPRA RÁPIDA</button>' +
+      '<a class="lpd-detalhes">Ver detalhes</a></footer></aside>';
+
+    var foto = fundo.querySelector(".lpd-foto");
+    if (p.imagem) foto.src = p.imagem; else foto.style.display = "none";
+    foto.alt = p.titulo || "Produto";
+    fundo.querySelector(".lpd-marca").textContent = L.nome || "";
+    fundo.querySelector(".lpd-titulo").textContent = p.titulo || "";
+    fundo.querySelector(".lpd-preco").textContent = brl(p.preco);
+    var antigo = fundo.querySelector(".lpd-antigo");
+    antigo.textContent = p.precoAntigo && p.precoAntigo > p.preco ? brl(p.precoAntigo) : "";
+    fundo.querySelector(".lpd-detalhes").href = produtoLink(p);
+
+    var blocoVariantes = fundo.querySelector(".lpd-variantes");
+    if (!variantes.length) blocoVariantes.style.display = "none";
+    else {
+      fundo.querySelector(".lpd-rotulo").textContent = rotulo.toUpperCase() + ": SELECIONE";
+      var opcoes = fundo.querySelector(".lpd-opcoes");
+      variantes.forEach(function (v) {
+        var op = document.createElement("button");
+        op.type = "button";
+        op.className = "lpd-opcao";
+        op.textContent = v.titulo;
+        op.addEventListener("click", function () {
+          escolhida = v;
+          each(opcoes, ".lpd-opcao", function (item) { item.classList.remove("on"); });
+          op.classList.add("on");
+          fundo.querySelector(".lpd-rotulo").textContent = rotulo.toUpperCase() + ": " + v.titulo;
+          fundo.querySelector(".lpd-erro").textContent = "";
+          fundo.querySelector(".lpd-preco").textContent = brl(v.preco_centavos != null ? v.preco_centavos : p.preco);
+        });
+        opcoes.appendChild(op);
+      });
+    }
+
+    function fechar() {
+      fundo.classList.remove("aberto");
+      window.setTimeout(function () { fundo.remove(); }, 220);
+      document.documentElement.style.overflow = "";
+    }
+    function confirmar(compraRapida) {
+      if (variantes.length && !escolhida) {
+        fundo.querySelector(".lpd-erro").textContent = "Escolha " + (rotulo === "Letra" ? "a letra" : "o tamanho") + " para continuar.";
+        return;
+      }
+      var item = {
+        id: p.id,
+        varianteId: escolhida ? escolhida.id : null,
+        titulo: p.titulo + (escolhida ? " — " + rotulo + ": " + escolhida.titulo : ""),
+        preco: escolhida && escolhida.preco_centavos != null ? escolhida.preco_centavos : p.preco,
+        imagem: p.imagem,
+        esgotado: p.esgotado,
+      };
+      fechar();
+      Carrinho.adicionar(item, quantidade, true);
+      if (compraRapida) window.setTimeout(Carrinho.abrir, 240);
+    }
+    fundo.querySelector("[data-menos]").addEventListener("click", function () {
+      quantidade = Math.max(1, quantidade - 1);
+      fundo.querySelector("[data-qtd]").textContent = String(quantidade);
+    });
+    fundo.querySelector("[data-mais]").addEventListener("click", function () {
+      quantidade = Math.min(99, quantidade + 1);
+      fundo.querySelector("[data-qtd]").textContent = String(quantidade);
+    });
+    fundo.querySelector(".lpd-x").addEventListener("click", fechar);
+    fundo.addEventListener("click", function (e) { if (e.target === fundo) fechar(); });
+    fundo.querySelector(".lpd-add").addEventListener("click", function () { confirmar(false); });
+    fundo.querySelector(".lpd-rapida").addEventListener("click", function () { confirmar(true); });
+    document.body.appendChild(fundo);
+    document.documentElement.style.overflow = "hidden";
+    window.requestAnimationFrame(function () { fundo.classList.add("aberto"); });
+  }
+
+  function estilosCompra() {
+    if (document.getElementById("lojora-compra-css")) return;
+    var style = document.createElement("style");
+    style.id = "lojora-compra-css";
+    style.textContent =
+      ".lpd-fundo,.lco-fundo{position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.48);opacity:0;transition:opacity .22s ease}" +
+      ".lpd-fundo.aberto,.lco-fundo.aberto{opacity:1}.lpd{position:absolute;right:0;top:0;height:100%;width:min(430px,100%);background:#fff;color:#171717;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .22s ease;font-family:Montserrat,Arial,sans-serif}" +
+      ".lpd-fundo.aberto .lpd{transform:translateX(0)}.lpd-cab{height:50px;min-height:50px;border-bottom:1px solid #ddd;display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-size:14px}" +
+      ".lpd-x,.lco-x{width:36px;height:36px;background:transparent;border:0;font-size:27px;font-weight:300;color:#111;text-align:center}.lpd-conteudo{padding:22px 12px;overflow:auto;flex:1}" +
+      ".lpd-produto{display:flex;gap:23px}.lpd-foto{width:84px;height:106px;object-fit:cover;background:#f3f3f3}.lpd-info{padding-top:10px;min-width:0}.lpd-marca{display:block;font-size:12px;font-weight:600;margin-bottom:4px}" +
+      ".lpd-titulo{display:block;font-size:16px;line-height:1.35;margin-bottom:8px}.lpd-preco{font-size:13px}.lpd-antigo{font-size:12px;color:#888;margin-left:9px}.lpd-variantes{margin-top:24px}.lpd-rotulo{font-size:13px;margin:0 0 8px}" +
+      ".lpd-opcoes{display:flex;flex-wrap:wrap;gap:6px}.lpd-opcao{height:31px;padding:0 12px;border:1px solid #d8d8d8;background:#fff;color:#111;font-size:11px}.lpd-opcao.on{background:#080808;color:#fff;border-color:#080808}" +
+      ".lpd-qtd{margin-top:14px;font-size:13px}.lpd-qtd>span{display:block;margin-bottom:11px}.lpd-qtd>div{display:flex;width:110px;height:40px;align-items:center;justify-content:space-between}.lpd-qtd button{width:36px;height:40px;font-size:18px}.lpd-qtd b{font-weight:400}" +
+      ".lpd-erro{min-height:18px;margin:10px 0 0;color:#a00018;font-size:12px}.lpd-acoes{padding:16px 12px 28px;display:grid;gap:8px}.lpd-add,.lpd-rapida{width:100%;height:45px;border:0;font-size:10px;font-weight:600;letter-spacing:.16em;text-align:center}" +
+      ".lpd-add{background:#191715!important;color:#fff!important}.lpd-rapida{background:#f184b8!important;color:#111!important}.lpd-detalhes{display:block;text-align:center;text-decoration:underline;margin-top:11px;font-size:12px;color:#555}" +
+      ".lco{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:20px}.lco-box{position:relative;width:min(520px,100%);max-height:calc(100vh - 40px);overflow:auto;background:#fff;color:#111;padding:30px;font-family:Montserrat,Arial,sans-serif;transform:translateY(12px);transition:transform .22s ease}" +
+      ".lco-fundo.aberto .lco-box{transform:translateY(0)}.lco-x{position:absolute;right:10px;top:8px}.lco-titulo{margin:0 35px 5px 0;font-size:21px;font-weight:600}.lco-sub{font-size:12px;color:#666;margin:0 0 22px}.lco-form{display:grid;gap:12px}.lco-form label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em}" +
+      ".lco-form input,.lco-form select,.lco-form textarea{display:block;width:100%;margin-top:6px;border:1px solid #d5d5d5;background:#fff;color:#111;padding:0 12px;font-size:13px}.lco-form input,.lco-form select{height:44px}.lco-form textarea{height:76px;padding-top:11px;resize:vertical}" +
+      ".lco-total{display:flex;justify-content:space-between;border-top:1px solid #ddd;padding-top:16px;font-size:18px;font-weight:600}.lco-final{height:54px;background:#050505;color:#fff;border:0;text-align:center;font-size:12px;font-weight:700;letter-spacing:.14em}.lco-final[disabled]{opacity:.55}.lco-msg{min-height:16px;text-align:center;font-size:12px;color:#a00018}" +
+      "@media(max-width:600px){.lpd{width:100%}.lpd-conteudo{padding:18px 14px}.lpd-acoes{padding:14px 14px 22px}.lco{align-items:flex-end;padding:0}.lco-box{width:100%;max-height:92vh;padding:26px 18px;border-radius:0}}";
+    document.head.appendChild(style);
   }
 
 
@@ -352,8 +483,7 @@
           event.preventDefault();
           event.stopPropagation();
           if (p.esgotado) return;
-          if (temVariantes()) abrirSeletor();
-          else Carrinho.adicionar(p, 1);
+          abrirProdutoDrawer(p);
         },
         true,
       );
@@ -366,8 +496,7 @@
           event.preventDefault();
           event.stopPropagation();
           if (p.esgotado) return;
-          if (temVariantes()) abrirSeletor();
-          else Carrinho.adicionar(p, 1);
+          abrirProdutoDrawer(p);
         },
         true,
       );
@@ -571,12 +700,10 @@
       alvo.innerHTML =
         '<div class="lc-linhas" data-lc-itens></div>' +
         '<div class="lc-rodape drawer__footer">' +
+        '<div class="lc-bump" data-lc-bump></div>' +
+        '<div class="lc-cupom"><span>⌑&nbsp; Cupom</span><b>Alterar ›</b></div>' +
         '<div class="lc-total"><span>Total</span><span data-total class="lc-total__valor"></span></div>' +
-        '<input data-nome class="lc-campo" placeholder="Seu nome" />' +
-        '<input data-telefone class="lc-campo" placeholder="Seu WhatsApp (DDD + número)" />' +
-        '<select data-pagamento class="lc-campo">' +
-        '<option value="pix">Pix</option><option value="cartao">Cartão de crédito</option>' +
-        '<option value="boleto">Boleto</option><option value="whatsapp">Combinar no WhatsApp</option></select>' +
+        '<p class="lc-parcela"></p>' +
         '<button type="button" class="lc-finalizar">GARANTIR MEU PEDIDO</button>' +
         '<div class="lc-msg"></div></div>';
 
@@ -607,7 +734,38 @@
       });
 
       alvo.querySelector("[data-total]").textContent = brl(total());
+      alvo.querySelector(".lc-parcela").textContent = "ou 10x de " + brl(Math.round(total() / 10)) + " sem juros";
+      renderBump(alvo.querySelector("[data-lc-bump]"));
       alvo.querySelector(".lc-finalizar").addEventListener("click", finalizar);
+    }
+
+    function renderBump(alvo) {
+      if (!alvo) return;
+      var bump = (L.produtos || []).filter(function (p) {
+        if (!p || p.esgotado) return false;
+        return !itens.some(function (i) { return i.id === p.id; });
+      })[0];
+      if (!bump) {
+        alvo.style.display = "none";
+        return;
+      }
+      alvo.innerHTML =
+        '<img class="lc-bump__foto" alt="" />' +
+        '<div class="lc-bump__info"><span class="lc-bump__titulo"></span><b class="lc-bump__preco"></b></div>' +
+        '<button type="button" class="lc-bump__botao">LEVAR JUNTO</button>';
+      var img = alvo.querySelector(".lc-bump__foto");
+      if (bump.imagem) img.src = bump.imagem; else img.style.visibility = "hidden";
+      img.alt = bump.titulo || "Produto sugerido";
+      alvo.querySelector(".lc-bump__titulo").textContent = bump.titulo;
+      alvo.querySelector(".lc-bump__preco").textContent = brl(bump.preco);
+      alvo.querySelector(".lc-bump__botao").addEventListener("click", function () {
+        var variantes = variantesValidas(bump);
+        if (variantes.length) {
+          abrirProdutoDrawer(bump);
+          return;
+        }
+        adicionar(bump, 1);
+      });
     }
 
     function estilos() {
@@ -616,9 +774,9 @@
       s.id = "lojora-cart-css";
       s.textContent =
         "#mini-cart .lc-vazio{padding:40px 20px;text-align:center;font-size:14px;color:#111}" +
-        "#mini-cart .lc-linhas{flex:1;overflow:auto;padding:0 20px}" +
+        "#mini-cart .lc-linhas{flex:1;overflow:auto;padding:0 12px 6px}" +
         "#mini-cart .lc-item{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid #ececec;align-items:flex-start}" +
-        "#mini-cart .lc-item__foto{width:80px;min-width:80px;height:80px;background:#f6f6f6;overflow:hidden}" +
+        "#mini-cart .lc-item__foto{width:72px;min-width:72px;height:92px;background:#f6f6f6;overflow:hidden}" +
         "#mini-cart .lc-item__foto img{width:100%;height:100%;object-fit:cover;display:block}" +
         "#mini-cart .lc-item__info{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px}" +
         "#mini-cart .lc-item__titulo{font-family:Montserrat,sans-serif;font-size:13px;font-weight:700;color:#111;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}" +
@@ -627,12 +785,16 @@
         "#mini-cart .lc-qty button{width:34px;height:32px;border:0;background:#fff;font-size:15px;line-height:1;color:#111;cursor:pointer}" +
         "#mini-cart .lc-qty__valor{min-width:28px;text-align:center;font-size:13px;font-weight:600;color:#111}" +
         "#mini-cart .lc-item__preco{font-family:Montserrat,sans-serif;font-size:14px;font-weight:700;color:var(--accent,#111);white-space:nowrap}" +
-        "#mini-cart .lc-rodape{border-top:1px solid #e6e6e6;padding:16px 20px 20px;display:grid;gap:10px;background:#fff}" +
+        "#mini-cart .lc-rodape{border-top:1px solid #e6e6e6;padding:0 12px 14px;display:grid;gap:0;background:#fff}" +
+        "#mini-cart .lc-bump{display:grid;grid-template-columns:76px 1fr auto;align-items:center;gap:14px;padding:16px 10px;border-bottom:1px solid #e5e5e5}" +
+        "#mini-cart .lc-bump__foto{width:58px;height:58px;object-fit:contain;background:#f6f6f6}.lc-bump__info{min-width:0}.lc-bump__titulo{display:block;font-size:13px;line-height:1.25;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}" +
+        "#mini-cart .lc-bump__preco{font-size:14px;color:#111}.lc-bump__botao{height:38px;padding:0 12px;border:1px solid #111!important;border-radius:5px!important;background:#fff!important;color:#111!important;font-size:10px!important;font-weight:700!important;letter-spacing:.1em!important}" +
+        "#mini-cart .lc-cupom{height:40px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ddd;font-size:12px}.lc-cupom b{font-weight:600}" +
         "#mini-cart .lc-total{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:2px}" +
-        "#mini-cart .lc-total span:first-child{font-family:Montserrat,sans-serif;font-size:18px;font-weight:700;color:#111}" +
-        "#mini-cart .lc-total__valor{font-family:Montserrat,sans-serif;font-size:18px;font-weight:700;color:var(--accent,#111)}" +
-        "#mini-cart .lc-campo{width:100%;height:42px;padding:0 12px;border:1px solid #dcdcdc;border-radius:0;background:#fff;font:inherit;font-size:13px;color:#111}" +
-        "#mini-cart .lc-finalizar{width:100%;height:56px;border:0;background:#000;color:#fff;font-family:Montserrat,sans-serif;font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}" +
+        "#mini-cart .lc-total{padding-top:8px}#mini-cart .lc-total span:first-child{font-family:Montserrat,sans-serif;font-size:18px;font-weight:500;color:#111}" +
+        "#mini-cart .lc-total__valor{font-family:Montserrat,sans-serif;font-size:18px;font-weight:700;color:var(--accent,#d4145a)}" +
+        "#mini-cart .lc-parcela{font-size:11px;color:#888;margin:0 0 9px}" +
+        "#mini-cart .lc-finalizar{width:100%;height:50px;border:0;background:#000;color:#fff;font-family:Montserrat,sans-serif;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;text-align:center}" +
         "#mini-cart .lc-finalizar[disabled]{opacity:.6;cursor:default}" +
         "#mini-cart .lc-msg{font-size:11px;color:#666;text-align:center;letter-spacing:.04em}";
       document.head.appendChild(s);
@@ -657,9 +819,50 @@
 
     function finalizar() {
       if (!itens.length) return;
-      var alvo = conteudo();
-      var msg = alvo.querySelector(".lc-msg");
-      var botao = alvo.querySelector(".lc-finalizar");
+      abrirCheckout();
+    }
+
+    function abrirCheckout() {
+      estilosCompra();
+      var fundo = document.createElement("div");
+      fundo.className = "lco-fundo";
+      fundo.innerHTML =
+        '<div class="lco"><section class="lco-box" role="dialog" aria-modal="true" aria-label="Seus dados">' +
+        '<button type="button" class="lco-x" aria-label="Fechar">×</button><h2 class="lco-titulo">Finalize seu pedido</h2>' +
+        '<p class="lco-sub">Preencha seus dados para continuar pelo WhatsApp.</p><form class="lco-form">' +
+        '<label>Nome completo<input name="nome" maxlength="120" autocomplete="name" required /></label>' +
+        '<label>WhatsApp<input name="telefone" maxlength="40" inputmode="tel" autocomplete="tel" required /></label>' +
+        '<label>E-mail (opcional)<input name="email" maxlength="160" type="email" autocomplete="email" /></label>' +
+        '<label>Forma de pagamento<select name="pagamento"><option value="pix">Pix</option><option value="cartao">Cartão de crédito</option><option value="boleto">Boleto</option><option value="whatsapp">Combinar no WhatsApp</option></select></label>' +
+        '<label>Observação (opcional)<textarea name="observacao" maxlength="500"></textarea></label>' +
+        '<div class="lco-total"><span>Total</span><span>' + brl(total()) + '</span></div>' +
+        '<button type="submit" class="lco-final">FINALIZAR COMPRA</button><div class="lco-msg" aria-live="polite"></div>' +
+        '</form></section></div>';
+      function fechar() {
+        fundo.classList.remove("aberto");
+        window.setTimeout(function () { fundo.remove(); }, 220);
+      }
+      fundo.querySelector(".lco-x").addEventListener("click", fechar);
+      fundo.querySelector(".lco").addEventListener("click", function (e) { if (e.target === fundo.querySelector(".lco")) fechar(); });
+      fundo.querySelector(".lco-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        registrarPedido(fundo);
+      });
+      document.body.appendChild(fundo);
+      window.requestAnimationFrame(function () { fundo.classList.add("aberto"); });
+    }
+
+    function registrarPedido(fundo) {
+      var form = fundo.querySelector(".lco-form");
+      var msg = fundo.querySelector(".lco-msg");
+      var botao = fundo.querySelector(".lco-final");
+      var nome = form.elements.nome.value.trim();
+      var telefone = form.elements.telefone.value.trim();
+      var email = form.elements.email.value.trim();
+      var observacao = form.elements.observacao.value.trim();
+      if (nome.length < 2) { msg.textContent = "Informe seu nome."; return; }
+      if (telefone.replace(/\D/g, "").length < 10) { msg.textContent = "Informe um WhatsApp válido com DDD."; return; }
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = "Informe um e-mail válido."; return; }
       botao.disabled = true;
       msg.textContent = "Registrando seu pedido...";
 
@@ -668,9 +871,11 @@
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           slug: L.slug,
-          cliente_nome: alvo.querySelector("[data-nome]").value || null,
-          cliente_telefone: alvo.querySelector("[data-telefone]").value || null,
-          forma_pagamento: alvo.querySelector("[data-pagamento]").value,
+          cliente_nome: nome,
+          cliente_telefone: telefone,
+          cliente_email: email || null,
+          observacao: observacao || null,
+          forma_pagamento: form.elements.pagamento.value,
           itens: itens.map(function (i) {
             var vid = i.varianteId || (i.chave && i.chave.indexOf(":") > 0 ? i.chave.split(":")[1] : null);
             return vid ? { id: i.id, variante_id: vid, quantidade: i.quantidade } : { id: i.id, quantidade: i.quantidade };
@@ -690,9 +895,11 @@
           itens = [];
           salvar();
           render();
-          var m = conteudo().querySelector("p");
-          if (m) m.textContent = "Pedido " + numero + " registrado!";
-          if (data.whatsappUrl) window.open(data.whatsappUrl, "_blank", "noopener");
+          if (data.whatsappUrl) window.location.href = data.whatsappUrl;
+          else {
+            msg.textContent = "Pedido " + numero + " registrado com sucesso.";
+            botao.textContent = "PEDIDO REGISTRADO";
+          }
         })
         .catch(function () {
           botao.disabled = false;

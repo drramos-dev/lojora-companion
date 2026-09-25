@@ -153,7 +153,7 @@ export function renderLojaHtml(template: string, loja: LojaPublica): string {
 
   // 3. Dados + runtime de personalização
   const inject = `<script>window.__LOJA__=${JSON.stringify(dados).replace(/</g, "\\u003c")};</script>
- <script src="/tenant-runtime.js?v=lumen-semi-joias-v34" defer></script>`;
+ <script src="/tenant-runtime.js?v=drawers-v35" defer></script>`;
   html = html.includes("</body>")
     ? html.replace("</body>", `${inject}\n</body>`)
     : html + inject;
