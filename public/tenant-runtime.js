@@ -456,6 +456,24 @@
       });
     });
 
+    // O tema pode recriar o seletor antigo depois do carregamento. Mantém esses
+    // controles falsos desativados para que não pisquem nem capturem o toque.
+    new MutationObserver(function (muts) {
+      muts.forEach(function (m) {
+        Array.prototype.forEach.call(m.addedNodes || [], function (node) {
+          if (!node || node.nodeType !== 1) return;
+          var legados = [];
+          if (node.matches && node.matches(".product-form__variants, product-sticky-form .combo-box")) legados.push(node);
+          if (node.querySelectorAll) legados = legados.concat(Array.prototype.slice.call(node.querySelectorAll(".product-form__variants, product-sticky-form .combo-box")));
+          legados.forEach(function (el) {
+            el.style.setProperty("display", "none", "important");
+            el.setAttribute("aria-hidden", "true");
+            each(el, "input, select, button", function (control) { control.disabled = true; });
+          });
+        });
+      });
+    }).observe(document.body, { childList: true, subtree: true });
+
     document.title = p.titulo + " — " + L.nome;
     each(document, ".product-meta__title, .product-title-variations", function (el) {
       el.textContent = p.titulo;
@@ -592,9 +610,10 @@
           esgotado: p.esgotado,
         }, 1);
       }
-      fundo.querySelector(".lvs-x").addEventListener("click", fechar);
+      fundo.querySelector(".lvs-x").addEventListener("click", function (e) { e.stopPropagation(); fechar(); });
+      fundo.querySelector(".lvs").addEventListener("click", function (e) { e.stopPropagation(); });
       fundo.addEventListener("click", function (e) { if (e.target === fundo) fechar(); });
-      fundo.querySelector("[data-sacola]").addEventListener("click", confirmar);
+      fundo.querySelector("[data-sacola]").addEventListener("click", function (e) { e.stopPropagation(); confirmar(); });
       document.documentElement.style.overflow = "hidden";
       document.body.appendChild(fundo);
     }
