@@ -255,8 +255,8 @@
       f.addEventListener("submit", function (e) {
         e.preventDefault();
         e.stopPropagation();
-        Carrinho.adicionar(p, 1);
-      });
+        window.location.href = link;
+      }, true);
     });
 
     each(card, "button", function (b) {
@@ -265,8 +265,7 @@
         function (e) {
           e.preventDefault();
           e.stopPropagation();
-          if (p.esgotado) return;
-          Carrinho.adicionar(p, 1);
+          window.location.href = link;
         },
         true,
       );
@@ -331,16 +330,11 @@
     });
 
     each(document, ".product-form__add-button", function (button) {
-      var comprarAgora = button.id === "StickyBuyNow";
       button.type = "button";
       button.removeAttribute("onclick");
       button.disabled = !!p.esgotado;
       var label = button.querySelector(".loader-button__text") || button;
-      label.textContent = p.esgotado
-        ? "ESGOTADO"
-        : comprarAgora
-          ? "COMPRAR AGORA"
-          : "ADICIONAR AO CARRINHO";
+      label.textContent = p.esgotado ? "ESGOTADO" : "ADICIONAR AO CARRINHO";
       button.addEventListener(
         "click",
         function (event) {
@@ -408,8 +402,7 @@
         '<div class="lvs-preco"><span data-p></span><s data-a></s></div></div>' +
         '<button type="button" class="lvs-x" aria-label="Fechar">×</button></div>' +
         '<div class="lvs-corpo"><p class="lvs-rot"></p><div class="lvs-ops"></div><div class="lvs-erro"></div></div>' +
-        '<div class="lvs-acoes"><button type="button" class="lvs-btn lvs-btn--alt" data-sacola>ADICIONAR NA SACOLA</button>' +
-        '<button type="button" class="lvs-btn" data-comprar>COMPRAR AGORA</button></div></div>';
+        '<div class="lvs-acoes"><button type="button" class="lvs-btn" data-sacola>ADICIONAR AO CARRINHO</button></div></div>';
       var img = fundo.querySelector(".lvs-topo img");
       if (p.imagem) img.src = p.imagem; else img.style.display = "none";
       fundo.querySelector(".lvs-marca").textContent = L.nome || "";
@@ -458,13 +451,6 @@
       fundo.querySelector(".lvs-x").addEventListener("click", fechar);
       fundo.addEventListener("click", function (e) { if (e.target === fundo) fechar(); });
       fundo.querySelector("[data-sacola]").addEventListener("click", confirmar);
-      fundo.querySelector("[data-comprar]").addEventListener("click", function () {
-        confirmar();
-        setTimeout(function () {
-          var campo = document.querySelector("#mini-cart [data-nome]");
-          if (campo) campo.scrollIntoView({ block: "center" });
-        }, 350);
-      });
       document.documentElement.style.overflow = "hidden";
       document.body.appendChild(fundo);
     }
