@@ -1068,12 +1068,64 @@
 
   function aplicarCategorias() {
     var lista = document.querySelector(SEC.collectionList);
-    // As categorias do template são FIXAS: nunca substituímos imagens, nomes
-    // ou estrutura dos cards originais. Os links /collections/* já são
-    // reescritos pelo interceptor para a vitrine da loja com ?categoria=.
     if (lista) {
       texto(lista.querySelector(".list-collections__left-label-title"), L.nome);
       texto(lista.querySelector(".list-collections__left-label-sub"), "Compre por categoria");
+    }
+    // As categorias exibidas são SOMENTE as cadastradas pelo lojista no painel.
+    // Mantemos a mesma estrutura do card do template (clonando o primeiro)
+    // e removemos todas as categorias padrão do template.
+    if (document.documentElement.getAttribute("data-lojora-cats") === "1") return;
+    document.documentElement.setAttribute("data-lojora-cats", "1");
+    var cats = (L.categorias || []).filter(function (c) { return c && c.slug && c.nome; });
+    var CONT = '#compact-desktop-menu, .header__linklist, .mobile-nav-categorias, [id*="menu_bolinhas"], .list-collections, .mobile-nav';
+    var ITEM = '.compact-desktop-menu__item, .header__linklist-item, .mobile-nav-categoria__card, [class*="circle-item"], .list-collections__item, .mobile-nav__item';
+    var grupos = [];
+    each(document, CONT, function (cont) {
+      each(cont, 'a[href*="collections/"]', function (a) {
+        var href = a.getAttribute("href") || "";
+        if (/collections\/(sale|all)\b/.test(href)) return;
+        var item = a.closest(ITEM) || a;
+        if (!cont.contains(item)) item = a;
+        var g = grupos.find(function (x) { return x.pai === item.parentNode; });
+        if (!g) { g = { pai: item.parentNode, itens: [] }; grupos.push(g); }
+        if (g.itens.indexOf(item) < 0) g.itens.push(item);
+      });
+    });
+    grupos.forEach(function (g) {
+      var modelo = g.itens[0];
+      var ancora = g.itens[g.itens.length - 1].nextSibling;
+      cats.forEach(function (c) {
+        var el = modelo.cloneNode(true);
+        var a = el.matches("a") ? el : el.querySelector('a[href*="collections/"]');
+        if (a) a.setAttribute("href", "/collections/" + c.slug);
+        el.removeAttribute("id");
+        if (el.hasAttribute("data-item-title")) el.setAttribute("data-item-title", c.nome);
+        var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+        var n, primeiro = true;
+        while ((n = walker.nextNode())) {
+          if (!n.nodeValue.trim()) continue;
+          n.nodeValue = primeiro ? c.nome : "";
+          primeiro = false;
+        }
+        each(el, "img", function (img) {
+          if (c.imagem) {
+            img.removeAttribute("srcset");
+            img.setAttribute("src", c.imagem);
+            img.setAttribute("alt", c.nome);
+          } else {
+            img.style.visibility = "hidden";
+          }
+        });
+        g.pai.insertBefore(el, ancora);
+      });
+      g.itens.forEach(function (i) { i.remove(); });
+    });
+    if (!cats.length) {
+      each(document, '[id*="menu_bolinhas"], .list-collections, .mobile-nav-categorias', function (s) {
+        var sec = s.closest(".shopify-section") || s;
+        sec.style.display = "none";
+      });
     }
   }
 
