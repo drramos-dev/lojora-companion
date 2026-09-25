@@ -173,6 +173,7 @@ export function renderProdutoHtml(template: string, loja: LojaPublica, produto: 
     estoque: produto.estoque,
     controlarEstoque: produto.controlar_estoque,
     esgotado: produto.controlar_estoque && (produto.estoque ?? 0) <= 0,
+    variantes: produto.variantes ?? [],
   };
 
   return html.replace(
