@@ -84,7 +84,13 @@ export const Route = createFileRoute("/api/public/pedidos")({
         const pedido = resultado as {
           number: string;
           total_cents: number;
-          itens: Array<{ title: string; quantity: number; unit_price_cents: number }>;
+          itens: Array<{
+            title: string;
+            variante: string | null;
+            variante_id: string | null;
+            quantity: number;
+            unit_price_cents: number;
+          }>;
         } | null;
 
         if (error || !pedido) {
@@ -102,10 +108,14 @@ export const Route = createFileRoute("/api/public/pedidos")({
         const total = pedido.total_cents;
         const linhas = pedido.itens
           .map(
-            (i) =>
-              `• ${i.quantity}x ${i.title} — R$ ${((i.unit_price_cents * i.quantity) / 100)
+            (i) => {
+              const titulo = i.variante && !i.title.includes(i.variante)
+                ? `${i.title} — Opção: ${i.variante}`
+                : i.title;
+              return `• ${i.quantity}x ${titulo} — R$ ${((i.unit_price_cents * i.quantity) / 100)
                 .toFixed(2)
-                .replace(".", ",")}`,
+                .replace(".", ",")}`;
+            },
           )
           .join("\n");
         const texto =
