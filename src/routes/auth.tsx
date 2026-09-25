@@ -53,7 +53,7 @@ function AuthPage() {
           setModo("entrar");
         }
       } else {
-        const { error } = await supabase.auth.signInWithPassword({ email, password: senha });
+        const { error } = await supabase.auth.signInWithPassword({ email: email.trim().toLowerCase(), password: senha.trim() });
         if (error) throw error;
         navigate({ to: "/painel" });
       }
