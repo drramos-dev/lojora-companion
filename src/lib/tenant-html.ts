@@ -104,6 +104,7 @@ export function renderLojaHtml(template: string, loja: LojaPublica): string {
 #shopify-section-announcement-bar .announcement-bar__list{width:100%!important;max-width:100%!important;height:48px!important;padding:0!important;display:grid!important;align-items:center!important;overflow:hidden!important}
 #shopify-section-announcement-bar announcement-bar-item{grid-area:1/1!important;width:100%!important;min-width:0!important;max-width:100%!important;padding:0!important;overflow:hidden!important}
 #shopify-section-announcement-bar .announcement-bar__message,#shopify-section-announcement-bar .announcement-bar__message p{display:block!important;width:100%!important;max-width:100%!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;font-size:14px!important;line-height:48px!important;letter-spacing:.02em!important;padding:0!important;margin:0!important;text-align:center!important}
+html[data-lojora-tenant] .product-form__variants,html[data-lojora-tenant] product-sticky-form .combo-box{display:none!important}
 @media screen and (max-width:740px){#shopify-section-announcement-bar,#shopify-section-announcement-bar section,#shopify-section-announcement-bar .announcement-bar,#shopify-section-announcement-bar .announcement-bar__list{height:40px!important;min-height:40px!important;max-height:40px!important}#shopify-section-announcement-bar .announcement-bar__message,#shopify-section-announcement-bar .announcement-bar__message p{font-size:12px!important;line-height:40px!important}}
 </style>`;
 
@@ -153,7 +154,7 @@ export function renderLojaHtml(template: string, loja: LojaPublica): string {
 
   // 3. Dados + runtime de personalização
   const inject = `<script>window.__LOJA__=${JSON.stringify(dados).replace(/</g, "\\u003c")};</script>
- <script src="/tenant-runtime.js?v=drawers-v35" defer></script>`;
+ <script src="/tenant-runtime.js?v=variant-stability-v36" defer></script>`;
   html = html.includes("</body>")
     ? html.replace("</body>", `${inject}\n</body>`)
     : html + inject;
