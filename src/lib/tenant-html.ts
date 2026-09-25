@@ -154,7 +154,7 @@ html[data-lojora-tenant] .product-form__variants,html[data-lojora-tenant] produc
 
   // 3. Dados + runtime de personalização
   const inject = `<script>window.__LOJA__=${JSON.stringify(dados).replace(/</g, "\\u003c")};</script>
- <script src="/tenant-runtime.js?v=variant-stability-v36" defer></script>`;
+ <script src="/tenant-runtime.js?v=inline-variants-v37" defer></script>`;
   html = html.includes("</body>")
     ? html.replace("</body>", `${inject}\n</body>`)
     : html + inject;
