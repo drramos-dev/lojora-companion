@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
+import lumenLogoAsset from "@/assets/lumen-semi-joias-logo.png.asset.json";
 
 /**
  * Casca visual idêntica à estrutura do template global (/index.html):
@@ -33,7 +34,7 @@ export function LojaShell({
           </Link>
           <Link to="/" className="absolute left-1/2 -translate-x-1/2">
             <img
-              src="/cdn/shop/files/Logotipo01_2_360x77ab.jpg?v=1760983009"
+              src={lumenLogoAsset.url}
               alt="Logotipo da loja"
               className="max-h-[38px] w-auto max-w-[125px] object-contain"
             />
@@ -46,7 +47,7 @@ export function LojaShell({
 
       <footer className="mt-12 bg-black px-4 py-10 text-center text-white">
         <img
-          src="/cdn/shop/files/Logotipo01_2_360x77ab.jpg?v=1760983009"
+          src={lumenLogoAsset.url}
           alt="Logotipo"
           className="mx-auto mb-4 max-h-[34px] w-auto object-contain mix-blend-screen invert"
         />
