@@ -304,11 +304,12 @@ export const salvarProdutoTenant = createServerFn({ method: "POST" })
       if (error) throw new Error(error.message);
       produtoId = criado.id;
     }
+    if (!produtoId) throw new Error("Não foi possível identificar o produto salvo.");
 
     const { data: inv } = await s
       .from("inventory")
       .select("id")
-      .eq("product_id", produtoId!)
+      .eq("product_id", produtoId)
       .eq("tenant_id", tenantId)
       .is("variant_id", null)
       .maybeSingle();
@@ -321,13 +322,13 @@ export const salvarProdutoTenant = createServerFn({ method: "POST" })
     } else {
       await s
         .from("inventory")
-        .insert({ tenant_id: tenantId, product_id: produtoId!, quantity: estoque, track: controlar_estoque });
+        .insert({ tenant_id: tenantId, product_id: produtoId, quantity: estoque, track: controlar_estoque });
     }
 
     const { error: apagarVariantesErro } = await s
       .from("product_variants")
       .delete()
-      .eq("product_id", produtoId!)
+      .eq("product_id", produtoId)
       .eq("tenant_id", tenantId);
     if (apagarVariantesErro) throw new Error(apagarVariantesErro.message);
 
@@ -335,7 +336,7 @@ export const salvarProdutoTenant = createServerFn({ method: "POST" })
       const { error: variantesErro } = await s.from("product_variants").insert(
         variantes.map((variante) => ({
           ...variante,
-          product_id: produtoId!,
+          product_id: produtoId,
           tenant_id: tenantId,
           options: {},
         })),
@@ -343,7 +344,7 @@ export const salvarProdutoTenant = createServerFn({ method: "POST" })
       if (variantesErro) throw new Error(variantesErro.message);
     }
 
-    return { id: produtoId! };
+    return { id: produtoId };
   });
 
 export const apagarProdutoTenant = createServerFn({ method: "POST" })

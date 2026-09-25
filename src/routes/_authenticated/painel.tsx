@@ -479,7 +479,6 @@ function AbaProdutos({
                   upload={upload}
                   recarregar={recarregar}
                 />
-                <VariantesProduto dados={dados} tenantId={tenantId} produtoId={p.id} recarregar={recarregar} />
               </div>
             );
           }
