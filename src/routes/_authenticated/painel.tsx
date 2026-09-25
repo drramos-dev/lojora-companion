@@ -584,7 +584,7 @@ function ProdutoForm({
         : [],
     [dados.variants, produto],
   );
-  const [variantes, setVariantes] = useState(variantesIniciais);
+  const [variantes, setVariantes] = useState<Array<{ id?: string; title: string; sku: string; preco: string }>>(variantesIniciais);
   const [tipoOpcao, setTipoOpcao] = useState<"Tamanho" | "Letra">("Tamanho");
   const [novaOpcao, setNovaOpcao] = useState("");
   const [salvando, setSalvando] = useState(false);
